@@ -17,9 +17,9 @@
 ## **\[ID: 2026-11-18-01\] Migration Kilo Code, délégation Opus \-\> Sonnet, A/B Fast Worker & Modèles spécialisés Phase 1**
 
 * **Statut :** En attente d'intégration par `sami-orchestrator`  
-* **Cibles :** `AGENTS.md`, `.kilo/*.md`, `/memory/ROADMAP.md`, `/memory/STATE.md`  
+* **Cibles :** `AGENTS.md`, `.kilo/agent/<slug>.md`, `/memory/ROADMAP.md`, `/memory/STATE.md`  
 * **Directives :**  
-  1. **Harnais Kilo Code (5 rôles) :** Remplacer la structure Roo Code par Kilo Code (`AGENTS.md` \+ `.kilo/*.md`) avec les 5 rôles suivants :  
+  1. **Harnais Kilo Code (5 rôles) :** Remplacer la structure Roo Code par Kilo Code (`AGENTS.md` \+ `.kilo/agent/<slug>.md`) avec les 5 rôles suivants :  
      * `sami-orchestrator` (Fable latest) : direction globale, découpage en checkpoints, vérification `git diff`.  
      * `sami-architect-opus` (Opus 5.5) : architecture et fondations critiques (schéma MariaDB, sécurité SHA-256, routeur), avec délégation automatique des tâches simples vers `sami-coder-sonnet` via `new_task`.  
      * `sami-coder-sonnet` (Sonnet) : exécution mécanique des listes de tâches cadrées par l'Architecte.  
@@ -38,8 +38,8 @@
 ## **\[ID: 2026-11-20-01\] Architecture des agents migrée vers .kilo/\*.md**
 
 * **Statut :** En attente d'intégration par `sami-orchestrator`  
-* **Cibles :** `AGENTS.md`, `.kilo/*.md`, `/memory/ROADMAP.md`, `/memory/STATE.md`  
+* **Cibles :** `AGENTS.md`, `.kilo/agent/<slug>.md`, `/memory/ROADMAP.md`, `/memory/STATE.md`  
 * **Directives :**  
-  5. **Source de définition des rôles :** L'ancien fichier monolithique `.kilocodemodes` a été migré en local vers des fichiers Markdown individuels sous `.kilo/*.md` (`.kilo/agents/*.md`). Toute future création, modification ou restriction d'outil d'un agent (les 5 rôles : `sami-orchestrator`, `sami-architect-opus`, `sami-coder-sonnet`, `sami-fast-worker`, `sami-challenger`) doit désormais être appliquée directement dans le fichier `.kilo/*.md` correspondant et non dans `.kilocodemodes`.  
+  5. **Source de définition des rôles :** L'ancien fichier monolithique `.kilocodemodes` a été migré en local vers des fichiers Markdown individuels sous `.kilo/*.md` (`.kilo/agent/<slug>.md`). Toute future création, modification ou restriction d'outil d'un agent (les 5 rôles : `sami-orchestrator`, `sami-architect-opus`, `sami-coder-sonnet`, `sami-fast-worker`, `sami-challenger`) doit désormais être appliquée directement dans le fichier `.kilo/*.md` correspondant et non dans `.kilocodemodes`.  
   6. **Nettoyage & cohérence :** Vérifier que `.kilocodemodes` n'est plus référencé dans `AGENTS.md` ni dans `/memory/ROADMAP.md` (et qu'aucun fichier `.kilocodemodes` obsolète ne traîne dans le dépôt).  
   7. **Suivi Inbox :** Consigner `[ID: 2026-11-20-01]` dans la section `## Directives Inbox traitées` de `/memory/STATE.md` une fois vérifié.
