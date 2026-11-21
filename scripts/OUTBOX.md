@@ -1,7 +1,11 @@
-# Sami Context Outbox (2026-11-21 20:18 UTC)
+# Sami Context Outbox (2026-11-21 22:35 UTC)
 
 ## Recent Commits
-No commits yet.
+6b5fc4a Add automated OUTBOX.md generation for chat sync
+1906130 checkpoint: apply test-server password convention, add token guardrails and git security check script
+3458a11 checkpoint: integrate inbox directives, add phase 1 model standards, enforce LF via root .gitattributes, mark scripts executable
+ca3d02d checkpoint: remove production SSH port from tracked files, require WHC_PORT in .env.deploy
+c99a32b checkpoint: migrate agents to .kilo/agent, add orchestrator validation gate, harden setup scripts
 
 ---
 ## FILE: AGENTS.md
