@@ -1,1 +1,17 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+
+# Generated or redundant context (avoids duplicate token usage)
 memory/OUTBOX.md
+tmp-*
+
+# Heavy directories, caches, and version control internals
+.git/
+library/exports/
+library/static_cache/
+node_modules/
+vendor/

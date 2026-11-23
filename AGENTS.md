@@ -16,8 +16,9 @@
 
 ## 2. SHARED MEMORY PROTOCOL (`/memory/`)
 1. **At the start of every task:** Always read `/memory/STATE.md` and the latest entries of `/memory/WORKLOG.md` (plus `/memory/ROADMAP.md` when architectural context is needed).
-2. **Inbox check (Orchestrator only):** Compare the `[ID: ...]` blocks in `/memory/INBOX.md` with the "Processed Inbox Directives" list in `/memory/STATE.md`. Integrate any new directive into `ROADMAP.md`, `AGENTS.md` or `.kilo/agent/*.md`, then record its ID as processed. `INBOX.md` itself is overwritten by `scripts/sync-inbox.sh` and must never be edited by agents.
+2. **Inbox check (at session start):** Compare the `[ID: ...]` blocks in `/memory/INBOX.md` with the "Processed Inbox Directives" list in `/memory/STATE.md`. Integrate any new directive into `ROADMAP.md`, `AGENTS.md` or `.kilo/agent/*.md`, then record its ID as processed. `INBOX.md` itself is overwritten by `scripts/sync-drive.sh` and must never be edited by agents.
 3. **At the end of every checkpoint:** Update `/memory/STATE.md` and prepend a concise entry in `/memory/WORKLOG.md` (Date, Role/Model, Action, Modified files, Next step). Commits follow the validation gate in Section 4.
+4. **Vision & Product Intent (`/memory/VISION.md`):** Read-only local mirror of the Google Drive vision document (synced via script, never edited by agents). Read it before any UI, theme, plugin, information architecture, or feature design task. On any conflict between vision prose and current technical specs, `VISION.md` governs product intent and editorial structure, while `ROADMAP.md` and `STATE.md` govern the current technical implementation.
 
 ## 3. OPEN SOURCE SECURITY & ZERO SECRET LEAKAGE (CRITICAL)
 - This repository is **Public / Open Source**.
@@ -26,23 +27,24 @@
 - Always provide safe template files (`config.example.php`, `.env.deploy.example`, `.env.local.example`) with placeholder values.
 - **Test server password convention (NAS dev/test only):** every non-system password on the local test server (library DB user, WordPress `wordpress.test` DB and admin, MediaWiki test DB, test Admin console, etc.) is simply `test`. This applies only to the isolated local NAS test environment and only inside untracked local files (`config.local.php`, `.env.local`, `wp-config.php` of the test instance). It never applies to system accounts (e.g. the NAS sudo account) nor to production (WHC Pro), where strong unique secrets are mandatory.
 
-## 4. MULTI-AGENT GOVERNANCE & ORCHESTRATOR VALIDATION GATE
-- **Single source of role definitions:** The 5 roles live in `.kilo/agent/<slug>.md` (one Markdown file per agent, Git permissions enforced in each frontmatter). Any creation, modification, or tool restriction of an agent must be applied in that file. Legacy monolithic mode files are retired and must not be recreated.
-- **Roles:**
-  - `sami-orchestrator` — global direction, atomic checkpoints, validation gate, sole committer.
-  - `sami-architect-opus` — critical foundations (MariaDB schema, SHA-256 API guard, security, core routing); automatically delegates routine work to `sami-coder-sonnet` through the Kilo `task` tool (named `new_task` in Inbox directives), then reviews the resulting `git diff`.
-  - `sami-coder-sonnet` — executes well-scoped task lists from the Architect/Orchestrator.
-  - `sami-fast-worker` — short tasks and test datasets; tags every deliverable and WORKLOG entry with `[model: <model-name>]` (mandatory for A/B model evaluation).
-  - `sami-challenger` — read-only critique at major checkpoints.
-- **One Mandate = One Atomic Checkpoint:** The Orchestrator breaks work into testable micro-tasks and delegates them to sub-agents (Kilo `task` tool / Agent Manager).
-- **Stop & Escalate Rule:** A sub-agent must never improvise architectural decisions or execute unapproved SQL schema changes. On ambiguity, it stops and returns its findings to the delegating agent.
-- **No automatic commits or pushes:** There is no cron-based Git sync. Sub-agents (Architect, Coder, Fast Worker, Challenger) **never** run `git add`, `git commit`, or `git push`; they leave changes in the working tree.
-- **Validation Gate (Orchestrator):** Before any commit, the Orchestrator must:
-  1. Inspect `git status` and `git diff` (including untracked files).
-  2. Confirm zero secrets, zero out-of-scope files, and zero unintended permission changes (`old mode`/`new mode`).
-  3. Confirm the checkpoint's acceptance criteria are met and `/memory/STATE.md` + `/memory/WORKLOG.md` are updated.
-  4. Present a short French summary to Richard and obtain explicit approval.
-  5. Only then stage the intended files explicitly and run `git commit -m "checkpoint: <english summary>"` followed by `git push`.
+## 4. SINGLE-AGENT EXECUTION, A/B WORKFLOW & VALIDATION GATE
+- **Single-agent mode (Phase 0):** Phase 0 development uses a single primary agent (`.kilo/agent/sami-dev.md`) running the best available model directly, with zero sub-agent delegation (do not use the `task` tool).
+- **A/B model testing at key nodes:** For critical deliverables (e.g. WordPress themes in `wp-themes/` or plugins in `wp-plugins/`), Richard may run separate short sessions with different models targeting distinct subdirectories (e.g. `wp-themes/sami-a/`, `wp-themes/sami-b/`). Always tag every `/memory/WORKLOG.md` entry with `[model: <model-name>]` for traceability.
+- **One Session = One Atomic Deliverable:** Keep sessions short and focused on a single testable deliverable (1 feature, 1 theme variant, or 1 script).
+- **Stop & Escalate Rule:** Never improvise architectural decisions or execute unapproved SQL schema changes. On ambiguity or design preferences, stop and ask Richard before modifying files.
+- **Local WordPress Tooling (`wordpress.test`):**
+  - Never read `.env.local` or print credentials.
+  - Use `./scripts/wp-bridge.sh` for WordPress REST API calls.
+  - Run `./scripts/sync-wp-links.sh` after creating or renaming any folder inside `wp-themes/` or `wp-plugins/`.
+  - Use `php scripts/seed-wp-dev.php` to reset and seed `wordpress.test` with plausible test content (zero-token CLI script).
+- **No automatic commits or pushes:** Never run `git commit` or `git push` without explicit human approval.
+- **Validation Gate (before any commit):**
+  1. Run local syntax and security checks (`php -l` on modified PHP files, `./scripts/check-git-security.sh`, and an HTTP smoke check on `wordpress.test` when relevant).
+  2. Inspect `git status` and `git diff` (including untracked files).
+  3. Confirm zero secrets, zero out-of-scope files, and zero unintended permission changes (`old mode`/`new mode`).
+  4. Confirm acceptance criteria are met and update `/memory/STATE.md` + `/memory/WORKLOG.md` (with `[model: <model-name>]`).
+  5. Present a short French summary to Richard and obtain explicit approval.
+  6. Only then run `git push`.
 
 ## 5. STRICT TECHNICAL & VISUAL CONSTRAINTS
 - **Tech Stack:** Native PHP 8.3 (PDO, strict prepared statements, zero heavy frameworks) + MariaDB 10.11 LTS across all 3 pillars (`samilab.io` on WordPress, `wiki.samilab.io` on MediaWiki, `library.samilab.io` on custom PHP 8.3 app).

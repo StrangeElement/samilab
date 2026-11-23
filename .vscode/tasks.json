@@ -2,19 +2,38 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Sync Sami Inbox",
+      "label": "Sami: Sync Drive (All)",
       "type": "shell",
-      "command": "bash",
-      "args": ["${workspaceFolder}/scripts/sync-inbox.sh"],
-      "problemMatcher": [],
+      "command": "./scripts/sync-drive.sh all",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
       "presentation": {
         "reveal": "silent",
         "panel": "shared",
-        "clear": true
+        "focus": false
       },
-      "runOptions": {
-        "runOn": "folderOpen"
-      }
+      "problemMatcher": []
+    },
+    {
+      "label": "Sami: Sync Drive (Inbox only)",
+      "type": "shell",
+      "command": "./scripts/sync-drive.sh inbox",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sami: Sync Drive (Vision only)",
+      "type": "shell",
+      "command": "./scripts/sync-drive.sh vision",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
     }
   ]
 }
