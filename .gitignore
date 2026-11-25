@@ -9,7 +9,11 @@
 *.ppk
 config.local.php
 library/config.local.php
-wp-plugin/sami-governance/config.local.php
+wp-plugins/sami-governance/config.local.php
+
+# Ignore everything in data/ except top-level Markdown files
+data/*
+!data/*.md
 
 # Generated Static Cache & Temporary Open Data Exports
 library/static_cache/*.html

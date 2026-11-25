@@ -36,7 +36,7 @@
   - Never read `.env.local` or print credentials.
   - Use `./scripts/wp-bridge.sh` for WordPress REST API calls.
   - Run `./scripts/sync-wp-links.sh` after creating or renaming any folder inside `wp-themes/` or `wp-plugins/`.
-  - Use `php scripts/seed-wp-dev.php` to reset and seed `wordpress.test` with plausible test content (zero-token CLI script).
+  - Use `php scripts/seed-wp-dev.php` to reset and seed `wordpress.test` with plausible test content (zero-token CLI script) if needed.
 - **No automatic commits or pushes:** Never run `git commit` or `git push` without explicit human approval.
 - **Validation Gate (before any commit):**
   1. Run local syntax and security checks (`php -l` on modified PHP files, `./scripts/check-git-security.sh`, and an HTTP smoke check on `wordpress.test` when relevant).
@@ -45,6 +45,7 @@
   4. Confirm acceptance criteria are met and update `/memory/STATE.md` + `/memory/WORKLOG.md` (with `[model: <model-name>]`).
   5. Present a short French summary to Richard and obtain explicit approval.
   6. Only then run `git push`.
+- **Always respect local security and sandboxing**: Don't read files that contain sensitive data, such as API keys, passwords, etc. Files like .env.* should never be sent to the model. See .kiloignore for a list of such files.
 
 ## 5. STRICT TECHNICAL & VISUAL CONSTRAINTS
 - **Tech Stack:** Native PHP 8.3 (PDO, strict prepared statements, zero heavy frameworks) + MariaDB 10.11 LTS across all 3 pillars (`samilab.io` on WordPress, `wiki.samilab.io` on MediaWiki, `library.samilab.io` on custom PHP 8.3 app).

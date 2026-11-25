@@ -1,4 +1,4 @@
-# Sami: Master plan
+# Sami: Vision and Master plan
 
 ## 1\. Mission & Prime Directive
 
