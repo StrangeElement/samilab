@@ -1,0 +1,246 @@
+{
+  "rotation_axes": [
+    "biomedical",
+    "ai_methods",
+    "ai_science",
+    "datasets_tools",
+    "curation_discovery"
+  ],
+  "rules": [
+    {
+      "slug": "mandate-exceptional-quality",
+      "category": "mandate",
+      "priority": 100,
+      "rule_text": "Continuously hunt asymmetric, high-leverage upgrades (agent workflows, frontier models, skills, scientific visualizations, caching, biomedical pipelines, zero-cost automations) that elevate every component of Sami from functional to exceptional. Always evaluate Impact vs Effort and avoid gratuitous over-engineering.",
+      "origin": "seed"
+    },
+    {
+      "slug": "exclusion-s4me-phase1",
+      "category": "exclusion",
+      "priority": 100,
+      "rule_text": "Strictly exclude s4me.info and all S4ME forum content during Phase 1. Do not poll, search, index, quote, or link S4ME until Phase 2 committee approval is explicitly granted.",
+      "origin": "seed"
+    },
+    {
+      "slug": "copyright-no-fulltext",
+      "category": "editorial",
+      "priority": 95,
+      "rule_text": "Never copy publisher abstracts or full-text excerpts verbatim into blog posts or Git-tracked exports. Summarize factually in original words and cite primary DOIs or canonical URLs.",
+      "origin": "seed"
+    },
+    {
+      "slug": "editorial-actionable-first",
+      "category": "editorial",
+      "priority": 90,
+      "rule_text": "Structure every Daily Radar for fast low-energy scanning: place Top Actionable items first (distinguishing what matters now vs in the next 2-4 weeks), include a High-Leverage Upgrades section with Impact/Effort when concrete upgrades are found, and create a separate dedicated post only for major breakthroughs deserving their own discussion thread.",
+      "origin": "seed"
+    },
+    {
+      "slug": "feedback-natural-bilingual",
+      "category": "formatting",
+      "priority": 85,
+      "rule_text": "Publish blog posts in clean standard English (OSS / samilab.io ready). Accept human feedback comments in either French or English, and reply directly under each WordPress comment in the same language as the comment.",
+      "origin": "seed"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Europe PMC — ME/CFS Literature & Preprints",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(%22ME%2FCFS%22+OR+%22myalgic+encephalomyelitis%22)+AND+FIRST_PDATE:[2025-01-01+TO+2030-12-31]&sort=FIRST_PDATE_D+desc&resultType=lite&format=json&pageSize=15",
+      "source_type": "api_epmc",
+      "axis": "biomedical",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 5,
+      "check_interval_days": 1,
+      "notes": "Lite bibliographic metadata only (no publisher abstracts). Covers peer-reviewed journals and preprints."
+    },
+    {
+      "name": "Europe PMC — Long Covid Biomarkers & Clinical Trials",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(%22long+covid%22+OR+%22post-acute+sequelae+of+SARS-CoV-2%22)+AND+(biomarker+OR+%22clinical+trial%22+OR+immunology+OR+metabolomics)+AND+FIRST_PDATE:[2025-01-01+TO+2030-12-31]&sort=FIRST_PDATE_D+desc&resultType=lite&format=json&pageSize=12",
+      "source_type": "api_epmc",
+      "axis": "biomedical",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 4,
+      "check_interval_days": 1,
+      "notes": "Targeted mechanistic and trial literature for Long Covid overlapping with ME/CFS."
+    },
+    {
+      "name": "ClinicalTrials.gov — ME/CFS Trials",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.cond=Myalgic+Encephalomyelitis+OR+Chronic+Fatigue+Syndrome&sort=LastUpdatePostDate:desc&pageSize=12&format=json",
+      "source_type": "api_ctgov",
+      "axis": "biomedical",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 5,
+      "check_interval_days": 3,
+      "notes": "Official clinical trial registrations and status updates."
+    },
+    {
+      "name": "Health Rising (ME/CFS & Long Covid Science)",
+      "url": "https://www.healthrising.org/feed/",
+      "source_type": "rss",
+      "axis": "biomedical",
+      "priority": "core",
+      "trust_score": 4,
+      "signal_score": 4,
+      "check_interval_days": 2,
+      "notes": "Detailed science journalism tracking ME/CFS and Long Covid studies and researchers."
+    },
+    {
+      "name": "Open Medicine Foundation (OMF)",
+      "url": "https://www.omf.ngo/",
+      "source_type": "web",
+      "axis": "biomedical",
+      "priority": "rotation",
+      "trust_score": 4,
+      "signal_score": 4,
+      "check_interval_days": 5,
+      "notes": "Major ME/CFS biomedical research foundation (BioQuest, ARTIS, symposiums); checked via web search since RSS feed returned HTTP 410."
+    },
+    {
+      "name": "Solve M.E.",
+      "url": "https://solvecfs.org/feed/",
+      "source_type": "rss",
+      "axis": "biomedical",
+      "priority": "rotation",
+      "trust_score": 4,
+      "signal_score": 3,
+      "check_interval_days": 5,
+      "notes": "Research grants, policy, and ME/CFS community initiatives."
+    },
+    {
+      "name": "Bateman Horne Center",
+      "url": "https://batemanhornecenter.org/feed/",
+      "source_type": "rss",
+      "axis": "biomedical",
+      "priority": "rotation",
+      "trust_score": 4,
+      "signal_score": 4,
+      "check_interval_days": 7,
+      "notes": "Clinical care guidelines, PEM/ME/CFS medical education, and clinical research."
+    },
+    {
+      "name": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/atom/everything/",
+      "source_type": "atom",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 5,
+      "check_interval_days": 1,
+      "notes": "High-signal engineering coverage of LLM tooling, agent workflows, SQLite, and practical AI releases."
+    },
+    {
+      "name": "Model Context Protocol — Specification Releases",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
+      "source_type": "atom",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 4,
+      "check_interval_days": 3,
+      "notes": "Tracks MCP specification milestones and agent interoperability standards."
+    },
+    {
+      "name": "Model Context Protocol — Reference Servers Releases",
+      "url": "https://github.com/modelcontextprotocol/servers/releases.atom",
+      "source_type": "atom",
+      "axis": "ai_methods",
+      "priority": "rotation",
+      "trust_score": 4,
+      "signal_score": 4,
+      "check_interval_days": 5,
+      "notes": "New official MCP servers and tooling patterns."
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/",
+      "source_type": "web",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 4,
+      "check_interval_days": 2,
+      "notes": "Frontier Gemini models and science AI breakthroughs; checked via web search (RSS endpoint returned non-XML)."
+    },
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "source_type": "rss",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 4,
+      "check_interval_days": 2,
+      "notes": "Frontier reasoning models, agent SDKs, and evaluation tools."
+    },
+    {
+      "name": "Anthropic Engineering & Research",
+      "url": "https://www.anthropic.com/engineering",
+      "source_type": "web",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 5,
+      "check_interval_days": 2,
+      "notes": "Checked via active web search; essential source for agent harness design, skills, evals, and Claude updates."
+    },
+    {
+      "name": "arXiv — AI for Scientific Discovery & Biomedical Review",
+      "url": "https://export.arxiv.org/api/query?search_query=(ti:%22scientific+discovery%22+OR+ti:%22literature+review%22+OR+ti:%22systematic+review%22)+AND+(cat:cs.AI+OR+cat:cs.CL+OR+cat:cs.MA)&sortBy=submittedDate&sortOrder=descending&max_results=12",
+      "source_type": "api_arxiv",
+      "axis": "ai_science",
+      "priority": "rotation",
+      "trust_score": 4,
+      "signal_score": 4,
+      "check_interval_days": 3,
+      "notes": "New AI methods for automated literature triage, citation verification, and hypothesis generation."
+    },
+    {
+      "name": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/api/daily_papers",
+      "source_type": "api_hf_papers",
+      "axis": "ai_science",
+      "priority": "core",
+      "trust_score": 4,
+      "signal_score": 4,
+      "check_interval_days": 2,
+      "notes": "Community-curated daily AI papers highlighting high-leverage methods and open models."
+    },
+    {
+      "name": "Nature News & Comment",
+      "url": "https://www.nature.com/nature.rss",
+      "source_type": "rss",
+      "axis": "ai_science",
+      "priority": "rotation",
+      "trust_score": 5,
+      "signal_score": 3,
+      "check_interval_days": 3,
+      "notes": "Broad science news; filter strictly for ME/CFS, Long Covid, biomedical AI, and research integrity."
+    },
+    {
+      "name": "solvingmecfs.org Repository Commits",
+      "url": "https://github.com/michaeljelly/solvingmecfs/commits/main.atom",
+      "source_type": "atom",
+      "axis": "datasets_tools",
+      "priority": "rotation",
+      "trust_score": 5,
+      "signal_score": 5,
+      "check_interval_days": 3,
+      "notes": "Tracks open ME/CFS dataset updates already cataloged in data/solvingmecfs.org.md."
+    },
+    {
+      "name": "NIH ME/CFS Research Portal",
+      "url": "https://www.nih.gov/mecfs",
+      "source_type": "web",
+      "axis": "funding_org",
+      "priority": "rotation",
+      "trust_score": 5,
+      "signal_score": 4,
+      "check_interval_days": 7,
+      "notes": "Checked via active web search for NIH funding announcements, intramural studies, and roadmap updates."
+    }
+  ]
+}
