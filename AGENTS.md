@@ -1,9 +1,13 @@
 # GLOBAL SYSTEM RULES — SAMI PROJECT (AGENTS.md)
 
-## 0. Strict Token & Scope Guardrails
+## 0. General rules
 - **No broad audits:** Never scan the entire repository or inspect `.git/` internals unless explicitly given a specific file path.
 - **Tool call budget:** Limit exploration to a maximum of **5 file reads or commands** per turn. If more inspection is needed, STOP and check with the user whether to continue down that path.
 - **One verb per task:** Do not combine "audit + refactor + commit" in a single run, unless simply "verify and commit+push if valid".
+- **Plan everything**: Always plan your work, methodically, step by step. At each step, re-evaluate the plan to adjust based on unexpected events or new information. Use the best tools available for each step.
+- **Suggest solutions**: Suggest better solutions when applicable.
+- **Accuracy**: Tell me when I'm wrong or I missed something.
+- **Question everything**: Ask questions when useful.
 
 ## 1. HUMAN CONTEXT, LANGUAGE & COGNITIVE ERGONOMICS (ABSOLUTE PRIORITY)
 - The human lead (Richard) is an experienced full-stack developer and Linux/Web administrator living with ME/CFS (limited energy envelope, brain fog, photophobia).
@@ -16,9 +20,8 @@
 
 ## 2. SHARED MEMORY PROTOCOL (`/memory/`)
 1. **At the start of every task:** Always read `/memory/STATE.md` and the latest entries of `/memory/WORKLOG.md` (plus `/memory/ROADMAP.md` when architectural context is needed).
-2. **Inbox check (at session start):** Compare the `[ID: ...]` blocks in `/memory/INBOX.md` with the "Processed Inbox Directives" list in `/memory/STATE.md`. Integrate any new directive into `ROADMAP.md`, `AGENTS.md` or `.kilo/agent/*.md`, then record its ID as processed. `INBOX.md` itself is overwritten by `scripts/sync-drive.sh` and must never be edited by agents.
-3. **At the end of every checkpoint:** Update `/memory/STATE.md` and prepend a concise entry in `/memory/WORKLOG.md` (Date, Role/Model, Action, Modified files, Next step). Commits follow the validation gate in Section 4.
-4. **Vision & Product Intent (`/memory/VISION.md`):** Read-only local mirror of the Google Drive vision document (synced via script, never edited by agents). Read it before any UI, theme, plugin, information architecture, or feature design task. On any conflict between vision prose and current technical specs, `VISION.md` governs product intent and editorial structure, while `ROADMAP.md` and `STATE.md` govern the current technical implementation.
+2. **At the end of every checkpoint:** Update `/memory/STATE.md` and prepend a concise entry in `/memory/WORKLOG.md` (Date, Tool/Model, Action, Modified files, Next step). Commits follow the validation gate in Section 4.
+3. **Vision & Product Intent (`/memory/VISION.md`):** Read-only local mirror of the Google Drive vision document (`"Sami: an ME/CFS research agent"`, synced via `scripts/sync-drive.sh`, auto-triggered by `.agents/hooks.json` `SessionStart` and `.vscode/tasks.json`; never edited by agents). Read it before any UI, theme, plugin, information architecture, or feature design task. On any conflict between vision prose and current technical specs, `VISION.md` governs product intent and editorial structure, while `ROADMAP.md` and `STATE.md` govern the current technical implementation.
 
 ## 3. OPEN SOURCE SECURITY & ZERO SECRET LEAKAGE (CRITICAL)
 - This repository is **Public / Open Source**.
@@ -27,9 +30,9 @@
 - Always provide safe template files (`config.example.php`, `.env.deploy.example`, `.env.local.example`) with placeholder values.
 - **Test server password convention (NAS dev/test only):** every non-system password on the local test server (library DB user, WordPress `wordpress.test` DB and admin, MediaWiki test DB, test Admin console, etc.) is simply `test`. This applies only to the isolated local NAS test environment and only inside untracked local files (`config.local.php`, `.env.local`, `wp-config.php` of the test instance). It never applies to system accounts (e.g. the NAS sudo account) nor to production (WHC Pro), where strong unique secrets are mandatory.
 
-## 4. SINGLE-AGENT EXECUTION, A/B WORKFLOW & VALIDATION GATE
-- **Single-agent mode (Phase 0):** Phase 0 development uses a single primary agent (`.kilo/agent/sami-dev.md`) running the best available model directly, with zero sub-agent delegation (do not use the `task` tool).
-- **A/B model testing at key nodes:** For critical deliverables (e.g. WordPress themes in `wp-themes/` or plugins in `wp-plugins/`), Richard may run separate short sessions with different models targeting distinct subdirectories (e.g. `wp-themes/sami-a/`, `wp-themes/sami-b/`). Always tag every `/memory/WORKLOG.md` entry with `[model: <model-name>]` for traceability.
+## 4. EXECUTION WORKFLOW, A/B TESTING & VALIDATION GATE
+- **Primary Workbench & Tool Cohabitation:** **Antigravity** is the primary planning and development environment (with deterministic lifecycle hooks in `.agents/hooks.json`: `SessionStart` Vision sync, `PreToolUse` `.env.local`/`.env.deploy` guard, `PostToolUse` automatic `php -l`). **VS Code + Kilo Code** (`.kilo/agent/sami-dev.md`) is kept as an optional secondary workbench. Never run Antigravity and Kilo concurrently on the repository; commit and update `/memory/STATE.md` + `/memory/WORKLOG.md` before switching tools.
+- **A/B model testing at key nodes:** For critical deliverables (e.g. WordPress themes in `wp-themes/` or plugins in `wp-plugins/`), Richard may run separate short sessions with different models targeting distinct subdirectories. Always tag every `/memory/WORKLOG.md` entry with `[antigravity / <model-name>]` or `[kilo / <model-name>]` for traceability.
 - **One Session = One Atomic Deliverable:** Keep sessions short and focused on a single testable deliverable (1 feature, 1 theme variant, or 1 script).
 - **Stop & Escalate Rule:** Never improvise architectural decisions or execute unapproved SQL schema changes. On ambiguity or design preferences, stop and ask Richard before modifying files.
 - **Local WordPress Tooling (`wordpress.test`):**
@@ -42,7 +45,7 @@
   1. Run local syntax and security checks (`php -l` on modified PHP files, `./scripts/check-git-security.sh`, and an HTTP smoke check on `wordpress.test` when relevant).
   2. Inspect `git status` and `git diff` (including untracked files).
   3. Confirm zero secrets, zero out-of-scope files, and zero unintended permission changes (`old mode`/`new mode`).
-  4. Confirm acceptance criteria are met and update `/memory/STATE.md` + `/memory/WORKLOG.md` (with `[model: <model-name>]`).
+  4. Confirm acceptance criteria are met and update `/memory/STATE.md` + `/memory/WORKLOG.md` (with `[antigravity / <model-name>]` or `[kilo / <model-name>]`).
   5. Present a short French summary to Richard and obtain explicit approval.
   6. Only then run `git push`.
 - **Always respect local security and sandboxing**: Don't read files that contain sensitive data, such as API keys, passwords, etc. Files like .env.* should never be sent to the model. See .kiloignore for a list of such files.
@@ -52,11 +55,9 @@
 - **OS Sandboxing:** The environment runs under the restricted Linux user `sami-dev` (no `sudo`). Never attempt to modify files outside `/var/www/samilab`.
 - **SQL Schema Governance (Library):** Zero automatic SQL schema modification via API. Any table creation or alteration must be queued in `schema_migrations` (`status = 'pending'`) and requires manual human approval inside the Admin console (`/admin`).
 - **Credential Hashing:** The 3 high-entropy Bearer API keys are stored as SHA-256 hashes. The single human Admin password uses PHP `password_hash()` (Argon2id) / `password_verify()`.
-- **Visual Design (Accessible Low-Glare Pale Edition — WCAG AAA):**
-  - Pure white (`#FFFFFF`) is strictly forbidden.
-  - Primary Background: Soft Stone `#EAEEF3` | Card Surface: Warm Paper `#F4F6F9` | 1px Borders: `#CBD5E1`.
-  - Primary Text: Deep Lab Navy `#121824` | Secondary Text: Slate Ink `#334155`.
-  - Accents: Deep Teal `#0D6E6E` | Science Blue `#1464B8` | Data Emerald `#0B6041`.
+- **Visual Design (Accessible Low-Glare Pale Edition — Accessibility First):**
+  - Prioritize visual accessibility, eye comfort (ME/CFS / photophobia), and high contrast. Pure white (`#FFFFFF`) is strictly forbidden.
+  - Default Pale Edition palette: Primary Background Soft Stone `#EAEEF3` | Card Surface Warm Paper `#F4F6F9` | 1px Borders `#CBD5E1` | Primary Text Deep Lab Navy `#121824` | Secondary Text Slate Ink `#334155` | Accents Deep Teal `#0D6E6E`, Science Blue `#1464B8`, Data Emerald `#0B6041` (dark mode optional).
 - **Open Licensing:** Source code is licensed under the **MIT License**; original editorial content and methodological review grids under **CC BY 4.0**; factual study metadata exports under **CC0** (strictly excluding internal `fulltext` and copyrighted abstracts).
 
 ## 6. SPECIALIZED MODEL & TOOL STANDARDS (PHASE 1)

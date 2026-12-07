@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Sync read-only Markdown mirrors from Google Drive into /memory/
-# Usage: ./scripts/sync-drive.sh [all|inbox|vision]
+# Sync the read-only Markdown mirror of the Google Drive Vision document into memory/VISION.md.
+# Usage: ./scripts/sync-drive.sh [vision]
 
 set -euo pipefail
 
@@ -13,57 +13,42 @@ if [ ! -f "$ENV_FILE" ]; then
   exit 1
 fi
 
-# Load local document IDs
+# Load local document ID
+# shellcheck source=/dev/null
 source "$ENV_FILE"
 
-TARGET="${1:-all}"
+TARGET="${1:-vision}"
+if [ "$TARGET" != "vision" ]; then
+  echo "Usage: $0 [vision]" >&2
+  exit 1
+fi
 
-sync_doc() {
-  local label="$1"
-  local doc_id="$2"
-  local dest="$3"
+DOC_ID="${GDRIVE_VISION_DOC_ID:-}"
+DEST="${REPO_ROOT}/memory/VISION.md"
 
-  if [ -z "$doc_id" ]; then
-    echo "Error: Missing Google Doc ID for ${label} in .env.local." >&2
-    exit 1
-  fi
+if [ -z "$DOC_ID" ]; then
+  echo "Error: Missing GDRIVE_VISION_DOC_ID in .env.local." >&2
+  exit 1
+fi
 
-  local url="https://docs.google.com/document/d/${doc_id}/export?format=md"
-  local tmp_file
-  tmp_file="$(mktemp)"
+URL="https://docs.google.com/document/d/${DOC_ID}/export?format=md"
+TMP_FILE="$(mktemp)"
 
-  # Download Markdown export from Google Docs
-  if ! curl -fsSL "$url" -o "$tmp_file"; then
-    rm -f "$tmp_file"
-    echo "Error: Failed to download ${label}." >&2
-    exit 1
-  fi
+# Download Markdown export from Google Docs
+if ! curl -fsSL "$URL" -o "$TMP_FILE"; then
+  rm -f "$TMP_FILE"
+  echo "Error: Failed to download Vision document." >&2
+  exit 1
+fi
 
-  # Guard against Google auth redirect returning an HTML login page
-  if [ ! -s "$tmp_file" ] || head -n 5 "$tmp_file" | grep -qiE "<!doctype html|<html"; then
-    rm -f "$tmp_file"
-    echo "Error: Received HTML or empty content for ${label}. Check Drive link sharing permissions." >&2
-    exit 1
-  fi
+# Guard against Google auth redirect returning an HTML login page
+if [ ! -s "$TMP_FILE" ] || head -n 5 "$TMP_FILE" | grep -qiE "<!doctype html|<html"; then
+  rm -f "$TMP_FILE"
+  echo "Error: Received HTML or empty content for Vision. Check Drive link sharing permissions." >&2
+  exit 1
+fi
 
-  mkdir -p "$(dirname "$dest")"
-  mv "$tmp_file" "$dest"
-  echo "Synced ${label} -> ${dest}"
-}
-
-case "$TARGET" in
-  inbox)
-    sync_doc "Inbox" "${GDRIVE_INBOX_DOC_ID:-}" "${REPO_ROOT}/memory/INBOX.md"
-    ;;
-  vision)
-    sync_doc "Vision" "${GDRIVE_VISION_DOC_ID:-}" "${REPO_ROOT}/memory/VISION.md"
-    ;;
-  all)
-    sync_doc "Inbox" "${GDRIVE_INBOX_DOC_ID:-}" "${REPO_ROOT}/memory/INBOX.md"
-    sync_doc "Vision" "${GDRIVE_VISION_DOC_ID:-}" "${REPO_ROOT}/memory/VISION.md"
-    ;;
-  *)
-    echo "Usage: $0 [all|inbox|vision]" >&2
-    exit 1
-    ;;
-esac
+mkdir -p "$(dirname "$DEST")"
+chmod 644 "$TMP_FILE"
+mv "$TMP_FILE" "$DEST"
+echo "Synced Vision -> ${DEST}"

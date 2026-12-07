@@ -1,33 +1,36 @@
 {
-  "hooks": {
+  "sync-vision": {
     "SessionStart": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "./scripts/sync-drive.sh all"
-          }
-        ]
+        "type": "command",
+        "command": "../scripts/hooks/sync-vision.sh",
+        "timeout": 15
       }
-    ],
+    ]
+  },
+  "block-env-local": {
     "PreToolUse": [
       {
-        "matcher": "Read|Edit|Write|MultiEdit|Bash|run_command|view_file|replace_file_content",
+        "matcher": "read_file|edit_file|write_file|run_command|Read|Edit|Write|MultiEdit|Bash|view_file|replace_file_content",
         "hooks": [
           {
             "type": "command",
-            "command": "./scripts/hooks/block-env-local.sh"
+            "command": "../scripts/hooks/block-env-local.sh",
+            "timeout": 10
           }
         ]
       }
-    ],
+    ]
+  },
+  "lint-php": {
     "PostToolUse": [
       {
-        "matcher": "Edit|Write|MultiEdit|replace_file_content|write_to_file",
+        "matcher": "edit_file|write_file|Edit|Write|MultiEdit|replace_file_content|write_to_file",
         "hooks": [
           {
             "type": "command",
-            "command": "./scripts/hooks/lint-php.sh"
+            "command": "../scripts/hooks/lint-php.sh",
+            "timeout": 15
           }
         ]
       }

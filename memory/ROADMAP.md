@@ -43,20 +43,14 @@
 +-------------------------------+         +-------------------------------+
 ```
 
-## **Harnais de développement Phase 0 (Local NAS + VS Code / Kilo Code + Git Cloud)**
-- **Point d'entrée unique & Bascule multi-modèles (VS Code + Kilo Code) :** Pilotage en Remote-SSH sur le NAS Ubuntu. Règles globales dans `AGENTS.md`, 5 rôles dans `.kilo/agent/*.md` (permissions Git appliquées par agent) :
-  - `sami-orchestrator` (Fable latest) : direction globale, checkpoints, Validation Gate, seul committer.
-  - `sami-architect-opus` (Opus) : fondations critiques (schéma MariaDB, SHA-256, routeur), délégation automatique du reste à `sami-coder-sonnet` via l'outil Kilo `task` (nommé `new_task` dans les directives Inbox).
-  - `sami-coder-sonnet` (Sonnet) : exécution des listes de tâches cadrées.
-  - `sami-fast-worker` (Haiku / A-B) : tâches courtes et jeux de test, tag `[model: <nom>]` obligatoire.
-  - `sami-challenger` (Gemini / ChatGPT / Argon) : revue critique en lecture seule.
-  - **Source unique des rôles :** toute création, modification ou restriction d'outil d'un agent se fait dans son fichier `.kilo/agent/<slug>.md` (l'ancien fichier de modes monolithique est retiré).
+## **Harnais de développement Phase 0 (Local NAS + Antigravity + VS Code / Kilo Code + Git Cloud)**
+- **Environnement principal (Antigravity) & secondaire (VS Code + Kilo Code) :** Pilotage directement sur le NAS Ubuntu (`/var/www/samilab`). Règles globales dans `AGENTS.md`, hooks déterministes Antigravity dans `.agents/hooks.json` (`SessionStart` synchronisation de `memory/VISION.md`, `PreToolUse` blocage d'accès direct à `.env.local`/`.env.deploy`, `PostToolUse` `php -l` automatique). La configuration VS Code + Kilo Code (`.kilo/agent/sami-dev.md`, tâche `.vscode/tasks.json`) est conservée en appoint. Règle de cohabitation Git : ne jamais exécuter Antigravity et Kilo simultanément sur le dépôt ; commiter et mettre à jour `STATE.md` / `WORKLOG.md` avant de basculer.
 - **Cloisonnement système (`sami-dev`) :** Exécution sous un utilisateur Linux dédié sans privilèges `sudo`, limité strictement aux dossiers du projet (`/var/www/samilab`) et à la base MariaDB de test (`samilab_library_test`), rendant toute suppression accidentelle de l'OS physiquement impossible.
-- **Pont Inbox (Gemini → harnais) :** `scripts/sync-inbox.sh` télécharge le Google Doc « Directives Inbox » vers `/memory/INBOX.md` (zéro token IA) ; l'Orchestrateur intègre chaque nouvel `[ID: ...]` et le consigne dans `STATE.md`.
-- **Facturation & quota cron (Kilo Pass Starter) :** Les futurs scripts cron d'ingestion/analyse passent par Kilo Gateway pour écouler les crédits bonus mensuels, avec un quota quotidien strict préservant un coussin pour le travail interactif.
+- **Miroir Vision (Google Drive → `/memory/VISION.md`) :** `scripts/sync-drive.sh` télécharge en lecture seule le document Google Drive *« Sami: an ME/CFS research agent »* vers `/memory/VISION.md` (zéro token IA), déclenché automatiquement à l'ouverture de session Antigravity (`.agents/hooks.json`) et de VS Code (`.vscode/tasks.json`). Les anciens ponts `INBOX`/`OUTBOX` sont retirés.
+- **Facturation & quota cron (Kilo Pass Starter / quotas API) :** Les futurs scripts cron d'ingestion/analyse respecteront un quota quotidien strict préservant un coussin pour le travail interactif.
 - **Mémoire unique unifiée (`/memory/` + Git Cloud Open Source) :**
-  1. Fin de la séparation entre Google Docs et fichiers locaux : dès l'initialisation du dépôt Git, ce Carnet de route stratégique devient `/memory/ROADMAP.md` (accompagné de `STATE.md` et `WORKLOG.md`), servant de source de vérité unique partagée par tous les modèles.
-  2. Sauvegarde nuagique versionnée via un dépôt **Git (GitHub, public)**. Aucun commit/push automatique : l'Orchestrateur committe et pousse chaque checkpoint uniquement après sa Validation Gate (`git diff`, zéro secret, zéro changement de mode) et l'approbation explicite de Richard (`.gitignore` strict + `.env.local` / `.env.deploy` / `config.local.php`).
+  1. `/memory/ROADMAP.md`, `/memory/STATE.md` et `/memory/WORKLOG.md` forment la source de vérité opérationnelle partagée par tous les modèles (en complément du miroir lecture seule `/memory/VISION.md`).
+  2. Sauvegarde nuagique versionnée via un dépôt **Git (GitHub, public)**. Aucun commit/push automatique : chaque checkpoint passe par la Validation Gate (`git diff`, zéro secret, zéro changement de mode) et l'approbation explicite de Richard (`.gitignore` strict + `.env.local` / `.env.deploy` / `config.local.php`).
 
 ## **Harnais d'orchestration (MindStudio)**
 - **Infrastructure Cloud :** Élimination de la maintenance locale.
@@ -129,7 +123,7 @@
   - **Code source logiciel (GitHub) :** **MIT License** (ou GPLv3 pour compatibilité WordPress/MediaWiki), intégralement commenté et documenté en anglais.
   - **Contenu éditorial & grilles méthodologiques :** **Creative Commons Attribution 4.0 International (`CC BY 4.0`)**.
   - **Métadonnées factuelles brutes de la Librairie :** **`CC0` (Domaine public)**.
-- **Thème par défaut — Édition Pâle Accessible (Anti-éblouissement / WCAG AAA / Zéro bruit) :**
+- **Thème par défaut — Édition Pâle Accessible (Priorité accessibilité & anti-éblouissement / Zéro `#FFFFFF` / Zéro bruit) :**
   1. **Soft Stone (Fond principal sans éblouissement, zéro `#FFFFFF`) :** `#EAEEF3` (RGB : 234, 238, 243)
   2. **Warm Paper (Surface des cartes & encadrés) :** `#F4F6F9` (RGB : 244, 246, 249)
   3. **Subtle Border (Séparateurs fins `1px`) :** `#CBD5E1` (RGB : 203, 213, 225)
@@ -151,8 +145,8 @@
 
 # **6. Suivi des chantiers et mémoire d'état**
 ## **A. En cours (Focus actif — Phase 0)**
-- **Statut :** Chantier 0.1 sur WHC Pro finalisé : DNS Cloudflare + SSL/TLS (Full Strict) opérationnels ; PHP 8.3 et MariaDB 10.11.19 LTS actifs ; WordPress installé sur `samilab.io` (mode banc d'essai / `noindex`) ; MediaWiki installé et configuré sur `wiki.samilab.io` (accès publics verrouillés, licence CC BY 4.0, logos et palette Édition Pâle Accessible via SFTP).
-- **Prochaine micro-étape :** Finaliser le harnais multi-agents local sur le NAS (`README-INSTALLATION-NAS.md` : permissions `sami-dev`, secrets locaux, accès Git, Remote-SSH, Kilo Code) et lancer les Chantiers 0.2 (`sami-governance.php`) et 0.3 (`library.samilab.io` en PHP 8.3).
+- **Statut :** Chantier 0.1 sur WHC Pro terminé (`samilab.io`, `wiki.samilab.io`, `library.samilab.io`). Harnais local NAS terminé et migré sous **Antigravity** (`.agents/hooks.json`, suppression `INBOX`/`OUTBOX`, VS Code + Kilo conservés en appoint). Moteur de veille stratégique quotidienne (`tools/watch/` + automation `Sami Daily Strategic Watch`) implémenté et testé sur `wordpress.test`.
+- **Prochaine micro-étape :** Préparer et exécuter le chantier **Design, Marque & Architecture d'information (`/design/`)** (« 1 système, 3 densités ») avant d'engager les Chantiers 0.2 (`sami-governance.php`) et 0.3 (`library.samilab.io` en PHP 8.3).
 
 ## **B. Feuille de route priorisée — Phase 0 (Chantiers d'initialisation technique)**
 1. **Chantier 0.1 — Socle d'hébergement & Installations (WHC Pro) [FAIT] :** Déployer WordPress (`samilab.io`), MediaWiki (`wiki.samilab.io`) et la base de données MariaDB/MySQL (`library.samilab.io`) avec sécurisation TLS 1.3 / Cloudflare Full Strict et HSTS.

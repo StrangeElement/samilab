@@ -2,9 +2,9 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Sami: Sync Drive (All)",
+      "label": "Sami: Sync Drive (Vision)",
       "type": "shell",
-      "command": "./scripts/sync-drive.sh all",
+      "command": "./scripts/sync-drive.sh",
       "runOptions": {
         "runOn": "folderOpen"
       },
@@ -12,26 +12,6 @@
         "reveal": "silent",
         "panel": "shared",
         "focus": false
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Sami: Sync Drive (Inbox only)",
-      "type": "shell",
-      "command": "./scripts/sync-drive.sh inbox",
-      "presentation": {
-        "reveal": "silent",
-        "panel": "shared"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Sami: Sync Drive (Vision only)",
-      "type": "shell",
-      "command": "./scripts/sync-drive.sh vision",
-      "presentation": {
-        "reveal": "silent",
-        "panel": "shared"
       },
       "problemMatcher": []
     }
