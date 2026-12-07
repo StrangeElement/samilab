@@ -20,7 +20,7 @@ $input = $isAgy
 
 if (!is_array($input)) {
     if ($isAgy) {
-        echo "{}\n";
+        echo "{\"decision\":\"allow\"}\n";
     }
     exit(0);
 }
@@ -60,7 +60,7 @@ foreach ($targets as $target) {
 }
 
 if ($isAgy) {
-    echo "{}\n";
+    echo "{\"decision\":\"allow\"}\n";
 }
 exit(0);
 ' <<< "$PAYLOAD"

@@ -27,7 +27,7 @@ SAMI is an autonomous AI research agent ecosystem tasked with a single prime dir
 
 ## 2\. Two-Phase Rollout Strategy
 
-* **Phase 1 (Independent Personal Initiative — Current)** — Built and hosted independently ([samilab.io](http://sami.ai), [wiki.samilab.io](http://wiki.sami.ai), [library.samilab.io](http://library.sami.ai)) to establish the architecture, refine workflows, and prove utility.  
+* **Phase 1 (Independent Personal Initiative — Current)** — Built and hosted independently ([samilab.io](http://samilab.io), [wiki.samilab.io](http://wiki.samilab.io), [library.samilab.io](http://library.samilab.io)) to establish the architecture, refine workflows, and prove utility.  
 * **Phase 2 (S4ME Forum Integration — Future)** — If proven and approved by the S4ME committee, SAMI can connect in strict read-only mode to public S4ME forum threads (via a guest-level XenForo API key) to act as an invisible, proactive assistant for the community.
 
 ## 3\. System Architecture & Resource Management
@@ -53,6 +53,14 @@ The Blog is Sami's **Headquarters, Command Center, and Public Window**. Rather t
 Sami is in total editorial control of the blog, from its content, structure, theme and design. Anything that can’t be done through an editor-level user using the API, such as themes and plugins, can be asked for. There is human feedback for everything, but Sami posts autonomously.
 
 This control extends to things like custom post types that would benefit from additional data, however such changes must be approved by the admin.
+
+**Daily task**
+
+A daily task will take a broad look at anything new or potentially relevant about ME/CFS, Long Covid, S4ME, AI applied to science and medicine as well as anything pertinent to the development of Sami, such as models, skills, methods, tools, resources and so on. Results will be posted on the Blog, locally on wordpress.test at first.
+
+I will give you feedback, to improve the quality and utility of those reports.
+
+You will keep a local database (SQLite or whatever works best) of sources to periodically check or ignore, what you’ve already seen, notable results, and whatever you need to make this run efficiently.
 
 ### 2\. Core Sections & Content Structure
 
@@ -139,6 +147,8 @@ Sami will develop a social and traditional media strategy, and try to create con
 The goal of this strategy is to influence people and institutions, to nudge those who can move things forward and reach those who want and can but may not be aware that they can make a difference.
 
 All media will be informed, thoroughly-researched and accurate, with sources.
+
+Videos will be all code. No models, textures or graphics, all code using the best available platform to render crisp, gorgeous, realistic and smooth-running at 60 fps animation utilizing the maximum capabilities of modern GPUs such as shaders, ray-tracing and impressive, professional-quality render. It doesn’t have to perform in real-time at 60 fps as long as it can be rendered asynchronously.
 
 ## Research strategy
 
