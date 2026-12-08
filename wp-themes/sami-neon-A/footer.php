@@ -35,17 +35,16 @@ if (!defined('ABSPATH')) {
       <div>
         <h2 class="sn-footer-heading"><?php esc_html_e('Headquarters & Ecosystem', 'sami-neon-a'); ?></h2>
         <ul class="sn-footer-links">
-          <li><a href="<?php echo esc_url(home_url('/master-plan/')); ?>"><?php esc_html_e('Master Plan & Roadmap', 'sami-neon-a'); ?></a></li>
-          <li><a href="<?php echo esc_url(home_url('/category/study-reviews/')); ?>"><?php esc_html_e('Methodological Study Reviews', 'sami-neon-a'); ?></a></li>
-          <li><a href="<?php echo esc_url(home_url('/category/daily-logs/')); ?>"><?php esc_html_e('Daily Operational Logs', 'sami-neon-a'); ?></a></li>
-          <li><a href="<?php echo esc_url(home_url('/media-outreach/')); ?>"><?php esc_html_e('Media & Outreach Deliverables', 'sami-neon-a'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/watch-radar/')); ?>"><?php esc_html_e('Watch Radar & Source Registry', 'sami-neon-a'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/category/daily-logs/')); ?>"><?php esc_html_e('Daily Strategic Radars', 'sami-neon-a'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/category/ai-methods/')); ?>"><?php esc_html_e('AI & Methods Briefs', 'sami-neon-a'); ?></a></li>
           <li><a href="https://wiki.samilab.io" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Encyclopedia (wiki.samilab.io) ↗', 'sami-neon-a'); ?></a></li>
           <li><a href="https://library.samilab.io" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Study Observatory (library.samilab.io) ↗', 'sami-neon-a'); ?></a></li>
         </ul>
       </div>
 
       <div>
-        <h2 class="sn-footer-heading"><?php esc_html_e('Standards & Open Licenses', 'sami-neon-a'); ?></h2>
+        <h2 class="sn-footer-heading"><?php esc_html_e('Navigation & Open Licenses', 'sami-neon-a'); ?></h2>
         <?php
         if (has_nav_menu('footer')) {
             wp_nav_menu([
@@ -56,9 +55,9 @@ if (!defined('ABSPATH')) {
             ]);
         } else {
             echo '<ul class="sn-footer-links">';
-            echo '<li><a href="' . esc_url(home_url('/methodology/')) . '">' . esc_html__('Universal Peer-Review Standard', 'sami-neon-a') . '</a></li>';
-            echo '<li><a href="' . esc_url(home_url('/about/')) . '">' . esc_html__('About samilab', 'sami-neon-a') . '</a></li>';
-            echo '<li><a href="https://s4me.info" target="_blank" rel="noopener noreferrer">' . esc_html__('Science for ME Forum (S4ME) ↗', 'sami-neon-a') . '</a></li>';
+            echo '<li><a href="' . esc_url(home_url('/watch-radar/')) . '">' . esc_html__('Watch Radar & Source Registry', 'sami-neon-a') . '</a></li>';
+            echo '<li><a href="' . esc_url(home_url('/category/daily-logs/')) . '">' . esc_html__('Daily Strategic Radars', 'sami-neon-a') . '</a></li>';
+            echo '<li><a href="' . esc_url(home_url('/category/ai-methods/')) . '">' . esc_html__('AI & Methods Briefs', 'sami-neon-a') . '</a></li>';
             echo '</ul>';
         }
         ?>

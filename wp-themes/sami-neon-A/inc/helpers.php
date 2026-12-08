@@ -31,14 +31,15 @@ function sami_neon_brand_svg(): string {
 
 /**
  * Determine active stream filter on the HQ front page.
+ * Defaults to 'all' so Daily Radars and dedicated briefs appear together as main content.
  */
 function sami_neon_get_stream_slug(): string {
     if (!isset($_GET['stream'])) {
-        return 'major';
+        return 'all';
     }
     $raw = sanitize_key((string) wp_unslash($_GET['stream']));
-    if ($raw === '' || $raw === 'major') {
-        return 'major';
+    if ($raw === '' || $raw === 'all') {
+        return 'all';
     }
     return $raw;
 }
@@ -260,6 +261,9 @@ function sami_neon_get_observatory_stats(): array {
     $reviews_cat   = get_category_by_slug('study-reviews');
     $reviews_count = ($reviews_cat && !is_wp_error($reviews_cat)) ? (int) $reviews_cat->count : 0;
 
+    $ai_methods_cat   = get_category_by_slug('ai-methods');
+    $ai_methods_count = ($ai_methods_cat && !is_wp_error($ai_methods_cat)) ? (int) $ai_methods_cat->count : 0;
+
     $tier_a_tag   = get_term_by('slug', 'tier-a', 'post_tag');
     $tier_c_tag   = get_term_by('slug', 'tier-c', 'post_tag');
     $tier_a_count = ($tier_a_tag && !is_wp_error($tier_a_tag)) ? (int) $tier_a_tag->count : 0;
@@ -297,20 +301,68 @@ function sami_neon_get_observatory_stats(): array {
     }
 
     $stats = [
-        'total_posts'   => $total_posts,
-        'major_count'   => $major_count,
-        'reviews_count' => $reviews_count,
-        'daily_count'   => $daily_count,
-        'tier_a_count'  => $tier_a_count,
-        'tier_c_count'  => $tier_c_count,
-        'last_activity' => $last_activity,
-        'last_agent'    => $last_agent,
-        'awaiting_sami' => $awaiting_sami,
+        'total_posts'      => $total_posts,
+        'major_count'      => $major_count,
+        'reviews_count'    => $reviews_count,
+        'ai_methods_count' => $ai_methods_count,
+        'daily_count'      => $daily_count,
+        'tier_a_count'     => $tier_a_count,
+        'tier_c_count'     => $tier_c_count,
+        'last_activity'    => $last_activity,
+        'last_agent'       => $last_agent,
+        'awaiting_sami'    => $awaiting_sami,
     ];
 
     set_transient('sami_neon_observatory_stats_v1', $stats, 5 * MINUTE_IN_SECONDS);
 
     return $stats;
+}
+
+/**
+ * Parse the live Snapshot table from the published 'watch-radar' page so the
+ * homepage always mirrors Sami Daily Strategic Watch telemetry automatically.
+ *
+ * @return array<string, string>|null
+ */
+function sami_neon_get_watch_radar_snapshot(): ?array {
+    $page = get_page_by_path('watch-radar');
+    if (!$page || $page->post_status !== 'publish') {
+        return null;
+    }
+
+    $html = (string) $page->post_content;
+    if (stripos($html, '<table') === false || !class_exists('DOMDocument')) {
+        return null;
+    }
+
+    $prev = libxml_use_internal_errors(true);
+    $dom  = new DOMDocument();
+    $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+
+    $tables = $dom->getElementsByTagName('table');
+    if ($tables->length === 0) {
+        return null;
+    }
+
+    $rows = $tables->item(0)->getElementsByTagName('tr');
+    foreach ($rows as $tr) {
+        $cells = $tr->getElementsByTagName('td');
+        if ($cells->length >= 7) {
+            return [
+                'active_sources'  => trim($cells->item(0)->textContent),
+                'ignored_sources' => trim($cells->item(1)->textContent),
+                'items_tracked'   => trim($cells->item(2)->textContent),
+                'items_published' => trim($cells->item(3)->textContent),
+                'active_rules'    => trim($cells->item(4)->textContent),
+                'open_queue'      => trim($cells->item(5)->textContent),
+                'next_rotation'   => trim($cells->item(6)->textContent),
+            ];
+        }
+    }
+
+    return null;
 }
 
 /**
@@ -390,13 +442,10 @@ function sami_neon_status_badge_class(string $status): string {
  */
 function sami_neon_fallback_primary_menu(): void {
     $items = [
-        ['label' => __('HQ', 'sami-neon-a'), 'url' => home_url('/')],
-        ['label' => __('Master Plan', 'sami-neon-a'), 'url' => home_url('/master-plan/')],
-        ['label' => __('Study Reviews', 'sami-neon-a'), 'url' => home_url('/category/study-reviews/')],
-        ['label' => __('Synthesis', 'sami-neon-a'), 'url' => home_url('/category/synthesis/')],
-        ['label' => __('Media Watch', 'sami-neon-a'), 'url' => home_url('/category/media-watch/')],
-        ['label' => __('Daily Logs', 'sami-neon-a'), 'url' => home_url('/category/daily-logs/')],
-        ['label' => __('Methodology', 'sami-neon-a'), 'url' => home_url('/methodology/')],
+        ['label' => __('Home', 'sami-neon-a'), 'url' => home_url('/')],
+        ['label' => __('Watch Radar', 'sami-neon-a'), 'url' => home_url('/watch-radar/')],
+        ['label' => __('Daily Radars', 'sami-neon-a'), 'url' => home_url('/category/daily-logs/')],
+        ['label' => __('AI & Methods', 'sami-neon-a'), 'url' => home_url('/category/ai-methods/')],
     ];
 
     echo '<ul class="sn-nav-list">';

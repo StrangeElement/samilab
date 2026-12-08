@@ -94,7 +94,7 @@ if (!defined('ABSPATH')) {
           type="search"
           name="s"
           value="<?php echo esc_attr(get_search_query()); ?>"
-          placeholder="<?php esc_attr_e('Search studies, PEM, Tier A…', 'sami-neon-a'); ?>"
+          placeholder="<?php esc_attr_e('Search radar, ME/CFS, AI methods…', 'sami-neon-a'); ?>"
         >
       </form>
     </div>

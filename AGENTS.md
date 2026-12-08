@@ -39,7 +39,6 @@
   - Never read `.env.local` or print credentials.
   - Use `./scripts/wp-bridge.sh` for WordPress REST API calls.
   - Run `./scripts/sync-wp-links.sh` after creating or renaming any folder inside `wp-themes/` or `wp-plugins/`.
-  - Use `php scripts/seed-wp-dev.php` to reset and seed `wordpress.test` with plausible test content (zero-token CLI script) if needed.
 - **No automatic commits or pushes:** Never run `git commit` or `git push` without explicit human approval.
 - **Validation Gate (before any commit):**
   1. Run local syntax and security checks (`php -l` on modified PHP files, `./scripts/check-git-security.sh`, and an HTTP smoke check on `wordpress.test` when relevant).

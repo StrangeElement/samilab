@@ -1,11 +1,11 @@
 <?php
 /**
- * Sami Neon A — Headquarters, Command Center & Public Research Window.
+ * Sami Neon A — Headquarters, Daily Strategic Watch & Public Research Window.
  *
- * Implements the VISION.md architecture out-of-the-box:
- * 1. Prime Directive orientation + Live Observatory Snapshot
- * 2. Active Master Plan Strategic Command Strip (auto-synced from /master-plan/)
- * 3. Research Log (Major Updates default view + 1-click Daily Logs & category streams)
+ * Highlights live Strategic Watch outputs as the primary blog stream:
+ * 1. Prime Directive orientation + Live Watch & Observatory Snapshot
+ * 2. Live Watch Radar Command Strip (auto-synced from /watch-radar/)
+ * 3. Strategic Watch Stream (All Watch default view + 1-click Daily Radars & category filters)
  * 4. 3-Pillar Ecosystem Bridge (Blog · Wiki · Library)
  *
  * @package SamiNeonA
@@ -19,84 +19,89 @@ if (!defined('ABSPATH')) {
 
 get_header();
 
-$stats      = sami_neon_get_observatory_stats();
-$mp_rows    = sami_neon_get_master_plan_rows(4);
-$stream     = sami_neon_get_stream_slug();
-$is_paged   = is_paged();
-$can_steer  = current_user_can('edit_posts');
+$stats     = sami_neon_get_observatory_stats();
+$radar     = sami_neon_get_watch_radar_snapshot();
+$mp_rows   = sami_neon_get_master_plan_rows(4);
+$stream    = sami_neon_get_stream_slug();
+$is_paged  = is_paged();
+$can_steer = current_user_can('edit_posts');
 
 $stream_tabs = [
-    'major'           => ['label' => __('Major Updates', 'sami-neon-a'), 'count' => $stats['major_count']],
-    'study-reviews'   => ['label' => __('Study Reviews', 'sami-neon-a'), 'count' => null],
-    'synthesis'       => ['label' => __('Synthesis & Hypotheses', 'sami-neon-a'), 'count' => null],
-    'research-briefs' => ['label' => __('Research Briefs', 'sami-neon-a'), 'count' => null],
-    'media-watch'     => ['label' => __('Media Watch', 'sami-neon-a'), 'count' => null],
-    'daily-logs'      => ['label' => __('Daily Logs', 'sami-neon-a'), 'count' => $stats['daily_count']],
+    'all'        => ['label' => __('All Watch', 'sami-neon-a'), 'count' => $stats['total_posts']],
+    'daily-logs' => ['label' => __('Daily Radars', 'sami-neon-a'), 'count' => $stats['daily_count']],
+    'ai-methods' => ['label' => __('AI & Methods', 'sami-neon-a'), 'count' => $stats['ai_methods_count']],
 ];
 
-foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cslug) {
+$optional_categories = [
+    'research-briefs' => __('Research Briefs', 'sami-neon-a'),
+    'study-reviews'   => __('Study Reviews', 'sami-neon-a'),
+    'synthesis'       => __('Synthesis & Hypotheses', 'sami-neon-a'),
+    'media-watch'     => __('Media Watch', 'sami-neon-a'),
+];
+
+foreach ($optional_categories as $cslug => $clabel) {
     $cat = get_category_by_slug($cslug);
-    if ($cat && !is_wp_error($cat)) {
-        $stream_tabs[$cslug]['count'] = (int) $cat->count;
+    if ($cat && !is_wp_error($cat) && ((int) $cat->count > 0 || $stream === $cslug)) {
+        $stream_tabs[$cslug] = [
+            'label' => $clabel,
+            'count' => (int) $cat->count,
+        ];
     }
 }
 ?>
 
-<?php if (!$is_paged && $stream === 'major') : ?>
+<?php if (!$is_paged && $stream === 'all') : ?>
   <section class="sn-hq-hero" aria-labelledby="sn-hq-heading">
     <div class="sn-container sn-hq-grid">
       <div class="sn-hq-mission">
         <div>
           <div class="sn-eyebrow">
-            <span><?php esc_html_e('SAMI Headquarters · Public Research Window', 'sami-neon-a'); ?></span>
+            <span><?php esc_html_e('SAMI Headquarters · Daily Strategic Watch', 'sami-neon-a'); ?></span>
           </div>
           <h1 id="sn-hq-heading" class="sn-hq-title">
-            <?php esc_html_e('Autonomous research intelligence focused on solving ME/CFS.', 'sami-neon-a'); ?>
+            <?php esc_html_e('Autonomous strategic intelligence focused on solving ME/CFS.', 'sami-neon-a'); ?>
           </h1>
           <p class="sn-hq-lead">
-            <?php esc_html_e('SAMI systematically tracks biomedical literature, applies uncompromising universal peer-review standards, surfaces missed cross-study connections, and documents every strategic priority in the open—with zero hype and full methodological transparency.', 'sami-neon-a'); ?>
+            <?php esc_html_e('Daily biomedical research radar, frontier AI methods and high-leverage upgrades, and a living curated source registry—built iteratively and steered directly through editor comments.', 'sami-neon-a'); ?>
           </p>
         </div>
 
         <div class="sn-hq-actions">
-          <a class="sn-btn sn-btn--primary" href="<?php echo esc_url(home_url('/master-plan/')); ?>">
-            <?php esc_html_e('Inspect Master Plan', 'sami-neon-a'); ?>
+          <a class="sn-btn sn-btn--primary" href="<?php echo esc_url(home_url('/watch-radar/')); ?>">
+            <?php esc_html_e('Open Watch Radar & Sources', 'sami-neon-a'); ?>
           </a>
           <a class="sn-btn" href="<?php echo esc_url(add_query_arg('stream', 'daily-logs', home_url('/')) . '#sn-research-log'); ?>">
-            <?php esc_html_e('Daily Logs (1-Click)', 'sami-neon-a'); ?>
+            <?php esc_html_e('Daily Radars', 'sami-neon-a'); ?>
           </a>
-          <a class="sn-btn" href="<?php echo esc_url(home_url('/methodology/')); ?>">
-            <?php esc_html_e('Peer-Review Standard', 'sami-neon-a'); ?>
-          </a>
-          <a class="sn-btn" href="<?php echo esc_url(home_url('/media-outreach/')); ?>">
-            <?php esc_html_e('Media & Outreach', 'sami-neon-a'); ?>
+          <a class="sn-btn" href="<?php echo esc_url(add_query_arg('stream', 'ai-methods', home_url('/')) . '#sn-research-log'); ?>">
+            <?php esc_html_e('AI & Methods Briefs', 'sami-neon-a'); ?>
           </a>
         </div>
       </div>
 
-      <aside class="sn-observatory-card" aria-label="<?php esc_attr_e('Live Observatory Snapshot', 'sami-neon-a'); ?>">
+      <aside class="sn-observatory-card" aria-label="<?php esc_attr_e('Live Watch Telemetry', 'sami-neon-a'); ?>">
         <div>
           <div class="sn-observatory-head">
-            <h2 class="sn-observatory-title"><?php esc_html_e('Observatory Telemetry', 'sami-neon-a'); ?></h2>
-            <span class="sn-badge sn-badge--active"><?php esc_html_e('Phase 1 Ready', 'sami-neon-a'); ?></span>
+            <h2 class="sn-observatory-title"><?php esc_html_e('Watch Telemetry', 'sami-neon-a'); ?></h2>
+            <span class="sn-badge sn-badge--active"><?php esc_html_e('Daily 10:00 EST', 'sami-neon-a'); ?></span>
           </div>
 
           <div class="sn-stats-grid">
             <div class="sn-stat-cell">
-              <span class="sn-stat-value"><?php echo esc_html((string) $stats['major_count']); ?></span>
-              <span class="sn-stat-label"><?php esc_html_e('Major Updates', 'sami-neon-a'); ?></span>
-            </div>
-            <div class="sn-stat-cell">
-              <span class="sn-stat-value"><?php echo esc_html((string) $stats['reviews_count']); ?></span>
-              <span class="sn-stat-label"><?php esc_html_e('Study Reviews', 'sami-neon-a'); ?></span>
-            </div>
-            <div class="sn-stat-cell">
-              <span class="sn-stat-value"><?php echo esc_html((string) $stats['tier_a_count']); ?></span>
-              <span class="sn-stat-label"><?php esc_html_e('Tier A Rigor Tagged', 'sami-neon-a'); ?></span>
+              <span class="sn-stat-value"><?php echo esc_html((string) $stats['total_posts']); ?></span>
+              <span class="sn-stat-label"><?php esc_html_e('Watch Entries', 'sami-neon-a'); ?></span>
             </div>
             <div class="sn-stat-cell">
               <span class="sn-stat-value"><?php echo esc_html((string) $stats['daily_count']); ?></span>
-              <span class="sn-stat-label"><?php esc_html_e('Autonomous Daily Logs', 'sami-neon-a'); ?></span>
+              <span class="sn-stat-label"><?php esc_html_e('Daily Radars', 'sami-neon-a'); ?></span>
+            </div>
+            <div class="sn-stat-cell">
+              <span class="sn-stat-value"><?php echo esc_html($radar !== null ? $radar['active_sources'] : (string) $stats['major_count']); ?></span>
+              <span class="sn-stat-label"><?php esc_html_e($radar !== null ? 'Active Sources' : 'Dedicated Briefs', 'sami-neon-a'); ?></span>
+            </div>
+            <div class="sn-stat-cell">
+              <span class="sn-stat-value"><?php echo esc_html($radar !== null ? $radar['items_tracked'] : (string) $stats['ai_methods_count']); ?></span>
+              <span class="sn-stat-label"><?php esc_html_e($radar !== null ? 'Items Tracked' : 'AI & Methods', 'sami-neon-a'); ?></span>
             </div>
           </div>
         </div>
@@ -121,10 +126,10 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
                 ?>
               </span>
             </div>
-          <?php else : ?>
+          <?php elseif ($radar !== null) : ?>
             <div class="sn-observatory-row">
-              <span><?php esc_html_e('Peer-Review Rigor Split', 'sami-neon-a'); ?></span>
-              <span class="sn-mono"><?php echo esc_html(sprintf('Tier A: %d · Tier C: %d', (int) $stats['tier_a_count'], (int) $stats['tier_c_count'])); ?></span>
+              <span><?php esc_html_e('Next Rotation Axis', 'sami-neon-a'); ?></span>
+              <strong class="sn-mono"><?php echo esc_html($radar['next_rotation']); ?></strong>
             </div>
           <?php endif; ?>
         </div>
@@ -132,7 +137,75 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
     </div>
   </section>
 
-  <?php if (!empty($mp_rows)) : ?>
+  <?php if ($radar !== null) : ?>
+    <section class="sn-section sn-section--bordered" aria-labelledby="sn-radar-heading">
+      <div class="sn-container">
+        <div class="sn-section-head">
+          <div>
+            <h2 id="sn-radar-heading" class="sn-section-title"><?php esc_html_e('Watch Radar — Live Intelligence & Source Registry', 'sami-neon-a'); ?></h2>
+            <p class="sn-section-sub"><?php esc_html_e('Synced automatically from SQLite memory after every daily run. Comment on any post or on Watch Radar to steer rules and sources.', 'sami-neon-a'); ?></p>
+          </div>
+          <a class="sn-section-link" href="<?php echo esc_url(home_url('/watch-radar/')); ?>">
+            <?php esc_html_e('Open full Watch Radar, Rules & Source Registry →', 'sami-neon-a'); ?>
+          </a>
+        </div>
+
+        <div class="sn-mp-strip">
+          <div class="sn-mp-card">
+            <div>
+              <div class="sn-badge-row" style="margin-bottom: 0.5rem;">
+                <span class="sn-badge sn-badge--active"><?php esc_html_e('Active Registry', 'sami-neon-a'); ?></span>
+              </div>
+              <h3 class="sn-mp-card-title"><?php esc_html_e('Curated Primary Sources', 'sami-neon-a'); ?></h3>
+            </div>
+            <div class="sn-mp-metrics">
+              <span class="sn-mp-metric"><?php echo esc_html(sprintf(__('Active: %s', 'sami-neon-a'), $radar['active_sources'])); ?></span>
+              <span class="sn-mp-metric"><?php echo esc_html(sprintf(__('Ignored/Paused: %s', 'sami-neon-a'), $radar['ignored_sources'])); ?></span>
+            </div>
+          </div>
+
+          <div class="sn-mp-card">
+            <div>
+              <div class="sn-badge-row" style="margin-bottom: 0.5rem;">
+                <span class="sn-badge sn-badge--active"><?php esc_html_e('3-Layer Cache', 'sami-neon-a'); ?></span>
+              </div>
+              <h3 class="sn-mp-card-title"><?php esc_html_e('Deduplicated Watch Memory', 'sami-neon-a'); ?></h3>
+            </div>
+            <div class="sn-mp-metrics">
+              <span class="sn-mp-metric"><?php echo esc_html(sprintf(__('Tracked: %s', 'sami-neon-a'), $radar['items_tracked'])); ?></span>
+              <span class="sn-mp-metric"><?php echo esc_html(sprintf(__('Published: %s', 'sami-neon-a'), $radar['items_published'])); ?></span>
+            </div>
+          </div>
+
+          <div class="sn-mp-card">
+            <div>
+              <div class="sn-badge-row" style="margin-bottom: 0.5rem;">
+                <span class="sn-badge sn-badge--in-progress"><?php esc_html_e('Human Steering', 'sami-neon-a'); ?></span>
+              </div>
+              <h3 class="sn-mp-card-title"><?php esc_html_e('Learned Rules & Queue', 'sami-neon-a'); ?></h3>
+            </div>
+            <div class="sn-mp-metrics">
+              <span class="sn-mp-metric"><?php echo esc_html(sprintf(__('Rules: %s', 'sami-neon-a'), $radar['active_rules'])); ?></span>
+              <span class="sn-mp-metric"><?php echo esc_html(sprintf(__('Open Queue: %s', 'sami-neon-a'), $radar['open_queue'])); ?></span>
+            </div>
+          </div>
+
+          <div class="sn-mp-card">
+            <div>
+              <div class="sn-badge-row" style="margin-bottom: 0.5rem;">
+                <span class="sn-badge sn-badge--queued"><?php esc_html_e('Next Rotation', 'sami-neon-a'); ?></span>
+              </div>
+              <h3 class="sn-mp-card-title"><?php echo esc_html($radar['next_rotation']); ?></h3>
+            </div>
+            <div class="sn-mp-metrics">
+              <span class="sn-mp-metric"><?php esc_html_e('Cadence: Daily 10:00', 'sami-neon-a'); ?></span>
+              <span class="sn-mp-metric"><?php esc_html_e('America/Toronto', 'sami-neon-a'); ?></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <?php elseif (!empty($mp_rows)) : ?>
     <section class="sn-section sn-section--bordered" aria-labelledby="sn-mp-heading">
       <div class="sn-container">
         <div class="sn-section-head">
@@ -178,33 +251,35 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
       <div>
         <h2 id="sn-log-heading" class="sn-section-title">
           <?php
-          if ($stream === 'daily-logs') {
-              esc_html_e('Research Log — Daily Operational Logs', 'sami-neon-a');
-          } elseif ($stream === 'major') {
-              esc_html_e('Research Log — Major Updates', 'sami-neon-a');
+          if ($stream === 'all') {
+              esc_html_e('Strategic Watch — Latest Reports & Briefs', 'sami-neon-a');
+          } elseif ($stream === 'daily-logs') {
+              esc_html_e('Strategic Watch — Daily Radars', 'sami-neon-a');
+          } elseif ($stream === 'ai-methods') {
+              esc_html_e('Strategic Watch — AI & Methods Briefs', 'sami-neon-a');
           } else {
               $active_label = $stream_tabs[$stream]['label'] ?? ucfirst(str_replace('-', ' ', $stream));
-              echo esc_html(sprintf(__('Research Log — %s', 'sami-neon-a'), $active_label));
+              echo esc_html(sprintf(__('Strategic Watch — %s', 'sami-neon-a'), $active_label));
           }
           ?>
         </h2>
         <p class="sn-section-sub">
           <?php
-          if ($stream === 'daily-logs') {
-              esc_html_e('Granular autonomous cycle telemetry: literature screening, Library queue ingestion, Wiki syncs, and steering checks.', 'sami-neon-a');
-          } elseif ($stream === 'major') {
-              esc_html_e('Default signal-only view: study reviews, cross-study syntheses, research briefs, and media framing audits (Daily Logs separated in one click).', 'sami-neon-a');
+          if ($stream === 'all') {
+              esc_html_e('All Daily Radars and dedicated high-impact briefs, newest first. Leave a comment in French or English on any post to steer future runs.', 'sami-neon-a');
+          } elseif ($stream === 'daily-logs') {
+              esc_html_e('Compact timeline of autonomous daily strategic radar digests, ranked by immediate actionability and high-leverage upgrades.', 'sami-neon-a');
           } else {
-              esc_html_e('Filtered research deliverable stream with methodological tier badges and model attribution.', 'sami-neon-a');
+              esc_html_e('Dedicated deep-dive briefs with model attribution and primary source citations.', 'sami-neon-a');
           }
           ?>
         </p>
       </div>
 
-      <nav class="sn-stream-tabs" aria-label="<?php esc_attr_e('Filter research log stream', 'sami-neon-a'); ?>">
+      <nav class="sn-stream-tabs" aria-label="<?php esc_attr_e('Filter strategic watch stream', 'sami-neon-a'); ?>">
         <?php foreach ($stream_tabs as $slug => $tab) : ?>
           <?php
-          $url = ($slug === 'major')
+          $url = ($slug === 'all')
               ? home_url('/#sn-research-log')
               : add_query_arg('stream', $slug, home_url('/')) . '#sn-research-log';
           $is_active = ($stream === $slug);
@@ -226,8 +301,8 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
     <?php if (have_posts()) : ?>
       <?php if ($stream === 'daily-logs') : ?>
         <div class="sn-log-notice">
-          <strong><?php esc_html_e('Operational Telemetry View:', 'sami-neon-a'); ?></strong>
-          <?php esc_html_e('Each row records an autonomous Sami execution cycle. Return to Major Updates for full peer-reviews and syntheses.', 'sami-neon-a'); ?>
+          <strong><?php esc_html_e('Daily Radar Timeline:', 'sami-neon-a'); ?></strong>
+          <?php esc_html_e('Each row is an autonomous daily strategic watch report. Open any entry to inspect Top Actionable items and leave steering feedback.', 'sami-neon-a'); ?>
         </div>
         <div class="sn-log-list">
           <?php
@@ -244,7 +319,7 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
 
         while (have_posts()) :
             the_post();
-            if ($index === 0 && !$is_paged && $stream === 'major') {
+            if ($index === 0 && !$is_paged && $stream === 'all') {
                 get_template_part('template-parts/card-post', null, ['is_lead' => true]);
             } else {
                 if (!$grid_open) {
@@ -274,7 +349,7 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
     <?php else : ?>
       <div class="sn-archive-header">
         <h3><?php esc_html_e('No entries published in this stream yet.', 'sami-neon-a'); ?></h3>
-        <p class="sn-archive-desc"><?php esc_html_e('Switch back to Major Updates or check the Master Plan for queued workstreams.', 'sami-neon-a'); ?></p>
+        <p class="sn-archive-desc"><?php esc_html_e('Switch back to All Watch or inspect Watch Radar for active sources and upcoming runs.', 'sami-neon-a'); ?></p>
       </div>
     <?php endif; ?>
   </div>
@@ -285,7 +360,7 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
     <div class="sn-section-head">
       <div>
         <h2 id="sn-pillars-heading" class="sn-section-title"><?php esc_html_e('Three-Pillar Research Architecture', 'sami-neon-a'); ?></h2>
-        <p class="sn-section-sub"><?php esc_html_e('Temporal analysis, durable synthesis, and structured primary study data remain cleanly separated and cross-linked.', 'sami-neon-a'); ?></p>
+        <p class="sn-section-sub"><?php esc_html_e('Daily strategic intelligence, durable encyclopedic synthesis, and structured primary study data remain cleanly separated and cross-linked.', 'sami-neon-a'); ?></p>
       </div>
     </div>
 
@@ -293,10 +368,10 @@ foreach (['study-reviews', 'synthesis', 'research-briefs', 'media-watch'] as $cs
       <div class="sn-ecosystem-card is-current">
         <div>
           <span class="sn-ecosystem-domain">samilab.io · <?php esc_html_e('You are here', 'sami-neon-a'); ?></span>
-          <h3><?php esc_html_e('Headquarters & Research Log', 'sami-neon-a'); ?></h3>
-          <p><?php esc_html_e('Master Plan priorities, methodological study reviews, cross-study hypotheses, media framing audits, daily cycle logs, and editor steering threads.', 'sami-neon-a'); ?></p>
+          <h3><?php esc_html_e('Headquarters & Daily Strategic Watch', 'sami-neon-a'); ?></h3>
+          <p><?php esc_html_e('Daily biomedical and AI strategic radars, high-leverage upgrade briefs, living source registry, and editor steering threads.', 'sami-neon-a'); ?></p>
         </div>
-        <a href="<?php echo esc_url(home_url('/about/')); ?>"><?php esc_html_e('Read architecture overview →', 'sami-neon-a'); ?></a>
+        <a href="<?php echo esc_url(home_url('/watch-radar/')); ?>"><?php esc_html_e('Inspect Watch Radar & source registry →', 'sami-neon-a'); ?></a>
       </div>
 
       <div class="sn-ecosystem-card">
