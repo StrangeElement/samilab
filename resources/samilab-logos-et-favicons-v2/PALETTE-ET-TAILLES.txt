@@ -1,0 +1,20 @@
+SAMILAB — CHARTE DE COULEURS & CONTENU DU PACK
+==============================================
+
+Sous-titre officiel : ME/CFS RESEARCH AI & DATA
+
+PALETTE DE COULEURS (HEX / CSS) :
+---------------------------------
+- Fond sombre principal (Deep Navy)  : #121824  (RGB: 18, 24, 36)
+- Surface / Cartes (Slate Navy)      : #1A2333  (RGB: 26, 35, 51)
+- Cyan Bioluminescent (Primaire)     : #2CE5F6  (RGB: 44, 229, 246)
+- Émeraude / Menthe (Réseau / Data)  : #34E89E  (RGB: 52, 232, 158)
+- Bleu Profond (ADN / Science)       : #2589E6  (RGB: 37, 137, 230)
+- Turquoise "lab" (Texte accentué)   : #66B9B5  (RGB: 102, 185, 181)
+- Texte principal clair              : #F8FAFC
+- Texte secondaire (Sous-titre)      : #8A99AD
+
+DOSSIERS INCLUS :
+-----------------
+1. /dark_background/ : Versions sur fond #121824 (idéal pour les favicons, icônes d'application et en-têtes sombres).
+2. /transparent/     : Versions détourées sur fond transparent (PNG/ICO).

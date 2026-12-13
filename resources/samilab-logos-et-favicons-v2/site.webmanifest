@@ -1,0 +1,19 @@
+{
+  "name": "samilab \u2014 ME/CFS Research AI & Data",
+  "short_name": "samilab",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/wordpress-site-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#121824",
+  "background_color": "#121824",
+  "display": "standalone"
+}
