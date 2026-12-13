@@ -71,13 +71,15 @@ chown -R "$DEV_USER:$WEB_GROUP" "$PROJECT_DIR"
 find "$PROJECT_DIR" -path "$PROJECT_DIR/.git" -prune -o -type d -exec chmod 2775 {} +
 # Regular files: never executable by default (keeps Git modes clean).
 find "$PROJECT_DIR" -path "$PROJECT_DIR/.git" -prune -o -type f -exec chmod 664 {} +
-# Shell scripts: executable.
-find "$PROJECT_DIR/scripts" -maxdepth 1 -type f -name '*.sh' -exec chmod 755 {} +
+# Shell scripts (including hooks/) and CLI entrypoints: executable.
+find "$PROJECT_DIR/scripts" -type f -name '*.sh' -exec chmod 755 {} +
+[ -f "$PROJECT_DIR/tools/watch/watch_cli.py" ] && chmod 755 "$PROJECT_DIR/tools/watch/watch_cli.py"
 # Local secrets: owner-only (config.local.php must be readable by the web server).
 for secret in "$PROJECT_DIR/.env.local" "$PROJECT_DIR/.env.deploy" "$PROJECT_DIR/.env"; do
     [ -f "$secret" ] && chmod 600 "$secret"
 done
-for secret in "$PROJECT_DIR/library/config.local.php" "$PROJECT_DIR/wp-plugin/sami-governance/config.local.php"; do
+find "$PROJECT_DIR" -path "$PROJECT_DIR/.git" -prune -o -type f -name '*.secrets' -exec chmod 600 {} +
+for secret in "$PROJECT_DIR/library/config.local.php" "$PROJECT_DIR/wp-plugins/sami-governance/config.local.php"; do
     [ -f "$secret" ] && chmod 640 "$secret"
 done
 

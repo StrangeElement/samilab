@@ -55,8 +55,24 @@ DEFAULT_HTTP_TIMEOUT = 20
 DEFAULT_FEED_TTL_SECONDS = 12 * 3600
 DEFAULT_API_TTL_SECONDS = 24 * 3600
 
-# WordPress user IDs belonging to automated agent accounts (excluded from human feedback ingestion)
+# Default WordPress user IDs belonging to automated agent accounts
+# (override via SAMI_WATCH_AGENT_USER_IDS; restrict human authors via SAMI_WATCH_ALLOWED_AUTHOR_IDS)
 AGENT_WP_USER_IDS = {3, 4}
+
+
+def parse_int_id_set(raw: str | None) -> set[int] | None:
+    """Parse a comma-separated string of positive integer IDs, or return None if unset."""
+    if raw is None or not raw.strip():
+        return None
+    ids: set[int] = set()
+    for token in raw.split(","):
+        token = token.strip()
+        if not token:
+            continue
+        val = int(token)
+        if val > 0:
+            ids.add(val)
+    return ids
 
 # Hard-blocked domains while exclusion-s4me-phase1 rule is active
 S4ME_BLOCKED_DOMAINS = ("s4me.info",)
@@ -601,10 +617,14 @@ def call_wp_bridge(
     endpoint: str,
     payload: dict[str, Any] | None = None,
 ) -> Any:
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", agent):
+        raise ValueError(f"Invalid WordPress agent identifier: {agent!r}")
     cmd = [str(wp_bridge), agent, method.upper(), endpoint]
+    stdin_payload: str | None = None
     if payload is not None:
-        cmd.append(json.dumps(payload, ensure_ascii=False))
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        cmd.append("-")
+        stdin_payload = json.dumps(payload, ensure_ascii=False)
+    proc = subprocess.run(cmd, input=stdin_payload, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         raise RuntimeError(
             f"wp-bridge.sh failed (rc={proc.returncode}): {proc.stderr.strip() or proc.stdout.strip()}"
@@ -932,11 +952,21 @@ def cmd_sync_comments(args: argparse.Namespace) -> dict[str, Any]:
 
     post_title_cache: dict[int, str] = {}
     new_human_count = 0
+    skipped_unauthorized = 0
+
+    agent_ids = parse_int_id_set(os.environ.get("SAMI_WATCH_AGENT_USER_IDS")) or AGENT_WP_USER_IDS
+    allowed_human_ids = parse_int_id_set(
+        getattr(args, "allowed_author_ids", None) or os.environ.get("SAMI_WATCH_ALLOWED_AUTHOR_IDS")
+    )
 
     for c in fetched_new:
         cid = int(c.get("id", 0))
         author_id = int(c.get("author", 0))
-        if author_id in AGENT_WP_USER_IDS:
+        if author_id in agent_ids:
+            continue
+        # Reject anonymous public comments unconditionally; enforce explicit whitelist when configured
+        if author_id <= 0 or (allowed_human_ids is not None and author_id not in allowed_human_ids):
+            skipped_unauthorized += 1
             continue
 
         post_id = int(c.get("post", 0))
@@ -998,6 +1028,7 @@ def cmd_sync_comments(args: argparse.Namespace) -> dict[str, Any]:
     return {
         "ok": True,
         "new_human_comments": new_human_count,
+        "skipped_unauthorized": skipped_unauthorized,
         "last_wp_comment_id": max_seen_id,
         "pending_feedback": pending,
     }
@@ -1236,22 +1267,33 @@ def cmd_poll_due(args: argparse.Namespace) -> dict[str, Any]:
 
 def cmd_source_upsert(args: argparse.Namespace) -> dict[str, Any]:
     conn = open_db(Path(args.db))
-    if is_url_blocked(args.url, conn):
+    raw_url = args.url.strip()
+    canon_url = canonicalize_url(raw_url)
+    if is_url_blocked(canon_url, conn):
         conn.close()
         return {
             "ok": False,
             "error": "blocked_by_exclusion_rule",
-            "message": f"Domain '{extract_domain(args.url)}' is blocked by active rule 'exclusion-s4me-phase1'.",
+            "message": f"Domain '{extract_domain(canon_url)}' is blocked by active rule 'exclusion-s4me-phase1'.",
         }
 
     now_iso = utc_now_iso()
-    domain = extract_domain(args.url)
-    existing = conn.execute("SELECT id FROM sources WHERE url = ?", (args.url,)).fetchone()
+    domain = extract_domain(canon_url)
+    mark_checked = bool(getattr(args, "mark_checked", False))
+    existing = conn.execute(
+        "SELECT id, check_interval_days FROM sources WHERE url = ? OR url = ? LIMIT 1",
+        (canon_url, raw_url),
+    ).fetchone()
     if existing:
+        interval = args.interval_days if args.interval_days is not None else int(existing["check_interval_days"] or 3)
+        next_check = utc_add_days_iso(interval) if mark_checked else None
+        last_check = now_iso if mark_checked else None
         conn.execute(
             """
             UPDATE sources
-            SET name = COALESCE(?, name),
+            SET url = ?,
+                canonical_domain = ?,
+                name = COALESCE(?, name),
                 source_type = COALESCE(?, source_type),
                 axis = COALESCE(?, axis),
                 status = COALESCE(?, status),
@@ -1259,12 +1301,16 @@ def cmd_source_upsert(args: argparse.Namespace) -> dict[str, Any]:
                 trust_score = COALESCE(?, trust_score),
                 signal_score = COALESCE(?, signal_score),
                 check_interval_days = COALESCE(?, check_interval_days),
+                last_checked_at = COALESCE(?, last_checked_at),
+                next_check_at = COALESCE(?, next_check_at),
                 notes = COALESCE(?, notes),
                 reason = COALESCE(?, reason),
                 updated_at = ?
             WHERE id = ?
             """,
             (
+                canon_url,
+                domain,
                 args.name,
                 args.source_type,
                 args.axis,
@@ -1273,6 +1319,8 @@ def cmd_source_upsert(args: argparse.Namespace) -> dict[str, Any]:
                 args.trust_score,
                 args.signal_score,
                 args.interval_days,
+                last_check,
+                next_check,
                 args.notes,
                 args.reason,
                 now_iso,
@@ -1282,17 +1330,20 @@ def cmd_source_upsert(args: argparse.Namespace) -> dict[str, Any]:
         source_id = existing["id"]
         created = False
     else:
+        interval = args.interval_days if args.interval_days is not None else 3
+        last_check = now_iso if mark_checked else None
+        next_check = utc_add_days_iso(interval) if mark_checked else now_iso
         cur = conn.execute(
             """
             INSERT INTO sources (
                 name, url, canonical_domain, source_type, axis, status, priority,
-                trust_score, signal_score, check_interval_days, next_check_at, notes, reason
+                trust_score, signal_score, check_interval_days, last_checked_at, next_check_at, notes, reason
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 args.name or domain,
-                args.url,
+                canon_url,
                 domain,
                 args.source_type or "web",
                 args.axis or "general",
@@ -1300,8 +1351,9 @@ def cmd_source_upsert(args: argparse.Namespace) -> dict[str, Any]:
                 args.priority or "rotation",
                 args.trust_score if args.trust_score is not None else 3,
                 args.signal_score if args.signal_score is not None else 3,
-                args.interval_days if args.interval_days is not None else 3,
-                now_iso,
+                interval,
+                last_check,
+                next_check,
                 args.notes,
                 args.reason,
             ),
@@ -1318,6 +1370,50 @@ def cmd_source_upsert(args: argparse.Namespace) -> dict[str, Any]:
     row = dict(conn.execute("SELECT * FROM sources WHERE id = ?", (source_id,)).fetchone())
     conn.close()
     return {"ok": True, "created": created, "source": row}
+
+
+def cmd_source_mark_checked(args: argparse.Namespace) -> dict[str, Any]:
+    conn = open_db(Path(args.db))
+    row = None
+    if args.source_id is not None:
+        row = conn.execute("SELECT * FROM sources WHERE id = ?", (args.source_id,)).fetchone()
+    elif args.url:
+        raw_url = args.url.strip()
+        canon_url = canonicalize_url(raw_url)
+        row = conn.execute(
+            "SELECT * FROM sources WHERE url = ? OR url = ? LIMIT 1",
+            (canon_url, raw_url),
+        ).fetchone()
+    else:
+        conn.close()
+        raise SystemExit("Provide either --source-id or --url.")
+
+    if not row:
+        conn.close()
+        return {"ok": False, "error": "source_not_found"}
+
+    now_iso = utc_now_iso()
+    interval = args.interval_days if args.interval_days is not None else int(row["check_interval_days"] or 3)
+    next_check = utc_add_days_iso(interval)
+    conn.execute(
+        """
+        UPDATE sources
+        SET last_checked_at = ?,
+            next_check_at = ?,
+            updated_at = ?
+        WHERE id = ?
+        """,
+        (now_iso, next_check, now_iso, row["id"]),
+    )
+    if args.run_id:
+        conn.execute(
+            "UPDATE runs SET sources_checked = sources_checked + 1 WHERE id = ?",
+            (args.run_id,),
+        )
+    conn.commit()
+    updated = dict(conn.execute("SELECT * FROM sources WHERE id = ?", (row["id"],)).fetchone())
+    conn.close()
+    return {"ok": True, "source": updated}
 
 
 def cmd_source_list(args: argparse.Namespace) -> dict[str, Any]:
@@ -1697,7 +1793,7 @@ def build_watch_radar_html(conn: sqlite3.Connection) -> str:
     next_axis = axes[rot_idx % len(axes)] if axes else "biomedical"
 
     rules = conn.execute(
-        "SELECT slug, category, priority, rule_text, origin FROM rules WHERE active = 1 ORDER BY priority DESC, id ASC"
+        "SELECT slug, category, priority, rule_text, origin FROM rules WHERE active = 1 AND slug != 'exclusion-s4me-phase1' ORDER BY priority DESC, id ASC"
     ).fetchall()
     queue = conn.execute(
         "SELECT id, topic, axis, priority, origin, rationale FROM queue WHERE status = 'open' ORDER BY priority DESC, created_at ASC LIMIT 25"
@@ -1782,15 +1878,16 @@ def build_watch_radar_html(conn: sqlite3.Connection) -> str:
         )
     parts.append("</tbody></table>")
 
-    parts.append("<h2>Excluded &amp; Ignored Sources</h2>")
-    parts.append("<ul>")
-    if is_s4me_exclusion_active(conn):
-        parts.append("<li><strong>s4me.info</strong> — Hard-excluded during Phase 1 (<code>exclusion-s4me-phase1</code>; Phase 2 committee approval required).</li>")
-    for ig in ignored_sources:
-        parts.append(
-            f"<li><strong>{esc(ig['name'])}</strong> (<code>{esc(ig['canonical_domain'])}</code>) — {esc(ig['reason'] or 'Ignored/paused')}</li>"
-        )
-    parts.append("</ul>")
+    parts.append("<h2>Ignored &amp; Paused Sources</h2>")
+    if ignored_sources:
+        parts.append("<ul>")
+        for ig in ignored_sources:
+            parts.append(
+                f"<li><strong>{esc(ig['name'])}</strong> (<code>{esc(ig['canonical_domain'])}</code>) — {esc(ig['reason'] or 'Ignored/paused')}</li>"
+            )
+        parts.append("</ul>")
+    else:
+        parts.append("<p>No ignored or paused sources recorded.</p>")
 
     if entities:
         parts.append("<h2>Tracked Entities (Knowledge Graph Snapshot)</h2>")
@@ -1885,7 +1982,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--db", default=str(DEFAULT_DB), help="Path to SQLite database file")
     p.add_argument("--cache-dir", default=str(DEFAULT_CACHE_DIR), help="Path to Layer 2 disk cache directory")
     p.add_argument("--wp-bridge", default=str(DEFAULT_WP_BRIDGE), help="Path to scripts/wp-bridge.sh")
-    p.add_argument("--wp-agent", default="gemini", choices=("gemini", "claude"), help="WordPress agent identity")
+    p.add_argument("--wp-agent", default="gemini", help="WordPress agent identity configured in .env.local")
 
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -1910,6 +2007,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s_sync = sub.add_parser("sync-comments", help="Sync new human feedback comments from WordPress")
     s_sync.add_argument("--baseline-only", action="store_true", help="Advance watermark to current latest WP comment without queuing historical comments")
+    s_sync.add_argument("--allowed-author-ids", help="Comma-separated WP user IDs allowed to submit steering feedback (overrides SAMI_WATCH_ALLOWED_AUTHOR_IDS)")
 
     s_res = sub.add_parser("resolve-feedback", help="Mark feedback processed and optionally reply on WordPress")
     s_res.add_argument("--feedback-id", type=int, required=True)
@@ -1941,6 +2039,13 @@ def build_parser() -> argparse.ArgumentParser:
     s_src.add_argument("--notes")
     s_src.add_argument("--reason")
     s_src.add_argument("--run-id", type=int)
+    s_src.add_argument("--mark-checked", action="store_true", help="Also set last_checked_at=now and advance next_check_at")
+
+    s_mark = sub.add_parser("source-mark-checked", help="Mark a web/manual source as checked and schedule its next check")
+    s_mark.add_argument("--source-id", type=int)
+    s_mark.add_argument("--url")
+    s_mark.add_argument("--interval-days", type=int)
+    s_mark.add_argument("--run-id", type=int)
 
     s_srcl = sub.add_parser("source-list", help="List tracked sources")
     s_srcl.add_argument("--status")
@@ -2013,7 +2118,7 @@ def build_parser() -> argparse.ArgumentParser:
     s_pub.add_argument("--categories", default="daily-logs")
     s_pub.add_argument("--tags", default="")
     s_pub.add_argument("--model-tag", default="model-gemini-neon")
-    s_pub.add_argument("--status", default="publish", choices=("publish", "draft"))
+    s_pub.add_argument("--status", default="publish", choices=("publish", "draft", "pending"))
     s_pub.add_argument("--post-type", default="digest", choices=("digest", "dedicated"))
     s_pub.add_argument("--run-id", type=int)
     s_pub.add_argument("--item-ids", help="Comma-separated item IDs to link as published")
@@ -2037,6 +2142,7 @@ COMMANDS = {
     "resolve-feedback": cmd_resolve_feedback,
     "poll-due": cmd_poll_due,
     "source-upsert": cmd_source_upsert,
+    "source-mark-checked": cmd_source_mark_checked,
     "source-list": cmd_source_list,
     "item-upsert": cmd_item_upsert,
     "item-search": cmd_item_search,

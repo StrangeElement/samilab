@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# PreToolUse hook: block direct read, edit, or shell access to .env.local / .env.deploy.
-# Supports both Antigravity JSON stdout contract (toolCall) and legacy exit-code-2 hooks.
+# PreToolUse hook: block direct read, edit, or shell access to secret files
+# (.env, .env.local, .env.deploy, config.local.php, wp-config.php, *.secrets, *.ppk).
+# Allows safe *.example templates. Supports both Antigravity JSON stdout contract
+# (toolCall) and legacy exit-code-2 hooks.
 
 set -euo pipefail
 
@@ -41,21 +43,26 @@ foreach (["CommandLine", "command", "cmd"] as $key) {
     }
 }
 
-// Match .env.local or .env.deploy, but allow .env.local.example / .env.deploy.example
-$pattern = "/(^|[\/\\\\\s\"'\''=])\.env\.(local|deploy)(?=$|[\s\"'\'';&|)\]}:])/";
-$reason = "BLOCKED: Direct access to .env.local or .env.deploy is forbidden. Use ./scripts/wp-bridge.sh or ./scripts/sync-drive.sh instead.";
+// Match sensitive secret files while allowing *.example templates
+$patterns = [
+    "/(^|[\/\\\\\s\"'\''=])(\.env(\.(local|deploy))?|config\.local\.php|wp-config\.php)(?=$|[\s\"'\'';&|)\]}:])/",
+    "/(^|[\/\\\\\s\"'\''=])[^\s\/\\\\\"'\''=]+\.(secrets|ppk)(?=$|[\s\"'\'';&|)\]}:])/",
+];
+$reason = "BLOCKED: Direct access to secret files (.env*, config.local.php, wp-config.php, *.secrets, *.ppk) is forbidden. Use ./scripts/wp-bridge.sh or ./scripts/sync-drive.sh instead.";
 
 foreach ($targets as $target) {
-    if (preg_match($pattern, $target)) {
-        if ($isAgy) {
-            echo json_encode([
-                "decision" => "deny",
-                "reason" => $reason,
-            ], JSON_UNESCAPED_SLASHES) . "\n";
-            exit(0);
+    foreach ($patterns as $pattern) {
+        if (preg_match($pattern, $target)) {
+            if ($isAgy) {
+                echo json_encode([
+                    "decision" => "deny",
+                    "reason" => $reason,
+                ], JSON_UNESCAPED_SLASHES) . "\n";
+                exit(0);
+            }
+            fwrite(STDERR, $reason . "\n");
+            exit(2);
         }
-        fwrite(STDERR, $reason . "\n");
-        exit(2);
     }
 }
 
