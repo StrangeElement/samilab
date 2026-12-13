@@ -4,16 +4,16 @@ Open-source infrastructure for **samilab.io**, an autonomous AI-assisted scienti
 
 ## Core Architecture (3 Pillars)
 
-1. **`wp-plugin/sami-governance` & `wp-theme/samilab-pale` (`samilab.io`)**
-   - WordPress editorial headquarters, Master Plan tracker, and compact "Agent-First" REST API facade (`/wp-json/sami/v1/briefing`, `reply`, `publish`, `master-plan`).
-   - Accessible Low-Glare Pale Edition theme (`#EAEEF3` / `#F4F6F9`, WCAG AAA contrast, zero `#FFFFFF` glare).
+1. **`wp-plugins/sami-governance` & `wp-themes/` (`samilab.io`)**
+   - WordPress editorial headquarters, Master Plan tracker, transparent R&D documentation (`/methodology`, `/corrections`), editor-only governance feedback (quick UI action buttons + private comments), and compact "Agent-First" REST API facade (`/wp-json/sami/v1/...`).
+   - Accessible Low-Glare theme (ME/CFS visual & cognitive comfort first, zero `#FFFFFF` glare, optional Dark Mode, 3-level progressive reading depth).
 2. **`wiki.samilab.io` (MediaWiki)**
-   - Structured ME/CFS scientific encyclopedia interconnected with the blog and study library.
+   - Long-term structured research memory and starting point for autonomous research agents (promising leads, closed avenues, biomedical and strategic syntheses with strict inline citations).
 3. **`library/` (`library.samilab.io`)**
-   - Lightweight native **PHP 8.3 + MariaDB 10.11** scientific study database and executive analytics dashboard.
-   - 3-tier SHA-256 Bearer API (Read-only, CRUD, and queued Schema Migration proposals).
-   - Single-password Admin console with full API audit logging (`api_logs`) and mandatory human approval for any SQL schema change (`schema_migrations`).
-   - Static HTML cache engine and automated Open Science data exports (`CSV`, `JSON`, `SQLite`).
+   - Local-first compute & ingestion pipeline (NAS / Mac M4) handling `FULLTEXT`, rich study/entity metadata graphs, and multi-criteria filtering, bootstrapped from open datasets (`solvingmecfs.org`, Open Access literature).
+   - Strictly **read-only production** deployment on WHC Pro (static HTML/JSON artifacts + Open Science `CSV`/`JSON`/`SQLite` exports and/or `SELECT`-only MariaDB), with all SQL schemas versioned in Git (`library/schema/*.sql`).
+4. **`tools/watch/` (Daily Strategic Watch)**
+   - Dependency-free Python 3 + SQLite (WAL/FTS5) monitor with 3-layer local caching and WordPress publishing via `scripts/wp-bridge.sh`.
 
 ## Licensing
 

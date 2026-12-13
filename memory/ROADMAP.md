@@ -1,5 +1,5 @@
 # **PROJET SAMI — CARNET DE ROUTE & MÉMOIRE À MOYEN TERME**
-*Document de référence opérationnel et mémoire d'état évolutive pour l'IA. Les développements détaillés (prompts, architectures) figurent dans le document principal « [Sami: an ME/CFS research agent](https://s4me.info) ».*
+*Document de référence opérationnel et mémoire d'état évolutive pour l'IA. Les développements détaillés (prompts, vision produit) figurent dans le document principal « Sami: an ME/CFS research agent » (miroir lecture seule dans `/memory/VISION.md`).*
 
 # **1. Contexte humain et règles de collaboration (Priorité absolue)**
 - **Profil :** Développeur full-stack et administrateur système expérimenté, webmestre et membre du comité du forum scientifique international [S4ME](https://s4me.info).
@@ -22,6 +22,24 @@
 | **Phase 0** | En cours | Initialisation & Socle technique (Infrastructure & Outils sur mesure) | Mise en place initiale distincte du fonctionnement régulier : installation des 3 sites, création du micro-plugin WordPress de gouvernance des commentaires, développement de l'API REST à 3 clés et du frontend PHP 8.3 à cache statique de la Librairie, et configuration de base de MindStudio. |
 | **Phase 1** | À venir | Fonctionnement régulier autonome (Hébergement personnel *samilab.io*) | Exécution quotidienne autonome du plan directeur par Sami, validation du concept et rodage des workflows sans impacter l'infrastructure officielle de S4ME. |
 | **Phase 2** | Projetée | Intégration [S4ME](https://s4me.info) | Connexion en lecture seule aux contenus publics via API XenForo (`node:read`, `thread:read`), respect de l'anonymat et migration éventuelle après validation du comité. |
+
+## **Arbitrages stratégiques verrouillés (Phase 1 — révisés 2026-12-12 après Red-Team)**
+1. **Rythme réel & mode d'exécution :** moyenne de **~10 minutes/jour** (0 min à 1 h selon l'énergie EM/SFC). Progression **parallèle, atomique, fluide et exploratoire** (aucun plan séquentiel rigide, zéro pression de KPI artificiels) : plusieurs chantiers indépendants avancent par petites touches dans des chats dédiés et doivent rester propres en cas de pause prolongée.
+2. **Public cible, langue & signature UX « 3 profondeurs » :** lectorat scientifique rigoureux mais lisible (patients informés type S4ME + chercheurs/cliniciens), **anglais public**, confort cognitif/visuel EM/SFC prioritaire (zéro `#FFFFFF`). Signature transversale **« 3 niveaux de profondeur » (*Would you like to know more? — and some more*)** déclinée sur textes, graphiques et vidéos.
+3. **Découplage Architecture d'information (IA) → Design :** l'IA et la modélisation des données se font **avant** le design visuel en **2 chats dédiés** :
+   - *Chat IA 1 — Vue d'ensemble + Blog + Wiki :* sous-projets fixes du Blog (`Master Plan`, `Research Log`, `Watch Radar`, revues, `AI & Methods`, pages R&D `/methodology` et `/corrections`, pilotage rapide par **boutons d'action UI** + commentaires privés) et cadre stratégique haut niveau du Wiki.
+   - *Chat IA 2 — Librairie :* analyse exhaustive du modèle de données (amorcé sur `solvingmecfs.org`), graphe riche d'entités/relations (études, modalités, organes, molécules…), filtrage multi-critères non-additif (seuils stricts par défaut), choix BD/fichiers/cache.
+4. **Rôles canoniques zéro-doublon des 3 piliers + `tools/watch/` :**
+   - `library.samilab.io` = foyer canonique de **chaque étude** (métadonnées riches, graphe de relations, filtres multi-critères, tableaux de bord globaux). **Calcul, ingestion, `FULLTEXT` et résumés sous copyright 100 % locaux (NAS/Mac M4) → WHC Pro strictement Lecture Seule** (HTML/JSON statiques et/ou MariaDB `SELECT`-only ; schémas SQL 100 % dans Git ; zéro 3e clé API `schema` ; zéro SQL croisé depuis WordPress).
+   - `samilab.io` = flux chronologique (page d'accueil 100 % signal scientifique ME/CFS ; *Master Plan*, *Daily Logs* et *AI & Methods* publics en 1 clic dans des sections dédiées ; commentaires privés + boutons d'action UI).
+   - `wiki.samilab.io` = **mémoire à long terme et point de départ des agents de recherche** (pistes prometteuses, avenues fermées, connaissances structurantes sur la biologie EM/SFC et la stratégie Sami — pas une encyclopédie grand public ; évolutif, citation obligatoire DOI/PMID/`library`).
+   - `tools/watch/` = base SQLite locale opérationnelle (recalibrée dans son chat dédié vers un seuil de pertinence élevé + boutons d'action UI), exclusion dure Phase 1 de `s4me.info` (mentions publiques externes uniquement).
+5. **Orchestration hybride local-first :** maximiser tout ce qui tourne en local (**NAS 24/7 + Antigravity + Python + Mac M4 16 Go + API directes**). L'option **MindStudio** reste ouverte si elle fait clairement sens pour une autonomie avancée plus tard (API agnostiques, aucun plan actif d'y migrer). Ajout d'une **tâche cron d'ingestion douce** sur le NAS pour télécharger graduellement les sources Open Access issues de `solvingmecfs.org` sans surcharger les serveurs.
+6. **Publication en 2 voies & transparence IA :**
+   - *Voie 1 — Déterministe / Code-vérifiée (auto-publiable sans risque même pendant une pause) :* alertes vérifiées par code/API (DOI/PMID/NCT), logs, index, métadonnées Étape 1.
+   - *Voie 2 — Interprétative / Fort enjeu (`pending` avec revue humaine durant le rodage, automatisable ensuite) :* revues critiques majeures, debunking, outreach, médias phares.
+   - Affichage explicite du modèle/version, du statut (`Autonomous` vs `Human-reviewed`), des errata (`/corrections`) et de la licence (`CC BY 4.0` / `CC0`).
+7. **Design (`/design/` — nourri par les 2 chats IA) :** 2 étapes (Exploration visuelle → Système & Maquettes), **3 directions visuelles** (dont une 3e très distincte côté style), vhost local `http://design.test`, liberté d'exploration de palette (Édition Pâle `#EAEEF3` comme point de départ, priorité accessibilité sans `#FFFFFF`), logo adaptatif basé sur `resources/` (~90 % satisfaisant), Wiki inclus dans l'identité globale sans limite CSS artificielle.
 
 # **3. Architecture cognitive et matérielle**
 ```text
@@ -84,7 +102,8 @@
 
 ## **1. Blog & Quartier Général (`samilab.io` — WordPress)**
 - **Contrôle éditorial :** Sami dispose du contrôle éditorial complet (contenu, structure, propositions de CPT/plugins soumises à l'approbation de l'admin).
-- **Supervision humaine par fil de commentaires & Plugin passerelle (`sami-governance.php`) :** Le statut d'un commentaire est déterminé naturellement par le dernier répondant du fil (si le dernier message est humain -> à traiter ; si le dernier message est de Sami -> traité/répondu). Le micro-plugin maison masque les commentaires au public (visibles uniquement par les Éditeurs/Admins) et tire profit de la cohabitation sur le même serveur (accès local direct à la base/cache de la Librairie et du Wiki) pour offrir des fonctions croisées (shortcodes, widgets statistiques, inclusion directe de fiches d'études).
+- **Supervision humaine par boutons d'action UI + commentaires privés (`sami-governance.php`) :** Le statut d'un fil de commentaires est déterminé par le dernier répondant (humain → à traiter ; Sami → traité), complété par des **boutons d'action rapides dans l'interface** pour piloter la veille et la file éditoriale en 1 clic (ergonomie 10 min/jour). Le micro-plugin masque les commentaires au public (réservés Éditeurs/Admins) et consomme uniquement des **artefacts JSON / fragments statiques en lecture seule** issus de la Librairie (zéro couplage SQL inter-bases).
+- **Pages ancres de confiance R&D :** `/methodology` (fonctionnement, modèles, séparation 2 voies) et `/corrections` (errata publics horodatés + avis non-médical).
 - **Façade API « Agent-First » (`/wp-json/sami/v1/...`) :** Authentifiée via les comptes Éditeurs et *Application Passwords* natifs de WordPress (traçabilité par modèle), cette couche d'API sur mesure dans `sami-governance.php` remplace les réponses JSON verbeuses de WordPress par 4 routes compactes (100 % Signal / Zéro bruit) :
   1. `GET /wp-json/sami/v1/briefing` : Renvoie en un seul appel le condensé de la tournée générale (fils de commentaires où le dernier message est humain, derniers rapports non lus des agents autonomes dans la Librairie, et état actif du Master Plan).
   2. `POST /wp-json/sami/v1/reply` : Permet à Sami de répondre à un commentaire humain (ce qui marque automatiquement le fil comme traité).
@@ -93,28 +112,17 @@
 - **Questions critiques :** Les questions sensibles (ex. modification du schéma de la base de données) passent par le chat et les alertes de MindStudio plutôt que par le blog.
 
 ## **2. Le Wiki (`wiki.samilab.io` — MediaWiki)**
-- Structure encyclopédique centralisant les connaissances établies, l'historique et l'actualité scientifique de l'EM/SFC.
-- Accès automatisé sécurisé via *Bot Passwords* (un compte dédié par agent), interconnecté avec le blog.
+- **Mémoire à long terme et point de départ des agents de recherche** (pas une encyclopédie grand public) : recense les pistes prometteuses, les avenues fermées/impasses et les synthèses structurantes (biologie EM/SFC et stratégie du projet Sami). Aucun contributeur humain externe ; se construit graduellement avec la recherche, avec citations obligatoires (DOI/PMID/`library`).
+- Accès automatisé sécurisé via *Bot Passwords* (un compte dédié par agent), interconnecté avec le blog et la librairie.
 
-## **3. La Librairie Scientifique (`library.samilab.io` — MariaDB / MySQL / WHC Pro)**
-- **Ingestion par file d'attente :** Toute étude pertinente (abordant l'EM/SFC) est d'abord enregistrée avec un minimum de métadonnées dans une file d'attente, puis analysée en profondeur selon un horaire planifié par un agent spécialisé.
-- **Banc d'essai local (NAS) :** Développement et itérations initiales en local sur le NAS (avec données statiques plausibles et générateur de données de test) afin de valider l'interface et les options avant le déploiement sur WHC Pro.
-- **Architecture PHP 8.3 native & 3 clés API (avec validation humaine du schéma) :** Application PHP 8.3 légère (PDO, zéro framework lourd, OPcache natif sans latence de réveil) maximisant le pré-rendu en cache statique et l'interopérabilité locale directe avec WordPress/MediaWiki, adossée à une API RESTful utilisant 3 clés d'autorisation : (1) Lecture seule, (2) CRUD (ajout/modification d'études), et (3) Proposition de schéma (soumission de requêtes de migration dans une table d'attente, sans exécution directe).
-- **Console d'administration à mot de passe unique & Journalisation API :** Page admin protégée par un simple mot de passe (aucun système de comptes utilisateurs ; empreinte chiffrée/hachée stockée dans un fichier caché non lisible publiquement, modifiable en SSH via un utilitaire CLI). Sans authentification, seul le formulaire de connexion est affiché. L'admin expose la « plomberie » interne et l'historique complet de toutes les requêtes API enregistrées (`api_logs`).
-- **Gouvernance stricte du schéma de données (Zéro modification sans approbation manuelle) :**
-  1. Aucune modification du schéma SQL n'est exécutée automatiquement par API. Les créations ou modifications passent par une table de gestion des migrations et doivent être approuvées et exécutées manuellement depuis l'interface Admin.
-  2. À la toute première ouverture, l'Admin présente la liste initiale de création de la base de données.
-  3. L'explorateur de schéma affiche de manière intuitive les tables, les colonnes, les types de données, les relations entre tables et les commentaires décrivant leur fonction.
-  4. Lorsqu'une modification est proposée par un agent, elle apparaît en haut de l'onglet Schéma (En attente d'approbation), au-dessus du schéma actif en vigueur.
-- **Organisation de l'Admin en 3 onglets (une fois la BD initiale créée) :**
-  1. **1. Tableau de bord (par défaut) :** Vue sur la plomberie interne, métriques système et journal complet des requêtes API.
-  2. **2. Schéma de données :** Avec indicateur d'alerte si des modifications sont en attente (affiche les modifications à approuver en haut, puis le schéma actif en dessous).
-  3. **3. Données de test (mode dev/test uniquement) :** Outil permettant de générer et d'injecter à la demande des lots de 50 enregistrements réalistes à la fois pour tester l'interface et les filtres.
-- **Stockage du texte intégral (Usage interne uniquement) :** Lors de l'ingestion, tout le texte disponible et toutes les métadonnées sont enregistrés en clair en base de données avec une indexation `FULLTEXT` afin de permettre des requêtes analytiques complexes et le text mining inter-études. Le texte intégral n'est jamais affiché publiquement (respect du droit d'auteur) et sert uniquement aux analyses internes de Sami pour éviter de refaire des requêtes web inutilement.
-- **Modèle relationnel riche :** Au-delà des études, la base modélise des objets de données dédiés (auteurs, institutions, financeurs, etc.) selon le principe « plus nous avons de données structurées disponibles, mieux c'est ».
-- **Tableau de bord décisionnel (Vue d'ensemble stratégique) :** La Librairie intègre un puissant tableau de bord analytique conçu pour les décideurs, offrant une vue d'ensemble synthétique et stratégique de la recherche sur l'EM/SFC (financements, lacunes de recherche, qualité méthodologique, tendances géographiques/temporelles, hypothèses étudiées) alimentée par des requêtes SQL et `FULLTEXT` complexes.
-- **Sécurité sans faille & Chiffrement des communications API :** Chiffrement de bout en bout en transit (TLS 1.3 via Cloudflare en mode *Full Strict*, HSTS activé) pour l'ensemble des communications API et inter-applications. Jetons Bearer transmis exclusivement dans les en-têtes HTTP chiffrés, clés d'API stockées sous forme hachée (SHA-256) hors du dossier public (`chmod 600`), paramétrage SQL strict (zéro SQLi) et principe de moindre privilège pour les comptes DB. Pas de chiffrement du texte des études en base de données afin de préserver la rapidité et la nativité de la recherche `FULLTEXT` et des analyses complexes.
-- **Ouverture des données & Téléchargement public (Open Science) :** Export téléchargeable (`CSV`, `JSON`, `SQLite`) des métadonnées factuelles (`CC0` / `CC BY 4.0`) et des grilles d'évaluation méthodologique (`CC BY 4.0`), excluant strictement la colonne interne du texte intégral et les résumés sous droit d'auteur.
+## **3. La Librairie Scientifique (`library.samilab.io` — Calcul local NAS/Mac M4 → Prod WHC Pro Lecture Seule)**
+- **Amorçage & ingestion douce (*drip cron* NAS) :** Amorçage sur les exports ouverts de `solvingmecfs.org` (CC BY 4.0) et téléchargement quotidien graduel et poli sur le NAS (un petit nombre de documents par source Open Access) afin de ne pas surcharger les serveurs externes.
+- **Séparation stricte Local (calcul) / Production (lecture seule) :**
+  1. **Local (NAS / Mac M4) :** toute l'ingestion, le stockage `FULLTEXT`, les résumés sous copyright (ex. `github/lit/library.json`), l'indexation et les analyses Python (`scipy`/`statsmodels` via `venv` sur le NAS, Mac M4 en renfort) restent strictement en local.
+  2. **Schémas 100 % dans Git :** toutes les migrations SQL résident dans `library/schema/*.sql` sous Validation Gate humaine (suppression de la 3e clé API `schema`, des droits DDL web et de l'explorateur de schéma en prod).
+  3. **Production WHC Pro (`library.samilab.io`) :** strictement **lecture seule** — déploiement d'artefacts statiques HTML/JSON + exports Open Science (`CSV`, `JSON`, `SQLite`, `CC0`/`CC BY 4.0`) et/ou dump MariaDB propre purgé de tout contenu sous copyright, lu par PHP 8.3 via un compte MariaDB strictement `SELECT`.
+- **Modèle relationnel, graphe riche & filtrage multi-critères :** Modélisation riche des études, auteurs, institutions, financeurs, modalités, organes, molécules et relations entre entités. Filtrage multi-critères non-additif avec seuils stricts par défaut (et comparaison interactive entre préréglages), conçu en détail dans le Chat IA 2 — Librairie.
+- **Sécurité & Open Science :** TLS 1.3 (Cloudflare *Full Strict*, HSTS), zéro contenu sous copyright publié sur WHC Pro, zéro clé d'écriture exposée sur le frontend public. Exports téléchargeables (`CSV`, `JSON`, `SQLite`) des métadonnées factuelles (`CC0`) et grilles méthodologiques (`CC BY 4.0`).
 
 ## **4. Identité visuelle & Charte graphique (samilab)**
 - **Nom & Signature officielle :** **samilab** — *ME/CFS Research AI & Data*
@@ -144,16 +152,22 @@
   2. Application de la grille d'évaluation critique sur la base de données qualifiée.
 
 # **6. Suivi des chantiers et mémoire d'état**
-## **A. En cours (Focus actif — Phase 0)**
-- **Statut :** Chantier 0.1 sur WHC Pro terminé (`samilab.io`, `wiki.samilab.io`, `library.samilab.io`). Harnais local NAS terminé et migré sous **Antigravity** (`.agents/hooks.json`, suppression `INBOX`/`OUTBOX`, VS Code + Kilo conservés en appoint). Moteur de veille stratégique quotidienne (`tools/watch/` + automation `Sami Daily Strategic Watch`) implémenté et testé sur `wordpress.test`.
-- **Prochaine micro-étape :** Préparer et exécuter le chantier **Design, Marque & Architecture d'information (`/design/`)** (« 1 système, 3 densités ») avant d'engager les Chantiers 0.2 (`sami-governance.php`) et 0.3 (`library.samilab.io` en PHP 8.3).
+## **A. En cours (Focus actif — Phase 0 exploratoire & parallèle)**
+- **Statut :** Chantier 0.1 sur WHC Pro terminé. Harnais local NAS migré sous **Antigravity** (`.agents/hooks.json`, durcissement sécurité appliqué). Cadrage stratégique + revue *Red-Team* (`/boost` + `/grill-me`) finalisés. Moteur de veille (`tools/watch/`) en cours de recalibrage dans son chat dédié.
+- **Prochains chantiers parallèles (blocs de ~10 min, 1 chat dédié par chantier) :**
+  1. **Chat IA 1 (Global + Blog + Wiki) :** contenus, taxonomie Blog (`/methodology`, `/corrections`, boutons d'action UI), cadre stratégique haut niveau du Wiki.
+  2. **Chat IA 2 (Librairie) :** modèle de données exhaustif depuis `solvingmecfs.org`, graphe d'entités, filtres multi-critères, stratégie BD/fichiers/cache (NAS → WHC Pro lecture seule).
+  3. **Cron d'ingestion douce (NAS) :** téléchargement quotidien progressif et poli des sources Open Access issues de `solvingmecfs.org`.
+  4. **Chantier `/design/` (nourri par IA 1 & IA 2) :** 2 étapes, 3 directions visuelles, vhost `http://design.test`.
 
-## **B. Feuille de route priorisée — Phase 0 (Chantiers d'initialisation technique)**
-1. **Chantier 0.1 — Socle d'hébergement & Installations (WHC Pro) [FAIT] :** Déployer WordPress (`samilab.io`), MediaWiki (`wiki.samilab.io`) et la base de données MariaDB/MySQL (`library.samilab.io`) avec sécurisation TLS 1.3 / Cloudflare Full Strict et HSTS.
-2. **Chantier 0.2 — Micro-plugin WordPress (`sami-governance.php`) :** Coder et installer le plugin gérant le masquage public des commentaires (réservés aux Éditeurs/Admins), la détection de statut selon le dernier message du fil, la façade API « Agent-First » ultra-compacte (`/wp-json/sami/v1/briefing`, `/reply`, `/publish`, `/master-plan`), et les fonctions croisées locales avec la Librairie et le Wiki (shortcodes, widgets, intégration directe).
-3. **Chantier 0.3 — Application & Admin de `library.samilab.io` (NAS -> WHC Pro) :** Développer et tester sur le NAS l'application PHP 8.3 / MariaDB incluant : l'API à 3 clés avec journalisation intégrale, la console Admin à mot de passe unique (fichier caché / SSH), le système d'approbation manuelle du schéma (initialisation + migrations en attente + visualisation intuitive des tables/relations/commentaires), le générateur de lots de 50 données de test (mode dev) et le frontend à cache statique.
-4. **Chantier 0.4 — Structure initiale du Wiki & du Blog :** Créer les catégories de base dans MediaWiki, les comptes bots/éditeurs pour chaque modèle, et les sections du Master Plan / Research Log dans WordPress.
-5. **Chantier 0.5 — Harnais MindStudio initial :** Configurer les Secrets (clés API), le gestionnaire de budget/cron et le premier flux d'orchestrateur pour lancer la Phase 1.
+## **B. Chantiers Phase 0 (non séquentiels — avancés en parallèle)**
+1. **Chantier 0.1 — Socle d'hébergement & Installations (WHC Pro) [FAIT] :** WordPress (`samilab.io`), MediaWiki (`wiki.samilab.io`) et MariaDB (`library.samilab.io`) avec Cloudflare Full Strict / HSTS.
+2. **Chantier IA — Architecture d'information & Modèles de données [PROCHAINE ÉTAPE — 2 chats] :** Chat IA 1 (Global + Blog + Wiki) et Chat IA 2 (Librairie : données, graphe, filtres, stratégie BD/cache).
+3. **Chantier Design (`/design/`) — Identité partagée & UI/UX :** 2 étapes, 3 directions (dont une 3e très distincte), palette ouverte (accessibilité sans `#FFFFFF`), logo adaptatif (`resources/`), patron « 3 profondeurs », vhost `http://design.test`.
+4. **Chantier 0.3 — Librairie (`library.samilab.io`) & Ingestion douce :** pipeline local NAS/Mac M4 (`solvingmecfs.org` + cron quotidien poli + `FULLTEXT` local) → publication WHC Pro strictement lecture seule (statique HTML/JSON et/ou MariaDB `SELECT`-only, schémas dans Git).
+5. **Chantier 0.2 — Thème WordPress définitif & Micro-plugin (`sami-governance.php`) :** thème issu de `/design/`, commentaires privés + boutons d'action UI, façade API `/wp-json/sami/v1/...`, lecture d'artefacts JSON statiques (zéro SQL croisé).
+6. **Chantier 0.4 — Wiki (`wiki.samilab.io`) :** alignement visuel issu de `/design/`, comptes bots par modèle, cadre évolutif de mémoire long terme pour agents.
+7. **Chantier 0.5 — Orchestration autonome (Local-first + option MindStudio) :** maximiser l'automatisation locale (NAS 24/7 + Antigravity + Python + Mac M4 + API directes + vérificateurs 0-token DOI/PMID/NCT), en gardant la porte ouverte à MindStudio seulement si pertinent.
 
 ## **C. Feuille de route priorisée — Phase 1 (Chantiers de fonctionnement régulier)**
 1. **Chantier 1.1 — Boucle quotidienne MVP :** Vérification des commentaires (tournée générale : commentaires humains et suivi des agents autonomes), veille et mise en file d'attente des études, analyse asynchrone (Étapes 1 et 2) et tenue du Journal / Wiki.
@@ -167,5 +181,5 @@
 - **Argumentation, rhétorique & logique :** modèles de raisonnement (série `o` / DeepSeek R1).
 - **Analyse statistique :** génération et exécution obligatoire de scripts Python (`scipy`, `statsmodels`) — jamais de calcul statistique « de tête » par un LLM.
 - **Infographies scientifiques :** générées par code (SVG / HTML-CSS / Matplotlib / D3), palette Édition Pâle (`#EAEEF3`).
-- **Vidéos :** animations par code (Remotion / FFmpeg) + B-roll génératif ponctuel uniquement.
+- **Vidéos (Mois 2+) :** 100 % par code (zéro B-roll génératif) ; choisir le meilleur outil sur la courbe des rendements marginaux selon la scène (Manim, Remotion, SVG/D3 animé, ou shaders/ray-tracing GPU 60 fps proche du « métal » quand la 3D réaliste apporte un vrai gain).
 - **Veille & vérification API / essais cliniques :** Perplexity Sonar ou recherche web vérifiée.
