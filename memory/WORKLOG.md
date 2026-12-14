@@ -3,6 +3,11 @@
 
 ---
 
+### 2026-12-13 — Antigravity / Gemini 4 Neon (Adaptation `AGENTS.md` pour sprints autonomes `/teamwork` et `/goal`) `[antigravity / Gemini 4 Neon]`
+- **Action :** Assouplissement des règles limitant l'autonomie dans `AGENTS.md` (§0, §1, §4) : levée du plafond rigide de 5 lectures/commandes et du « 1 verbe » pendant les sprints autonomes (`/teamwork`, `/goal`, `/boost`), ajout d'un cadre explicite *Autonomous Milestone Sprints* (branche locale isolée `feat/...` ou `exp/...`, QA autonome tests + `/browser`, documentation des hypothèses non bloquantes et arrêt propre au checkpoint `/grill-me`, tout en maintenant intacts les garde-fous durs : zéro secret, zéro prod WHC Pro, zéro merge/`git push` sur `main` sans approbation). Aucun commit.
+- **Fichiers :** `AGENTS.md`, `memory/WORKLOG.md`.
+- **Suite :** Valider/commiter sur `main` puis lancer le Pilote #1 (`/teamwork` sur branche `feat/ia-sprint-1` : IA Blog/Wiki + Modèle de données Librairie + QA croisée).
+
 ### 2026-12-12 — Antigravity / Gemini 4 Neon (Revue Red-Team `/boost`, `/grill-me` complet, `design/BRIEF.md` v2 & durcissement sécurité/watch) `[antigravity / Gemini 4 Neon]`
 - **Action :**
   1. **Stratégie & gouvernance :** revue *Red-Team* approfondie (`/boost`, vérifiée sur code et runtime NAS) suivie d'un `/grill-me` point par point avec Richard. Mise à jour de `memory/ROADMAP.md`, `AGENTS.md`, `README.md`, `memory/STATE.md` et `design/BRIEF.md` (v2) : rythme ~10 min/jour en parallèle, découplage IA (2 chats dédiés : Global/Blog/Wiki puis Librairie) avant `/design/` (2 étapes, 3 directions, vhost `http://design.test`, palette exploratoire, logo adaptatif depuis `resources/`, signature « 3 profondeurs »), Librairie en calcul/FULLTEXT 100 % local → WHC Pro lecture seule pure, Wiki mémoire long terme agents, orchestration hybride local-first, publication en 2 voies, cron d'ingestion douce, vidéos 100 % code sur la courbe des rendements marginaux.

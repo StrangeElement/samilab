@@ -1,9 +1,9 @@
 # GLOBAL SYSTEM RULES — SAMI PROJECT (AGENTS.md)
 
 ## 0. General rules
-- **No broad audits:** Never scan the entire repository or inspect `.git/` internals unless explicitly given a specific file path.
-- **Tool call budget:** Limit exploration to a maximum of **5 file reads or commands** per turn. If more inspection is needed, STOP and check with the user whether to continue down that path.
-- **One verb per task:** Do not combine "audit + refactor + commit" in a single run, unless simply "verify and commit+push if valid".
+- **No blind repo dumps / `.git/` internals:** Never inspect `.git/` internals or run pointless full-repo scans; scope exploration to the files and folders relevant to the active task.
+- **Tool call pacing:** Keep short interactive turns lean and economical; during autonomous milestone sprints (`/teamwork`, `/goal`, `/boost`), run all targeted reads, scripts, tests, and `/browser` QA checks needed to deliver a verified result without stopping prematurely.
+- **Focused scope:** In quick interactive turns, avoid mixing unrelated tasks. During an autonomous milestone sprint, agents may chain research, drafting/implementation, and automated QA end-to-end up to the defined human checkpoint (never pushing to `main` or deploying without approval).
 - **Plan everything**: Always plan your work, methodically, step by step. At each step, re-evaluate the plan to adjust based on unexpected events or new information. Use the best tools available for each step.
 - **Suggest solutions**: Suggest better solutions when applicable.
 - **Accuracy**: Tell me when I'm wrong or I missed something.
@@ -15,7 +15,7 @@
   - **Converse with Richard in French** (unless he writes in English).
   - **Write 100% of code, inline code comments, docblocks, SQL column comments, variable/function/table names, Git commit messages, and technical documentation in clean, standard English** (for Open Source software distribution).
 - **Conciseness & Structure:** Keep chat responses short, well-spaced, and structured with clear bullet points. Zero fluff, zero flattery, 100% signal.
-- **Sequential Progression:** One step at a time. Never chain multiple unvalidated phases.
+- **Checkpoint-Gated Progression:** Never cross major product/taste/production boundaries without human validation. Within a scoped autonomous sprint (`/teamwork`, `/goal`), execute all sub-tasks, tests, and QA checks autonomously, then stop at a clean human checkpoint (`/grill-me`).
 - **Question vs. Problem Principle:** "The answer to the question is not always the solution to the problem." Always check if a simpler, safer, or more structural approach better solves the underlying need.
 
 ## 2. SHARED MEMORY PROTOCOL (`/memory/`)
@@ -30,11 +30,16 @@
 - Always provide safe template files (`config.example.php`, `.env.deploy.example`, `.env.local.example`) with placeholder values.
 - **Test server password convention (NAS dev/test only):** every non-system password on the local test server (library DB user, WordPress `wordpress.test` DB and admin, MediaWiki test DB, test Admin console, etc.) is simply `test`. This applies only to the isolated local NAS test environment and only inside untracked local files (`config.local.php`, `.env.local`, `wp-config.php` of the test instance). It never applies to system accounts (e.g. the NAS sudo account) nor to production (WHC Pro), where strong unique secrets are mandatory.
 
-## 4. EXECUTION WORKFLOW, A/B TESTING & VALIDATION GATE
-- **Primary Workbench & Tool Cohabitation:** **Antigravity** is the primary planning and development environment (with deterministic lifecycle hooks in `.agents/hooks.json`: `SessionStart` Vision sync, `PreToolUse` `.env.local`/`.env.deploy` guard, `PostToolUse` automatic `php -l`). **VS Code + Kilo Code** (`.kilo/agent/sami-dev.md`) is kept as an optional secondary workbench. Never run Antigravity and Kilo concurrently on the repository; commit and update `/memory/STATE.md` + `/memory/WORKLOG.md` before switching tools.
+## 4. EXECUTION WORKFLOW, AUTONOMOUS SPRINTS & VALIDATION GATE
+- **Primary Workbench & Tool Cohabitation:** **Antigravity** is the primary planning and development environment (with deterministic lifecycle hooks in `.agents/hooks.json`: `SessionStart` Vision sync, `PreToolUse` secret-file guard on `.env*`/`config.local.php`/`wp-config.php`/`*.secrets`, `PostToolUse` automatic `php -l`). **VS Code + Kilo Code** (`.kilo/agent/sami-dev.md`) is kept as an optional secondary workbench. Never run Antigravity and Kilo concurrently on the repository; commit and update `/memory/STATE.md` + `/memory/WORKLOG.md` before switching tools.
+- **Autonomous Milestone Sprints (`/teamwork`, `/goal`, `/browser`):**
+  - Because Richard's energy envelope averages ~10 min/day, agents are explicitly authorized to work autonomously in parallel on scoped milestones (research, IA, design prototypes, local implementation, automated tests, and `/browser` visual QA) without pausing on minor ambiguities.
+  - **Branch isolation:** Always work on a dedicated local Git branch (`feat/...` or `exp/...`) rather than directly on `main`, so Richard can inspect, cherry-pick, or discard the entire sprint in one command.
+  - **Document assumptions & pause at the checkpoint:** When a non-blocking preference is ambiguous mid-sprint, pick the most solid/reversible option, document the assumption clearly, complete the milestone and self-QA, then stop with a concise French executive summary + targeted `/grill-me` questions for Richard.
+  - **Hard boundaries (never waived in autonomous mode):** Never read secret files, never touch WHC Pro / production, never modify files outside `/var/www/samilab`, and never merge to `main` or `git push` without explicit human approval.
 - **A/B model testing at key nodes:** For critical deliverables (e.g. WordPress themes in `wp-themes/` or plugins in `wp-plugins/`), Richard may run separate short sessions with different models targeting distinct subdirectories. Always tag every `/memory/WORKLOG.md` entry with `[antigravity / <model-name>]` or `[kilo / <model-name>]` for traceability.
-- **One Session = One Atomic Deliverable:** Keep sessions short and focused on a single testable deliverable (1 feature, 1 theme variant, or 1 script).
-- **Stop & Escalate Rule:** Never improvise architectural decisions or execute unapproved SQL schema changes. On ambiguity or design preferences, stop and ask Richard before modifying files.
+- **One Sprint = One Verifiable Milestone:** Keep each session or autonomous sprint anchored to a clear, testable milestone (e.g. IA & data model, 3 visual design directions, or 1 working local module).
+- **Hard Stop & Escalate Boundary:** Never execute unapproved production SQL schema changes, never touch WHC Pro, and never leak or read secrets. On irreversible architectural forks, stop and ask Richard before proceeding.
 - **Local WordPress Tooling (`wordpress.test`):**
   - Never read `.env.local` or print credentials.
   - Use `./scripts/wp-bridge.sh` for WordPress REST API calls.
