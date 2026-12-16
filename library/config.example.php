@@ -25,11 +25,13 @@ return [
         // php -r 'echo password_hash("your-password", PASSWORD_ARGON2ID), PHP_EOL;'
         'admin_password_hash' => 'REPLACE_WITH_ARGON2ID_HASH',
 
-        // SHA-256 hashes of the 3 Bearer API keys
+        // SHA-256 hashes of Bearer API keys (NAS / local write layer only).
+        // NOTE: Production on WHC Pro runs strictly read-only (omit/disable `crud`).
+        // All SQL DDL migrations live in Git (`library/schema/*.sql`) under human
+        // Validation Gate — there is intentionally NO web-triggered `schema` API key.
         'api_keys_sha256' => [
-            'read'   => 'REPLACE_WITH_READ_KEY_SHA256_HASH',
-            'crud'   => 'REPLACE_WITH_CRUD_KEY_SHA256_HASH',
-            'schema' => 'REPLACE_WITH_SCHEMA_KEY_SHA256_HASH',
+            'read' => 'REPLACE_WITH_READ_KEY_SHA256_HASH',
+            'crud' => 'REPLACE_WITH_CRUD_KEY_SHA256_HASH',
         ],
     ],
 ];
