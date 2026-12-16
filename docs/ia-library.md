@@ -125,7 +125,7 @@ All **19/19 expected JSON files** exist, parse cleanly with zero missing or unex
 
 All canonical objects live in normalized MariaDB 10.11 InnoDB tables (`library/schema/001_init.sql`):
 
-1. **`studies`:** Unified literature & preprint registry (`external_source_id` UNIQUE, `pmid`, `pmcid`, `doi`, `preprint_doi`, `canonical_url`, `canonical_url_hash` `CHAR(64)` non-unique `KEY`, `title` `VARCHAR(1024)`, `authors_short` `VARCHAR(512)`, `journal`, `pub_year`, `pub_date`, `source_type`, Step 1 methodological fields, Step 2 `method_tier`, and `CC BY 4.0` clean summaries `finding_summary_clean` / `methodological_notes`).
+1. **`studies`:** Unified literature & preprint registry (`id` canonical SAMI PK, nullable `solvingmecfs_id` UNIQUE, `discovery_origin`, `solvingmecfs_synced_at`, `pmid`, `pmcid`, `doi`, indexed `preprint_doi`, `canonical_url`, `canonical_url_hash` `CHAR(64)` non-unique `KEY`, `title` `VARCHAR(1024)`, `authors_short` `VARCHAR(512)`, `journal`, `pub_year`, `pub_date`, `source_type`, Step 1 methodological fields, Step 2 `method_tier`, and `CC BY 4.0` clean SAMI summaries `finding_summary_clean` / `methodological_notes`).
 2. **`trials`:** Clinical trial registry (`registry_id` UNIQUE supporting `NCT`, `ISRCTN`, `EU_CTIS`, `ChiCTR`, `PMID:` fallback, etc., `registry_name`, `all_ids_json`, `design`, `masking`, `is_blinded`, `n_planned`, `n_actual`, `result_status`, `has_results_posted`, `is_verified`, `severity_included`, `sponsor_org_id`).
 3. **`cohorts`:** 400+ cohort KB (`cohort_slug` UNIQUE, **`overlap_group`**, `curation_level`, `case_definitions`, `control_types`, `n_cases`, `n_controls`, `includes_severe`, `severity_basis_type`, `n_mild`..`n_bedbound`).
 4. **`datasets`:** Public datasets (`dataset_slug` UNIQUE, `doi`, `source_url`, `source_url_hash` `CHAR(64)` non-unique `KEY`, `data_type`, `licence`, `hosting_status`, `total_bytes`).
@@ -136,7 +136,7 @@ All canonical objects live in normalized MariaDB 10.11 InnoDB tables (`library/s
 
 Probing `library/schema/001_init.sql` against all 19 raw JSON files under `data/solvingmecfs.org/` establishes the following mandatory ingestion rules:
 
-- **Non-unique URL hashes on `studies` and `datasets`:** 5 real PMIDs in `library-data.json` share 4 duplicate publisher DOI URLs (`idx_studies_canonical_url_hash` is a non-unique `KEY`, keeping `uq_studies_external_id` as the unique record key), and 2 dataset pairs in `catalogue.json` share `source_url` (`idx_datasets_source_url_hash` is a non-unique `KEY`, keeping `uq_datasets_slug` as the unique record key).
+- **Non-unique URL hashes on `studies` and `datasets`:** 5 real PMIDs in `library-data.json` share 4 duplicate publisher DOI URLs (`idx_studies_canonical_url_hash` is a non-unique `KEY`, keeping `studies.id` + `uq_studies_solvingmecfs_id` as canonical keys), and 2 dataset pairs in `catalogue.json` share `source_url` (`idx_datasets_source_url_hash` is a non-unique `KEY`, keeping `uq_datasets_slug` as the unique record key).
 - **Widened unindexed / bounded string fields:** `studies.title` is `VARCHAR(1024)` (accommodating 694-char titles such as `PMC12410106`), `studies.authors_short` is `VARCHAR(512)` (accommodating 300-char author lists in `lit/library.json`), and `grants.external_key` is `VARCHAR(191)` (accommodating PolyBio IDs up to 153 chars while staying safely within InnoDB `utf8mb4` 768-char index limits).
 - **Partial `YYYY-MM` dates in `trials.json`:** `start` (85 rows), `completion` (131 rows), and `primary_completion` (123 rows) contain `YYYY-MM` strings; ETL must normalize `YYYY-MM` to `YYYY-MM-01` (or record date precision metadata) before inserting into MariaDB `DATE` columns.
 - **Missing years in `studies.pub_year` & `trials.start_year`:** `library-data.json[].y` contains empty string `""` on 4 PMC records, `lit/library.json[].year` is `None` on 5 records, and `trials-data.json[].y` contains `""` on 2 records; ETL must coerce non-numeric/empty values to SQL `NULL`.
@@ -166,8 +166,29 @@ Rather than hardcoding separate join tables for every biological concept, SAMI m
 1. **Step 1 — Objective Metadata Extraction (`studies` & `trials` columns):**
    - `population` (`ME/CFS`, `long COVID`, `both`, `other`), `study_kind`, `is_preprint` (`0`/`1`), `is_open_access` (`0`/`1`), `oa_license`, `study_design`, `diagnostic_criteria` (e.g., `CCC`, `ICC`, `IOM/NAM`, `Fukuda`, `Oxford`, `self-report`, `mixed`, `unspecified`), `requires_pem` (`0`/`1`/NULL), `endpoint_objectivity` (`objective`, `mixed`, `subjective`, `unspecified`), `is_blinded` (`0`/`1`/NULL), `n_cases`, `n_controls`, `has_preregistration` (`0`/`1`), `pmid`/`pmcid`/`doi`/`registry_id`.
 2. **Step 2 — Universal Methodological Peer-Review Grid (`study_reviews`):**
-   - Multiple agent or human reviews per study (`reviewer_account`, `model_tag`, `review_track` = `'autonomous'|'human_reviewed'`).
+   - Multiple agent or human reviews per study (`reviewer_account`, `model_tag`, `review_status` = `'autonomous'|'human_reviewed'`).
    - Ordinal methodological rubric (`0–3` or `NULL` if N/A): `blinding_score`, `control_validity_score` (sedentary vs. healthy vs. disease control), `endpoint_objectivity_score`, `statistical_power_score`, `outcome_switching_flag` (`none`, `suspected`, `confirmed`, `unverifiable`), `bias_notes` (`CC BY 4.0`), `computed_tier` (`tier_a`, `tier_b`, `tier_c`, `unrated`).
+
+### 2.4 Automatic Study Intake & Non-Destructive Upstream Reconciliation (`solvingmecfs.org` <-> SAMI)
+
+Every relevant study discovered during SAMI research or daily monitoring (`tools/watch/`, literature reviews, citation chasing) MUST be inserted into `studies` if missing (`discovery_origin = 'sami_research'` or `'sami_watch'`, `solvingmecfs_id = NULL`, `screening_status = 'unscreened'`) and queued for scheduled Step 1 / Step 2 evaluation.
+
+Because `solvingmecfs.org` may independently index and analyze that same paper weeks or months later (including promoting an earlier preprint to a peer-reviewed journal article), all ingestion and upstream sync pipelines enforce two deterministic rules:
+
+1. **5-Step Identity Resolution Cascade (Zero Duplicate Studies):**
+   Before inserting any candidate study or syncing a `solvingmecfs.org` record, resolve against existing rows in strict priority order:
+   1. Exact `solvingmecfs_id` match
+   2. Exact `pmid` match
+   3. Exact `pmcid` match
+   4. Exact `doi` match **or cross-match `doi <-> preprint_doi`** (automatically merges a SAMI-indexed preprint with its later peer-reviewed journal release)
+   5. `canonical_url_hash` match confirmed by normalized title similarity (guarding against the 4 known publisher DOI URL collisions)
+   - Only when all 5 checks return no match is a new `studies` row inserted.
+
+2. **Non-Destructive Upstream Merge (`study_external_assessments` + `study_entity_links.provenance`):**
+   When a `solvingmecfs.org` sync matches an existing study:
+   - **Factual metadata (`solvingmecfs_id`, `pmid`, `pmcid`, `doi`, `pub_date`, `is_open_access`, `oa_license`):** updated strictly **fill-if-null** (fills missing identifiers without overwriting verified SAMI values; upgrades `is_preprint = 0` when a peer-reviewed PMID/DOI supersedes a preprint).
+   - **Entity & Atlas graph links:** merged via **additive union** (`INSERT IGNORE` into `study_entity_links` with `provenance = 'solvingmecfs'`), preserving all SAMI-authored links (`provenance = 'sami'`).
+   - **External vs. SAMI analyses (never overwrite SAMI reviews):** `solvingmecfs.org`'s `CC BY 4.0` fields (`rv`, `im`, `r`, `f`, `nt`, `at[]`) are upserted side-by-side into **`study_external_assessments`** (`UNIQUE(study_id, source_name)` with `source_name = 'solvingmecfs'`). SAMI's own `study_reviews`, `finding_summary_clean`, `methodological_notes`, and `method_tier` are **never overwritten**; whenever `upstream_hash_sha256` changes on a study already reviewed by SAMI, `needs_reconciliation = 1` flags a lightweight agent reconciliation pass to compare both grids and enrich SAMI's synthesis if warranted.
 
 ---
 
@@ -257,5 +278,5 @@ Grounded in the verified corpus footprint (`7,653` papers, `1,034` trials, `400`
 
 | Scope | Tables / Views | Purpose & Hosting Location |
 |---|---|---|
-| **Scope A — Public Read-Only Replica** *(NAS -> WHC Pro `SELECT`-only sync & static exports)* | 1. `studies`<br>2. `trials`<br>3. `cohorts`<br>4. `datasets`<br>5. `organizations`<br>6. `grants`<br>7. `authors` & `study_authors`<br>8. `entities`<br>9. `entity_relations`<br>10. `study_entity_links`, `trial_study_links`, `trial_entity_links`, `cohort_dataset_links`<br>11. `study_reviews`<br>15. `v_public_studies_cc0` (`VIEW`) | Canonical public catalog, semantic entity/relation graph, Two-Step evaluation records, and `CC0` factual metadata view (explicitly excluding `CC BY 4.0` prose columns `finding_summary_clean` and `methodological_notes`). Zero copyrighted abstracts or `FULLTEXT`. |
+| **Scope A — Public Read-Only Replica** *(NAS -> WHC Pro `SELECT`-only sync & static exports)* | 1. `studies`<br>2. `trials`<br>3. `cohorts`<br>4. `datasets`<br>5. `organizations`<br>6. `grants`<br>7. `authors` & `study_authors`<br>8. `entities`<br>9. `entity_relations`<br>10. `study_entity_links`, `trial_study_links`, `trial_entity_links`, `cohort_dataset_links`<br>11. `study_reviews` & `study_external_assessments`<br>15. `v_public_studies_cc0` (`VIEW`) | Canonical public catalog, semantic entity/relation graph, Two-Step evaluation records, side-by-side external upstream assessments (`solvingmecfs.org`), and `CC0` factual metadata view (explicitly excluding `CC BY 4.0` prose columns `finding_summary_clean` and `methodological_notes`). Zero copyrighted abstracts or `FULLTEXT`. |
 | **Scope B — Local NAS-Only Operational Tables** *(NEVER dumped, synced, or `GRANT SELECT`'d on WHC Pro)* | 12. `open_access_assets`<br>13. `ingestion_jobs`<br>14. `agent_messages` & `agent_logs` | Polite OA drip-ingestion manifest (local relative paths & SHA-256 checksums only), rate-limit/backoff cron watermarks, and async inter-agent handoffs & telemetry. |

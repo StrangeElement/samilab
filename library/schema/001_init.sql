@@ -6,7 +6,7 @@
 --
 -- Architecture & Deployment Scope Partitioning:
 --   SCOPE A — Public Read-Only Replica (NAS -> WHC Pro SELECT-only sync)
---     Items 1-11 + Item 15 (`v_public_studies_cc0` view).
+--     Items 1-11b + Item 15 (`v_public_studies_cc0` view).
 --     Contains strictly factual metadata (CC0), clean SAMI editorial
 --     summaries/review grids (CC BY 4.0), and the semantic entity graph.
 --     NEVER stores copyrighted publisher abstracts or FULLTEXT bodies.
@@ -130,7 +130,9 @@ CREATE TABLE IF NOT EXISTS datasets (
 -- 1. Studies (canonical literature & preprints — strictly zero copyrighted abstracts)
 CREATE TABLE IF NOT EXISTS studies (
     id                      BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    external_source_id      VARCHAR(64) NOT NULL COMMENT 'Upstream stable identifier (PMID or PPR ID)',
+    solvingmecfs_id         VARCHAR(64) NULL COMMENT 'Optional upstream solvingmecfs.org stable ID (PMID or PPR ID); NULL if discovered independently by SAMI',
+    discovery_origin        ENUM('solvingmecfs', 'sami_watch', 'sami_research', 'epmc', 'pubmed', 'preprint', 'manual') NOT NULL DEFAULT 'solvingmecfs' COMMENT 'First source that introduced this study into SAMI',
+    solvingmecfs_synced_at  TIMESTAMP NULL COMMENT 'Last non-destructive sync timestamp from solvingmecfs.org',
     pmid                    VARCHAR(16) NULL,
     pmcid                   VARCHAR(24) NULL,
     doi                     VARCHAR(191) NULL,
@@ -165,11 +167,13 @@ CREATE TABLE IF NOT EXISTS studies (
     created_at              TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at              TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    UNIQUE KEY uq_studies_external_id (external_source_id),
+    UNIQUE KEY uq_studies_solvingmecfs_id (solvingmecfs_id),
+    KEY idx_studies_discovery_origin (discovery_origin),
     KEY idx_studies_canonical_url_hash (canonical_url_hash),
     KEY idx_studies_pmid (pmid),
     KEY idx_studies_pmcid (pmcid),
     KEY idx_studies_doi (doi),
+    KEY idx_studies_preprint_doi (preprint_doi),
     KEY idx_studies_filter_gate (population, is_preprint, screening_status, relevance_tier, method_tier, endpoint_objectivity),
     KEY idx_studies_year_importance (pub_year, importance_score)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -368,9 +372,11 @@ CREATE TABLE IF NOT EXISTS study_entity_links (
     entity_id           BIGINT UNSIGNED NOT NULL,
     role                VARCHAR(64) NOT NULL DEFAULT 'mentions',
     relation_to_entity  ENUM('extends', 'replicates', 'contradicts', 'new', 'none', 'unspecified') NOT NULL DEFAULT 'unspecified',
+    provenance          ENUM('sami', 'solvingmecfs', 'imported') NOT NULL DEFAULT 'sami' COMMENT 'Source that created this study-entity link',
     is_verified         TINYINT(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (study_id, entity_id, role),
     KEY idx_sel_entity_rel (entity_id, relation_to_entity),
+    KEY idx_sel_provenance (provenance),
     CONSTRAINT fk_sel_study
         FOREIGN KEY (study_id) REFERENCES studies (id)
         ON DELETE CASCADE,
@@ -447,13 +453,43 @@ CREATE TABLE IF NOT EXISTS study_reviews (
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 11b. External Study Assessments (non-destructive upstream analyses, e.g. solvingmecfs.org — CC BY 4.0)
+-- Preserves upstream assessments side-by-side with SAMI's own reviews so late-arriving
+-- solvingmecfs.org entries never overwrite SAMI analyses and flag updates for reconciliation.
+CREATE TABLE IF NOT EXISTS study_external_assessments (
+    id                          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    study_id                    BIGINT UNSIGNED NOT NULL,
+    source_name                 VARCHAR(64) NOT NULL COMMENT 'Upstream catalog identifier (e.g. solvingmecfs)',
+    upstream_record_id          VARCHAR(64) NOT NULL COMMENT 'Stable upstream ID in the external source',
+    relevance_tier              ENUM('core', 'related', 'not', 'unscreened') NOT NULL DEFAULT 'unscreened',
+    importance_score            TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    relation_flag               ENUM('none', 'extends', 'replicates', 'contradicts', 'new') NOT NULL DEFAULT 'none',
+    finding_summary_ccby        TEXT NULL COMMENT 'Upstream CC BY 4.0 summary (never publisher abstract)',
+    methodological_notes_ccby   TEXT NULL COMMENT 'Upstream CC BY 4.0 methodological notes',
+    atlas_finding_refs_json     LONGTEXT NULL COMMENT 'JSON array of upstream finding/atlas slugs for additive graph linking',
+    upstream_hash_sha256        CHAR(64) NOT NULL COMMENT 'SHA-256 of normalized upstream assessment payload for change detection',
+    needs_reconciliation        TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Set to 1 when upstream changes on a study already reviewed by SAMI',
+    reconciled_at               TIMESTAMP NULL,
+    last_synced_at              TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at                  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at                  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_sea_study_source (study_id, source_name),
+    KEY idx_sea_source_upstream (source_name, upstream_record_id),
+    KEY idx_sea_reconciliation (needs_reconciliation, source_name),
+    CONSTRAINT fk_sea_study
+        FOREIGN KEY (study_id) REFERENCES studies (id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- 15. Public CC0 Factual Metadata View (Scope A)
 -- Explicitly omits CC BY 4.0 editorial prose (`finding_summary_clean`,
 -- `methodological_notes`) and all Scope B NAS-only internals.
 CREATE OR REPLACE VIEW v_public_studies_cc0 AS
 SELECT
     id,
-    external_source_id,
+    solvingmecfs_id,
+    discovery_origin,
     pmid,
     pmcid,
     doi,
