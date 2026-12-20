@@ -8,6 +8,7 @@
 - **Suggest solutions**: Suggest better solutions when applicable.
 - **Accuracy**: Tell me when I'm wrong or I missed something.
 - **Question everything**: Ask questions when useful.
+- **Post-Deep-Work Retrospective & Scaffolding Pruning:** After any deep review (`/boost`, `/grill-me`, Red-Team), non-trivial incident, completed milestone sprint, or major model/harness upgrade, include a brief **Retrospective & Pruning** check to: (1) promote durable invariants or deterministic checks into `AGENTS.md` (or a scoped skill under `.agents/skills/` to prevent rule bloat); (2) challenge and prune obsolete scaffolding (legacy workarounds, restrictive workflow rules, or hardcoded model assignments such as §6) that bottleneck newer models or native capabilities while preserving timeless invariants (security, copyright, scientific rigor, human gates, ME/CFS ergonomics); and (3) explicitly state when no addition or removal is warranted. Apply changes to `AGENTS.md` only after Richard's approval.
 
 ## 1. HUMAN CONTEXT, LANGUAGE & COGNITIVE ERGONOMICS (ABSOLUTE PRIORITY)
 - The human lead (Richard) is an experienced full-stack developer and Linux/Web administrator living with ME/CFS (limited energy envelope, brain fog, photophobia).
@@ -29,9 +30,11 @@
 - All local or production secrets must reside exclusively in untracked files ignored by `.gitignore` (`config.local.php`, `.env`, `.env.local`, `.env.deploy`, `*.secrets`), with restrictive permissions (`600`, or `640` when the web server must read them).
 - Always provide safe template files (`config.example.php`, `.env.deploy.example`, `.env.local.example`) with placeholder values.
 - **Test server password convention (NAS dev/test only):** every non-system password on the local test server (library DB user, WordPress `wordpress.test` DB and admin, MediaWiki test DB, test Admin console, etc.) is simply `test`. This applies only to the isolated local NAS test environment and only inside untracked local files (`config.local.php`, `.env.local`, `wp-config.php` of the test instance). It never applies to system accounts (e.g. the NAS sudo account) nor to production (WHC Pro), where strong unique secrets are mandatory.
+- **Deterministic Guardrails Over Prompt Discipline:** Never rely solely on LLM prompt obedience for security, privacy, or data integrity. Enforce deterministic code checks instead (explicit author whitelists on comment ingestion, strict internal/public separation preventing leakage of internal rules or copyrighted abstracts into public HTML/exports, non-destructive study identity reconciliation, and zero-token DOI/PMID/NCT verification).
 
 ## 4. EXECUTION WORKFLOW, AUTONOMOUS SPRINTS & VALIDATION GATE
 - **Primary Workbench & Tool Cohabitation:** **Antigravity** is the primary planning and development environment (with deterministic lifecycle hooks in `.agents/hooks.json`: `SessionStart` Vision sync, `PreToolUse` secret-file guard on `.env*`/`config.local.php`/`wp-config.php`/`*.secrets`, `PostToolUse` automatic `php -l`). **VS Code + Kilo Code** (`.kilo/agent/sami-dev.md`) is kept as an optional secondary workbench. Never run Antigravity and Kilo concurrently on the repository; commit and update `/memory/STATE.md` + `/memory/WORKLOG.md` before switching tools.
+- **Multi-Chat Branch Hygiene:** Always run `git branch --show-current && git status -sb` before editing files or running Git operations when multiple chats share `/var/www/samilab`, to avoid mixing changes across active parallel feature branches.
 - **Autonomous Milestone Sprints (`/teamwork`, `/goal`, `/browser`):**
   - Because Richard's energy envelope averages ~10 min/day, agents are explicitly authorized to work autonomously in parallel on scoped milestones (research, IA, design prototypes, local implementation, automated tests, and `/browser` visual QA) without pausing on minor ambiguities.
   - **Branch isolation:** Always work on a dedicated local Git branch (`feat/...` or `exp/...`) rather than directly on `main`, so Richard can inspect, cherry-pick, or discard the entire sprint in one command.
@@ -44,6 +47,7 @@
   - Never read `.env.local` or print credentials.
   - Use `./scripts/wp-bridge.sh` for WordPress REST API calls.
   - Run `./scripts/sync-wp-links.sh` after creating or renaming any folder inside `wp-themes/` or `wp-plugins/`.
+- **Empirical Runtime & Hook Verification:** Never assume NAS PHP extensions, Python packages (e.g., `pdo_sqlite`, `scipy`), or hook behaviors exist without checking empirically (`php -m`, `python3 -c`, real runtime tests). Always test every `PreToolUse` hook on both an `allow` case and a `deny` case before relying on it.
 - **No automatic commits or pushes:** Never run `git commit` or `git push` without explicit human approval.
 - **Validation Gate (before any commit):**
   1. Run local syntax and security checks (`php -l` on modified PHP files, `./scripts/check-git-security.sh`, and an HTTP smoke check on `wordpress.test` when relevant).
