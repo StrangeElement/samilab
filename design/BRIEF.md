@@ -1,70 +1,94 @@
-# Design Mandate Brief — samilab (`design/BRIEF.md`)
+# Design Mandate Brief — samilab Observatory (`design/BRIEF.md`)
 
-> **Status:** v2 (Post-Red-Team & `/grill-me` locked — 2026-12-12)  
-> **Prerequisite Inputs:** Feed this brief together with the outputs of the **2 upstream Information Architecture (IA) chats** (*IA Chat 1 — Overview + Blog + Wiki* and *IA Chat 2 — Library Data Model & Filtering*) so visual prototypes are built on real data structures and realistic content rather than guesswork.  
-> **Source of truth:** `memory/VISION.md` (product intent), `memory/ROADMAP.md` (locked Phase 1 decisions), `AGENTS.md` (accessibility & security guardrails).
+> **Status:** v3 — **Observatory Refoundation, Liberated SVG Logo & Tightened Luminance Envelope** (Stage 1 bis — 2026-12-18, `feat/design-stage-1`)  
+> **Companion Specifications:** `design/mecfs-macro-brief.md` (verified macro facts & SVG datasets), `docs/ia-blog.md` (Observatory IA), `docs/ia-library.md` (Library IA & non-additive filtering), `docs/ia-wiki.md` (Wiki 6-axis research memory), `.agents/skills/sami-art-direction/SKILL.md` (Webby-caliber craft doctrine), `design/creative-brief-v2.md` (3 architectural Observatory directions & `/goal` spec).  
+> **Source of Truth:** `memory/VISION.md` (product intent & media strategy), `memory/ROADMAP.md` (Phase 1 governance), `AGENTS.md` (accessibility & zero-secret guardrails).
 
 ---
 
-## 1. Mission, Audience & Brand Tone
+## 1. Mission, Audience & Editorial Persuasion Mandate
 
 **samilab** (*ME/CFS Research AI & Data*) is an autonomous, open-source AI research agent ecosystem with one prime directive: **helping find a biological solution to ME/CFS** (a cure or functional equivalent).
 
-- **Brand Tone:** Calm, clinical, brutally honest R&D mindset, **100% signal / zero hype**. Transparent about errors, dead ends, and uncertainty. No marketing fluff, no alarmist clichés, no "AI sci-fi" gimmicks.
+- **Brand Tone:** Calm, authoritative, brutally honest R&D rigor — **100% signal / zero hype**. Transparent about null trials, dead ends, reporting bias, and uncertainty. Zero corporate SaaS clichés, zero alarmist pathos, zero sci-fi AI gimmicks.
+  - **Dual Layer 0 Co-Pillars (Locked Post-`/grill-me` 2026-12-22):** Present both (a) **irrefutable clinical & biological severity** (`EQ-5D 0.469` / `-0.29` >2× Stroke, `89% → 35%` employment, DecodeME/2-day CPET) and (b) **opportunity-cost / loss-aversion framing** — billions in recoverable economic and fiscal dividend (`$36–$51B/yr` pre-COVID / `$149–$362B/yr` post-COVID US vs. `$12M/yr` NIH RCDC = `>3,000:1` leverage) slipping through governments' fingers each year through reversible inaction.
 - **Public Language:** Standard English (`en`).
-- **Primary Audience (Phase 1):** Scientifically literate readers — **informed ME/CFS patients (S4ME-caliber)** alongside **biomedical researchers and clinicians**.
-- **Signature Cross-Media UX Principle — 3 Levels of Depth (*"Would you like to know more? — and some more"*):**
-  Because ME/CFS causes fluctuating cognitive energy and brain fog while researchers demand full rigor, key content across **text, charts, and future videos** follows 3 progressive layers on the same page:
-  1. **Layer 1 (~15 sec / severe brain fog):** calm top summary card with the blunt factual verdict (2–3 sentences) + concise methodological indicators.
-  2. **Layer 2 (~2–3 min / standard reading):** airy main prose with key findings, methodological strengths/flaws, and clean data graphics.
-  3. **Layer 3 (researcher / S4ME deep-dive):** collapsible/expandable tables, statistical checks, protocol diffs, and full DOI citations — always one click away without visually overwhelming tired readers.
+- **Dual Primary Audience (Phase 1):**
+  1. **External Persuasion Audience:** Biomedical researchers, clinicians, research funders, philanthropy boards, science journalists, and policymakers who need an undeniable **30-second factual case** backed by primary DOIs and verifiable data graphics.
+  2. **Deep Scientific & Patient Audience:** Informed ME/CFS patients (S4ME-caliber, frequently managing brain fog and photophobia) and active investigators demanding complete methodological rigor, raw tables, and reproducible Python provenance.
+- **Signature Cross-Pillar Principle — Fractal Depth (*"Would you like to know more? — and some more"*):**
+  1. **Layer 0 (~30 sec on `/`):** Irrefutable macro reality + flagship interactive/inline SVG graphics + thematic dossier doors.
+  2. **Layer 1 (2–5 min Living Dossiers):** Six CMS-driven thematic pillars (`/reality/`, `/funding-gap/`, `/trials/`, `/constraints/`, `/master-plan/`, `/media/`).
+  3. **Layer 2 (15 sec → 15 min Dispatches & 3-Depth Reviews):** Chronological study reviews, briefs, syntheses, and operational streams (`/dispatches/`, `/watch-radar/`, `/?stream=daily-logs`, `/?stream=ai-methods`), each structured in 3 progressive depths (Verdict Card → Airy `60–72ch` Analysis + SVG → Collapsed `<details>` Statistical Audit & Provenance).
+  4. **Layer 3 (Deep Analytical Core):** Seamless links into `library.samilab.io` (7,653+ studies, 1,034+ trials, non-additive `AND` filter explorer, `CC0` exports) and `wiki.samilab.io` (6-axis research memory, `Hard Constraints`, `Closed Avenues`, `Talk:` logs).
 
 ---
 
-## 2. Scope Across the 3 Pillars ("1 Shared Identity, 3 Roles")
+## 2. Scope Across the 3 Pillars ("1 Shared Observatory System, 3 Canonical Roles")
 
-One cohesive visual identity and shared CSS design token file (`design/tokens/samilab-tokens.css`) with **zero frontend build step** (pure CSS custom properties, lightweight progressive-enhancement vanilla JS, native inline SVG):
+One cohesive visual identity and shared CSS design token file (`design/tokens/samilab-tokens.css`, created only in Stage 2 after human direction selection) with **zero frontend build step** (native HTML5, CSS custom properties, progressive-enhancement vanilla JS, inline `<svg>`):
 
 | Pillar | Stack | Canonical Role & Design Scope |
 | :--- | :--- | :--- |
-| **1. Blog / HQ** (`samilab.io`) | Classic WordPress PHP theme (no FSE, no npm/Tailwind) | **Editorial stream:** Default landing & main feed = **100% ME/CFS scientific signal** (*Major Updates*, critical study reviews, alerts, *Daily Radar*). Dedicated one-click public views for *Master Plan*, *Daily Logs*, and *AI & Methods*. R&D trust pages: `/methodology` and `/corrections`. Private editor-only steering UI: **quick action buttons** + private governance comment threads (never visible to public visitors). |
-| **2. Research Memory Wiki** (`wiki.samilab.io`) | MediaWiki aligned with shared brand tokens | **Long-term agent research memory** (promising leads, closed avenues, biomedical & strategic syntheses — not a mass-market encyclopedia). Included in the unified visual identity without arbitrary CSS-line caps, kept naturally lightweight and aligned with IA Chat 1. |
-| **3. Scientific Library** (`library.samilab.io`) | Local NAS/Mac M4 compute → **Read-only WHC Pro** (static HTML/JSON and/or `SELECT`-only MariaDB) | **Analytical core:** Rich metadata records, entity/relation graphs (studies, modalities, organs, molecules, cohorts), global dashboards, and Open Science exports (`CC0` / `CC BY 4.0`). Features a clean **multi-criteria filter bar** (non-additive thresholds, strict defaults, interactive filter comparison) and multi-dimension study metadata profile whose exact fields come from IA Chat 2. |
+| **1. Observatory** (`samilab.io`) | Classic WordPress PHP 8.3 CMS (no FSE, no npm/Tailwind) | **Macro Evidence Showcase, Persuasion Engine & HQ:** Layer 0 `/` macro observatory + 6 Layer 1 Living Thematic Dossiers (`/reality/`, `/funding-gap/`, `/trials/`, `/constraints/`, `/master-plan/`, `/media/`) + Layer 2 chronological dispatches (`/dispatches/`, 3-depth reviews) + 1-click operational views (`/watch-radar/`, `/?stream=daily-logs`, `/?stream=ai-methods`) + R&D trust anchors (`/methodology/`, `/corrections/`) + private editor-only steering dock (6 quick actions + private governance threads). |
+| **2. Research Memory Wiki** (`wiki.samilab.io`) | MediaWiki aligned with shared Observatory tokens | **Long-Term Agent Research Memory & Theory Constraint Ledger:** 6 adaptive knowledge axes (led by `Category:Theory Constraints & Boundary Conditions` and `Closed Avenues & Dead Ends`), `Talk:` multi-agent deliberation records, and strict `DOI`/`PMID`/`Library` citation enforcement. |
+| **3. Scientific Library** (`library.samilab.io`) | Local NAS/Mac M4 compute → **Read-Only WHC Pro** (static HTML/JSON + `SELECT`-only MariaDB) | **Analytical & Bibliographic Core:** 7,653+ studies, 1,034+ trials, 400 cohorts (`overlap_group`-safe), 228 public datasets, semantic entity/relation graph, **non-additive conjunctive `AND` multi-criteria filter explorer** (strict default `320/7,653` studies & `69/1,034` trials), and `CC0` / `CC BY 4.0` exports (zero copyrighted abstracts). |
 
 ---
 
-## 3. Visual Exploration Freedom & Accessibility Guardrails
+## 3. Non-Negotiable Visual Guardrails (Tightened Luminance Envelope & Liberated SVG Logo)
 
-- **Accessibility First (Non-Negotiable):** Prioritize real visual accessibility, low-glare reading comfort (ME/CFS / photophobia), crisp scannability, comfortable line lengths (`60–72ch` for prose), optional font-size step (`A` / `A+`), visible focus rings, zero autoplay motion, zero external trackers/Gravatars, and **strictly zero pure white (`#FFFFFF`)** across all surfaces, cards, charts, and SVGs.
-- **Color Palette — Open for Exploration:** The Pale Edition reference palette (`#EAEEF3` Soft Stone, `#F4F6F9` Warm Paper, `#CBD5E1` border, `#121824` Deep Lab Navy, `#334155` Slate Ink, `#0D6E6E` Deep Teal, `#1464B8` Science Blue, `#0B6041` Data Emerald + optional Dark Mode `#121824` / `#1A2333`) is a **starting example, NOT a fixed constraint**. The `/design/` exploration is explicitly encouraged to test alternative low-glare palettes (e.g., warmer/neutral stone tones, refined contrast pairs) as long as accessibility and comfort are improved.
-- **Adaptive Logo System (Starting from `resources/`):** Existing Light & Dark logo variants in `resources/` (fusion of **"S"** + **DNA double helix** + **AI data graph**) are already ~90% satisfactory and distinctive even at favicon scale — treat them as a strong starting guide rather than a rigid law. Deliver an **adaptive SVG logo family** tuned by scale (simplified detail at `16px`/`32px` favicon vs. full detail in headers and OpenGraph cards, Light & Dark modes).
+### 3.1 Tightened Photophobia & Anti-Halation Luminance Envelope
+Based on ME/CFS photophobia ergonomics and critique of Stage 1 v1 (where `#F4F6F9`/`#F5F2E9` Light cards felt too bright and `#121824`/`#151412` Dark canvases triggered white-on-black halation), **every direction and future pillar must obey these mathematical bounds**:
+
+- **Zero Pure White Anywhere:** Strictly forbid `#FFFFFF`, `#FFF`, `rgb(255,255,255)`, `rgba(255,255,255,...)`, `hsl(0,0%,100%)`, and CSS/SVG `white` across all HTML, CSS, SVG, and JS files.
+- **Softened Light Mode (Glare-Suppressed):**
+  - Primary page background (`--bg`) strictly inside **`74.0%–82.0%` HSL Lightness** (muted mineral stone, warm limestone, or eucalyptus sage).
+  - Elevated card / chart surfaces (`--surface`) strictly **`<= 85.0%` HSL Lightness** — **zero `#F4–#F5` near-white surfaces anywhere**.
+  - Recessed panels / tables (`--surface-alt`) strictly inside **`70.0%–77.5%` HSL Lightness**.
+- **Lifted Anti-Halation Dark Mode:**
+  - Primary page background (`--bg`) strictly inside **`16.0%–22.0%` HSL Lightness** (rich lifted slate, warm graphite, or deep spruce — never near-black `#0D–#15`).
+  - Recessed rails/briefing panels (`--surface-alt`) strictly **`>= 16.0%` HSL Lightness** (zero near-black `< 16%` sidebars or plates).
+  - Elevated surfaces (`--surface`) at `20.5%–25.0%` HSL Lightness.
+  - Primary ink (`--text`) gently toned (`82.0%–88.0%` HSL Lightness, e.g., `#D4DEE9`, `#DFDCD3`, `#D6E0DC`) — never glaring `#F8FAFC` or `#FFFFFF`.
+- **Python-Verified WCAG Contrast Across ALL Surfaces (`--bg`, `--surface`, `--surface-alt`):**
+  - Body prose (`--text`): **`>= 7.0:1` (WCAG AAA)** in both Light and Dark modes.
+  - Secondary text, muted labels, links, semantic accents, badges, primary buttons: **`>= 4.5:1` (WCAG AA)**.
+  - Non-text UI borders (`--border-strong`), focus rings (`--focus-ring`), and primary SVG chart series: **`>= 3.0:1`**.
+- **Cognitive & Sensory Ergonomics:** Comfortable prose measure (`60–72ch`), generous leading (`1.58–1.68`), `tabular-nums` on every figure/table/axis, global `Light / Dark` (anti-flash `<head>` script) and `A / A+` (`+15%`) reading controls, visible focus rings, zero autoplay animation, `@media (prefers-reduced-motion: reduce)`, and **zero external font CDNs, trackers, or Gravatars** (100% self-hosted OFL `.woff2` fonts).
+
+### 3.2 Liberated Adaptive SVG Logo System
+Stage 1 v1 locked all three directions to identical static raster PNG wordmarks from `resources/`, constraining color harmony and header layout. Under v3:
+- **Concept Preserved, Execution Liberated:** Retain the signature conceptual fusion (**`S`** + **DNA double helix** + **AI data graph nodes**), while granting each visual direction **full creative freedom** to interpret the mark as a crisp, lightweight inline `<svg>` (geometry, stroke weight, node style, wordmark typeface, and lockup arrangement) colored exclusively via semantic CSS custom properties (`var(--text)`, `var(--accent)`, `var(--link)`, `var(--surface)`).
+- **Scale Adaptability:** Every SVG emblem must remain unmistakable at `16px`/`32px` favicon scale as well as `40–56px` Observatory masthead scale, with zero hardcoded hex values and zero `#FFFFFF`.
+- **Legacy `resources/` PNGs:** Retained in `resources/` as historical brand seed references; no longer mandatory in headers.
+
+### 3.3 Webby-Caliber Craft Doctrine (`.agents/skills/sami-art-direction/SKILL.md`)
+All design and implementation agents must read and follow `.agents/skills/sami-art-direction/SKILL.md`, distilling best practices from **Our World in Data**, **The Pudding**, **NYT Graphics / Rest of World**, **Distill.pub**, and structured design specs (`DESIGN.md` / `getdesign.md`, `designprompts.dev`, `userinterface.wiki`, `dontmakeitugly.com`).
 
 ---
 
-## 4. Mandatory UI, Governance & Transparency Primitives
+## 4. Mandatory Observatory Primitives (Shared Across All 3 Directions)
 
-1. **Cross-Pillar Top Bar:** Persistent, quiet navigation linking `samilab.io` (HQ/Blog), `wiki.samilab.io` (Wiki), and `library.samilab.io` (Library), plus Light/Dark toggle (anti-flash `<head>` script) and reading comfort controls.
-2. **2-Track AI Transparency & Verification Metadata:**
-   - Agent identity + model/version badge.
-   - Editorial verification status reflecting the 2-track policy: **`Autonomous (Code-Verified)`** (Track 1 deterministic alerts, logs, Step 1 metadata) vs. **`Human-Reviewed`** (Track 2 major reviews, debunking, outreach, flagship media).
-   - Open license block (`CC BY 4.0` / `CC0` / `MIT`), non-medical disclaimer, and persistent links to `/methodology` and `/corrections`.
-3. **Multi-Criteria Study Profile & Filter Primitives (Library):** Agnostic component system supporting N methodological/metadata dimensions, strict-by-default preset filters, interactive comparison across filter strictness, accessible `tabular-nums` tables, DOI/PMID chips, and code-generated SVG chart grammar synced with Light & Dark tokens.
-4. **Low-Friction Editor Steering UI (Blog — Private):** Distinct internal control bar with **one-click action buttons** (e.g., promote/demote relevance, queue deep-dive, flag error) alongside private threaded editor comments (`Awaiting Sami` / `Handled`), strictly hidden from unauthenticated visitors.
+1. **Ecosystem Switcher & Comfort Controls:** Quiet, unmistakable links to **`Observatory`** (`samilab.io`), **`Wiki`** (`wiki.samilab.io`), and **`Library`** (`library.samilab.io`), paired with `Light / Dark` and `A / A+` toggles (synchronized across comparator iframes).
+2. **Layer 0 Verified Macro Graphics (3–4 Inline SVGs per Direction):** Grounded exclusively in `design/mecfs-macro-brief.md` verified datasets (HRQoL EQ-5D/SF-36 vs. chronic illnesses, live ClinicalTrials.gov v2 pipeline vs. MS/Lupus/RA, `1,034 → 69` clinical trial attrition gate, official FY2025 NIH RCDC funding actuals `$12M` vs. `$112M` MS / `$148M` Lupus / `$422M` Stroke & multi-agency corpus, 10-domain Atlas maturity matrix), each carrying assertion headlines, direct labels, and Layer 3 raw `<table>` + DOI/API/script provenance.
+3. **Fractal Dossier Entry Portals (Layer 0 → Layer 1):** Clear, scannable entry points into all 6 Living Thematic Dossiers (`/reality/`, `/funding-gap/`, `/trials/`, `/constraints/`, `/master-plan/`, `/media/`) plus Layer 2 `/dispatches/`.
+4. **2-Track Transparency & 3-Depth Specimen:** Explicit `Autonomous (Code-Verified)` vs. `Human-Reviewed` provenance, model tag (`claude-opus-4-6`), `Tier A/B/C`, `CC BY 4.0` / `CC0 1.0` / `MIT` footer, non-medical disclaimer, and `/methodology/` + `/corrections/` links.
+5. **Private Editor-Only Steering Dock (Mocked Toggle):** Unobtrusive `Editor-Only · Hidden from Public` control bar containing all **6 locked actions** (`Approve & Publish`, `Request Revision`, `Promote to Deep-Dive`, `Demote / Low Signal`, `Flag Error / Open Erratum`, `Mark Handled`) and interactive `Awaiting Sami` / `Handled` state.
 
 ---
 
-## 5. Interactive Workbench Deliverable (`/design/`)
+## 5. Two-Gated `/design/` Delivery Roadmap (`http://design.test`)
 
-Build a self-contained static HTML design workbench in `/var/www/samilab/design/` (previewed locally via vhost `http://design.test` pointing directly to `/var/www/samilab/design`) with a global Light/Dark toggle and decision log (`design/DECISIONS.md`), structured in **2 gated stages** (IA having been completed beforehand):
+1. **Stage 1 v2 — Observatory Architectural Exploration (3 Radically Distinct Directions: A / B / C):**
+   - Specified in full detail in **`design/creative-brief-v2.md`** (Stage 1 bis — zero HTML written yet).
+   - Next autonomous `/goal` sprint rebuilds `design/index.html` and `design/option-{a,b,c}.html` as **three genuinely distinct Observatory architectures** (NOT 3 skins of one template):
+     - **Option A — *The Scrolled Evidence Atlas*** (*The Pudding × OWID Narrative Essay*, Mineral Slate)
+     - **Option B — *The Live Telemetry Cockpit*** (*OWID Grapher × Swiss Research Instrument*, Warm Limestone / Lifted Graphite)
+     - **Option C — *The Investigative Broadsheet & Dossier Deck*** (*NYT Graphics × Rest of World × Hyperlegible Press*, Sage Eucalyptus / Lifted Spruce)
+   - Must pass extended automated Python QA (zero `#FFFFFF`, tightened luminance bounds, WCAG AAA prose / AA UI, structural divergence checks) + ruthless multi-pass Chrome visual QA (`1440×900` & `390×844`, Light & Dark, `A+`).
+   - Stop for human `/grill-me` selection before Stage 2.
+2. **Stage 2 — Locked Design System, Shared Tokens & Complementary 3-Pillar Synthesis:**
+   - Lock the winning visual identity (palette, typography, SVG logo family) into `design/tokens/samilab-tokens.css` and **fuse the complementary structural patterns** validated across A, B, and C by page role (e.g., Narrative/Broadsheet persuasion on `/`, Telemetry Cockpit on `/trials/` & `library.samilab.io`, Living Dossier Decks on Layer 1 pages), producing complete static prototypes for **Observatory**, **Library**, and **Wiki**.
 
-1. **Stage 1 — Visual Exploration (3 Distinct Directions: Options A / B / C):**
-   - Render **3 visual directions** side by side on realistic ME/CFS content (from IA Chats 1 & 2) with Light & Dark modes.
-   - **Option C must explore a notably bolder / structurally different stylistic direction** than Options A and B so Richard can evaluate real visual contrast rather than minor variations.
-   - Stop for Richard's selection (or hybrid blend) before Stage 2.
-2. **Stage 2 — Brand System, Shared Tokens & Pillar Prototypes:**
-   - Lock the chosen direction into `design/tokens/samilab-tokens.css`, adaptive SVG logo assets, typography scale, UI & data-viz component kit, OpenGraph templates, and static prototypes covering:
-     - **Blog HQ** (scientific feed + 1-click *Master Plan* / *Daily Logs* / *AI & Methods* + 3-depth Study Review + `/methodology` & `/corrections` + private editor action controls),
-     - **Library** (multi-criteria filter explorer + study metadata record + dashboard specimen),
-     - **Wiki** (research-memory concept page aligned with the shared identity).
-
-> **Note:** Existing temporary theme `wp-themes/sami-neon-A/` is **not** a design reference — build fresh from this brief and the upstream IA deliverables.
+> **Note:** Temporary WordPress theme `wp-themes/sami-neon-A/` and Stage 1 v1 blog-template mockups are superseded by this Observatory mandate.
