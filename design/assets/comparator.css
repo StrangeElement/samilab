@@ -1,0 +1,360 @@
+/* ==========================================================================
+   samilab /design/ Stage 1 — Interactive A/B/C Comparator Workbench Stylesheet
+   Zero build step · Zero pure white · WCAG AA compliant Light/Dark
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #EAEEF3;
+  --surface: #F4F6F9;
+  --surface-alt: #E1E7EF;
+  --border: #CBD5E1;
+  --border-strong: #64748B;
+  --focus-ring: #0D6E6E;
+  --text: #121824;
+  --text-secondary: #334155;
+  --muted: #475569;
+  --link: #1158A6;
+  --accent: #0D6E6E;
+  --accent-alt: #0B6041;
+  --warn: #8A4B08;
+  --danger: #9B1C2E;
+  --badge-bg: #DCE8E8;
+  --badge-text: #094D4D;
+  --badge-blue-bg: #DCE7F5;
+  --badge-blue-text: #0E4687;
+  --badge-warn-bg: #F2E6D5;
+  --badge-warn-text: #753E06;
+  --badge-danger-bg: #F2DCE0;
+  --badge-danger-text: #851828;
+  --btn-primary-bg: #0D6E6E;
+  --btn-primary-text: #F4F6F9;
+}
+
+[data-theme="dark"] {
+  --bg: #121824;
+  --surface: #1A2333;
+  --surface-alt: #222D40;
+  --border: #2E3B52;
+  --border-strong: #7788A1;
+  --focus-ring: #6DB3F8;
+  --text: #E6ECF5;
+  --text-secondary: #C3CFE0;
+  --muted: #A3B1C6;
+  --link: #6DB3F8;
+  --accent: #5AC4BE;
+  --accent-alt: #5ECE9E;
+  --warn: #E0A854;
+  --danger: #F0808E;
+  --badge-bg: #15363B;
+  --badge-text: #7CE0D9;
+  --badge-blue-bg: #19304E;
+  --badge-blue-text: #8BC4FA;
+  --badge-warn-bg: #3A2B16;
+  --badge-warn-text: #F0BD6E;
+  --badge-danger-bg: #3D1D24;
+  --badge-danger-text: #F59AA5;
+  --btn-primary-bg: #5AC4BE;
+  --btn-primary-text: #121824;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-scale="large"] {
+  font-size: 18.4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body.comparator-body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Sticky Comparator Workbench Bar */
+.comparator-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 0.55rem 1rem;
+}
+
+.comparator-bar-inner {
+  max-width: 1760px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+}
+
+.comparator-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.comparator-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.comparator-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.comparator-subtitle {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.comparator-tabs,
+.comparator-controls,
+.viewport-group,
+.comfort-group,
+.standalone-links,
+.comparator-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dir-tab,
+.viewport-btn,
+.comparator-btn,
+.comparator-bar .ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-tab:hover,
+.viewport-btn:hover,
+.comparator-btn:hover,
+.comparator-bar .ctrl-btn:hover {
+  background-color: var(--bg);
+}
+
+.dir-tab[aria-pressed="true"],
+.dir-tab[aria-selected="true"],
+.dir-tab.is-active,
+.viewport-btn[aria-pressed="true"],
+.viewport-btn.is-active,
+.comparator-btn[aria-pressed="true"],
+.comparator-btn.is-active,
+.comparator-bar .ctrl-btn[aria-pressed="true"],
+.comparator-bar .ctrl-btn.is-active {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+
+.standalone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--link);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.standalone-link:hover {
+  background-color: var(--surface-alt);
+  text-decoration: underline;
+}
+
+/* Comparator Stage & Isolated Iframes */
+.comparator-stage {
+  padding: 0.75rem 1rem 1.25rem;
+  max-width: 1760px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comparator-pane,
+.comparator-panel {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+html[data-direction="a"] .comparator-pane[data-pane="a"],
+html[data-direction="b"] .comparator-pane[data-pane="b"],
+html[data-direction="c"] .comparator-pane[data-pane="c"],
+html[data-direction="a"] .comparator-panel[data-panel="a"],
+html[data-direction="b"] .comparator-panel[data-panel="b"],
+html[data-direction="c"] .comparator-panel[data-panel="c"] {
+  display: flex;
+}
+
+/* Viewport Sizing in Single Direction View */
+html[data-viewport="desktop"] .comparator-pane,
+.comparator-stage[data-viewport="desktop"] .comparator-pane,
+html[data-viewport="desktop"] .comparator-panel,
+.comparator-stage[data-viewport="desktop"] .comparator-panel {
+  width: 100%;
+}
+
+html[data-viewport="reading"] .comparator-pane,
+.comparator-stage[data-viewport="reading"] .comparator-pane,
+html[data-viewport="reading"] .comparator-panel,
+.comparator-stage[data-viewport="reading"] .comparator-panel {
+  width: min(960px, 100%);
+}
+
+html[data-viewport="mobile"] .comparator-pane,
+.comparator-stage[data-viewport="mobile"] .comparator-pane,
+html[data-viewport="mobile"] .comparator-panel,
+.comparator-stage[data-viewport="mobile"] .comparator-panel {
+  width: min(390px, 100%);
+}
+
+.pane-header,
+.comparator-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.45rem 0.75rem;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.pane-label,
+.comparator-panel-title {
+  color: var(--text);
+}
+
+.pane-open-link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.pane-open-link:hover {
+  text-decoration: underline;
+}
+
+.pane-frame-wrap {
+  width: 100%;
+}
+
+.comparator-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background-color: var(--bg);
+  height: calc(100vh - 116px);
+  min-height: 680px;
+}
+
+html[data-viewport="mobile"] .comparator-frame,
+.comparator-stage[data-viewport="mobile"] .comparator-frame {
+  height: 844px;
+  min-height: 844px;
+}
+
+/* Split Compare Mode (A | B | C Side-by-Side) */
+html[data-direction="split"] .comparator-stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+html[data-direction="split"] .comparator-pane,
+html[data-direction="split"] .comparator-panel {
+  display: flex;
+  width: 100%;
+}
+
+html[data-direction="split"] .comparator-frame {
+  height: calc(100vh - 120px);
+  min-height: 680px;
+}
+
+html[data-direction="split"] .viewport-group {
+  opacity: 0.55;
+}
+
+@media (max-width: 1279px) {
+  html[data-direction="split"] .comparator-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .comparator-bar {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .comparator-stage {
+    padding: 0.5rem;
+  }
+}

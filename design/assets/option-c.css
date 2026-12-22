@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Option C (Wildcard) — Archival Botanical & Clinical Broadsheet
+   Inspiration: press.stripe.com x distill.pub x Atkinson Hyperlegible
+   Asymmetric 270px sticky split-rail · full-width 1px rules · 2px corners
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #EDEAE0;
+  --surface: #F5F2E9;
+  --surface-alt: #E3DFD2;
+  --border: #C8C2B2;
+  --border-strong: #6B6558;
+  --focus-ring: #14594B;
+  --text: #191815;
+  --text-secondary: #3A3731;
+  --muted: #504C44;
+  --link: #14594B;
+  --accent: #14594B;
+  --accent-alt: #87232B;
+  --warn: #7E480A;
+  --danger: #87232B;
+  --badge-bg: #D7E4DE;
+  --badge-text: #0E4237;
+  --badge-blue-bg: #DCE2E8;
+  --badge-blue-text: #1E3F5E;
+  --badge-warn-bg: #EFE2CC;
+  --badge-warn-text: #6B3C08;
+  --badge-danger-bg: #EED9DA;
+  --badge-danger-text: #751B22;
+  --btn-primary-bg: #14594B;
+  --btn-primary-text: #F5F2E9;
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --body-size: 16.5px;
+  --body-leading: 1.68;
+  --measure: 62ch;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --shell-max: 1220px;
+}
+
+[data-theme="dark"] {
+  --bg: #151412;
+  --surface: #1E1C19;
+  --surface-alt: #272420;
+  --border: #3A352E;
+  --border-strong: #7A7366;
+  --focus-ring: #5EC2A6;
+  --text: #EBE6DA;
+  --text-secondary: #C9C2B4;
+  --muted: #A59E90;
+  --link: #5EC2A6;
+  --accent: #5EC2A6;
+  --accent-alt: #E09F5A;
+  --warn: #E09F5A;
+  --danger: #EB8484;
+  --badge-bg: #18332C;
+  --badge-text: #7AD8BD;
+  --badge-blue-bg: #212E3B;
+  --badge-blue-text: #91BBE6;
+  --badge-warn-bg: #382917;
+  --badge-warn-text: #EDB777;
+  --badge-danger-bg: #3A1E1E;
+  --badge-danger-text: #F29E9E;
+  --btn-primary-bg: #5EC2A6;
+  --btn-primary-text: #151412;
+}
+
+html[data-scale="large"] {
+  --body-size: 19px;
+}
+
+/* Broadsheet Shell & Masthead */
+.sami-broadsheet-shell {
+  padding-block: 1.75rem 2.75rem;
+}
+
+.sami-broadsheet-masthead {
+  margin-bottom: 1.25rem;
+}
+
+.sami-broadsheet-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin: 0.5rem 0 0.9rem;
+  color: var(--text);
+}
+
+.sami-broadsheet-title em,
+.sami-broadsheet-title i {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-alt);
+}
+
+.sami-bracket-tag,
+.sami-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-alt);
+  font-weight: 500;
+}
+
+.sami-analysis-body h2,
+.sami-depth-2 h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-top: 2rem;
+}
+
+.sami-rule {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  margin: 1.5rem 0;
+}
+
+/* Asymmetric Split-Rail Broadsheet Layout */
+.sami-rail-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.sami-rail-index {
+  position: sticky;
+  top: 5.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-alt);
+  border-radius: 2px;
+  padding: 1rem;
+}
+
+.sami-rail-index .sami-rule {
+  margin: 0.9rem 0;
+  border-top-color: var(--border);
+}
+
+.sami-rail-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent-alt);
+}
+
+.sami-rail-nav {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.sami-rail-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.48rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.sami-rail-link:hover {
+  color: var(--accent);
+}
+
+.sami-rail-meta {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+}
+
+.sami-rail-meta > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sami-rail-meta dt {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.sami-rail-meta dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text);
+  text-align: right;
+}
+
+.sami-rail-subhead {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--text);
+}
+
+.sami-rail-index .sami-radar-card {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background-color: transparent;
+}
+
+.sami-broadsheet-main,
+.sami-rail-content {
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .sami-rail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .sami-rail-index {
+    position: static;
+    top: auto;
+  }
+}
+
+/* Broadsheet Cards & Full-Width Rules */
+.sami-verdict-card {
+  border-left: 4px solid var(--accent-alt);
+  border-radius: 2px;
+}
+
+.sami-figure {
+  border-top: 2px solid var(--border-strong);
+  border-bottom: 2px solid var(--border-strong);
+  border-radius: 2px;
+}
+
+.sami-cross-pillar-strip {
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
