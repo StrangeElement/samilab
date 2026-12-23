@@ -1,5 +1,5 @@
 /* ==========================================================================
-   samilab /design/ Stage 1 — Lightweight Progressive Enhancement JS (ES2020)
+   samilab Observatory — Stage 1 v2 Progressive Enhancement JS (ES2020)
    Zero build step · Zero external dependencies · Bidirectional iframe sync
    ========================================================================== */
 (function () {
@@ -9,31 +9,46 @@
   const STORAGE_SCALE = "sami-design-scale";
   const STORAGE_DIR = "sami-design-dir";
 
-  const FILTER_PRESETS = {
+  const GATE_PRESETS = {
     strict: {
-      label: "Strict Evidence (Default)",
-      studies: "320 / 7,653 (4.18%)",
-      trials: "69 / 1,034 (6.67%)",
-      delta: "Retention delta vs. All Indexed: -95.82% studies / -93.33% trials filtered for bias, preprints, or missing data."
+      label: "Strict Evidence (Default AND Gate)",
+      studies: "320 / 7,653",
+      studiesPct: "4.18%",
+      studiesBar: 4.18,
+      trials: "69 / 1,034",
+      trialsPct: "6.67%",
+      trialsBar: 6.67,
+      unreportedNote: "Excluded: 257 unreported-after-completion (24.85%) & 244 unblinded ME/CFS trials.",
+      breakdown: "26 positive · 21 null · 19 mixed · 2 feasibility · 1 harm. Severe patients included: 11 / 1,034 (1.06%)."
     },
-    exploratory: {
-      label: "Exploratory / Preprints",
-      studies: "3,207 / 7,653 (41.91%)",
-      trials: "168 / 1,034 (16.25%)",
-      delta: "Retention delta vs. All Indexed: -58.09% studies / -83.75% trials (retains blinded & preliminary cohorts)."
+    blinded: {
+      label: "Blinded ME/CFS Trials (b = 1)",
+      studies: "3,207 / 7,653",
+      studiesPct: "41.91%",
+      studiesBar: 41.91,
+      trials: "168 / 1,034",
+      trialsPct: "16.25%",
+      trialsBar: 16.25,
+      unreportedNote: "Drops 622 Long COVID-only & 244 unblinded trials, but still includes 63 unverified/unreported & 36 tiny N < 30 trials.",
+      breakdown: "Unblinded subjective behavioral/rehab arms (127/412 = 30.8%) removed before outcome audit."
     },
     all: {
-      label: "All Indexed",
-      studies: "7,653 / 7,653 (100.00%)",
-      trials: "1,034 / 1,034 (100.00%)",
-      delta: "Retention delta vs. All Indexed: 0.00% (unfiltered corpus; includes 257/1,034 = 24.85% unreported trials)."
+      label: "All Indexed Corpus (Unfiltered)",
+      studies: "7,653 / 7,653",
+      studiesPct: "100.00%",
+      studiesBar: 100,
+      trials: "1,034 / 1,034",
+      trialsPct: "100.00%",
+      trialsBar: 100,
+      unreportedNote: "Unfiltered noise: 24.85% unreported after completion, 59.2% unblinded ME/CFS trials, 30.8% behavioural/rehab.",
+      breakdown: "Never average raw trial counts — 93.33% fail conjunctive methodological rigor (data/solvingmecfs.org)."
     }
   };
 
   const EDITOR_ACTIONS = {
     approve_publish: {
       label: "Approve & Publish",
-      message: "Approved & queued for Track 2 publication (Human-Reviewed).",
+      message: "Approved & promoted to Track 2 publication (Human-Reviewed).",
       nextStatus: null
     },
     request_revision: {
@@ -43,22 +58,22 @@
     },
     promote_deep_dive: {
       label: "Promote to Deep-Dive",
-      message: "Promoted to Priority Deep-Dive queue for Layer 3 statistical verification.",
+      message: "Queued for Layer 3 Python statistical audit & Wiki constraint cross-check.",
       nextStatus: null
     },
     demote_low_signal: {
       label: "Demote / Low Signal",
-      message: "Demoted as Low Signal — excluded from default front-page stream.",
+      message: "Demoted as Low Signal — removed from default Observatory stream.",
       nextStatus: null
     },
     flag_erratum: {
       label: "Flag Error / Open Erratum",
-      message: "Potential methodological discrepancy flagged — erratum draft opened.",
+      message: "Discrepancy flagged — /corrections/ erratum draft stub queued.",
       nextStatus: "Awaiting Sami"
     },
     mark_handled: {
       label: "Mark Handled",
-      message: "Governance thread resolved and marked Handled.",
+      message: "Governance steering thread acknowledged and marked Handled.",
       nextStatus: "Handled"
     }
   };
@@ -111,29 +126,27 @@
   }
 
   function syncPreferenceButtons(theme, scale) {
-    const themeBtn = document.getElementById("toggle-theme");
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-      const labelEl = themeBtn.querySelector("[data-theme-label]");
+    document.querySelectorAll("#toggle-theme, [data-toggle-theme]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      const labelEl = btn.querySelector("[data-theme-label]");
       const labelText = theme === "dark" ? "Theme: Dark" : "Theme: Light";
       if (labelEl) {
         labelEl.textContent = labelText;
       } else {
-        themeBtn.textContent = labelText;
+        btn.textContent = labelText;
       }
-    }
+    });
 
-    const scaleBtn = document.getElementById("toggle-scale");
-    if (scaleBtn) {
-      scaleBtn.setAttribute("aria-pressed", scale === "large" ? "true" : "false");
-      const labelEl = scaleBtn.querySelector("[data-scale-label]");
+    document.querySelectorAll("#toggle-scale, [data-toggle-scale]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", scale === "large" ? "true" : "false");
+      const labelEl = btn.querySelector("[data-scale-label]");
       const labelText = scale === "large" ? "Text: A+" : "Text: A";
       if (labelEl) {
         labelEl.textContent = labelText;
       } else {
-        scaleBtn.textContent = labelText;
+        btn.textContent = labelText;
       }
-    }
+    });
   }
 
   function broadcastToFrames(theme, scale, skipSourceWindow) {
@@ -144,7 +157,7 @@
           frame.contentWindow.postMessage({ type: "sami-sync", theme, scale }, "*");
         }
       } catch (_) {
-        /* Ignore cross-frame transient state before load */
+        /* Ignore transient frame state before load */
       }
     });
   }
@@ -171,7 +184,7 @@
         try {
           window.parent.postMessage({ type: "sami-sync", theme: nextTheme, scale: nextScale }, "*");
         } catch (_) {
-          /* Ignore parent postMessage failures */
+          /* Ignore parent postMessage errors */
         }
       }
     }
@@ -192,9 +205,8 @@
 
     applyPreferences(currentTheme, currentScale, { persist: false, broadcast: false });
 
-    const themeBtn = document.getElementById("toggle-theme");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
+    document.querySelectorAll("#toggle-theme, [data-toggle-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
         const scaleNow = root.dataset.scale || "normal";
         applyPreferences(nextTheme, scaleNow, {
@@ -203,11 +215,10 @@
           notifyParent: true
         });
       });
-    }
+    });
 
-    const scaleBtn = document.getElementById("toggle-scale");
-    if (scaleBtn) {
-      scaleBtn.addEventListener("click", () => {
+    document.querySelectorAll("#toggle-scale, [data-toggle-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         const themeNow = root.dataset.theme || "light";
         const nextScale = root.dataset.scale === "large" ? "normal" : "large";
         applyPreferences(themeNow, nextScale, {
@@ -216,9 +227,8 @@
           notifyParent: true
         });
       });
-    }
+    });
 
-    /* Push current state to every embed iframe when it finishes loading */
     const frames = document.querySelectorAll("iframe[data-embed-frame]");
     frames.forEach((frame) => {
       frame.addEventListener("load", () => {
@@ -234,7 +244,6 @@
       });
     });
 
-    /* Bidirectional postMessage sync */
     window.addEventListener("message", (event) => {
       const originOk = event.origin === window.location.origin || event.origin === "null";
       if (!originOk || !event.data || event.data.type !== "sami-sync") {
@@ -256,7 +265,6 @@
       });
     });
 
-    /* Cross-tab / iframe localStorage fallback sync */
     window.addEventListener("storage", (event) => {
       if (event.key === STORAGE_THEME || event.key === STORAGE_SCALE) {
         const nextTheme = isValidTheme(safeGetStorage(STORAGE_THEME)) ? safeGetStorage(STORAGE_THEME) : root.dataset.theme;
@@ -285,11 +293,9 @@
       tab.classList.toggle("is-active", isSelected);
     });
 
-    const panes = document.querySelectorAll("[data-pane], [data-panel]");
-    panes.forEach((pane) => {
-      const paneId = pane.getAttribute("data-pane") || pane.getAttribute("data-panel");
-      const active = nextDir === "split" || paneId === nextDir;
-      pane.classList.toggle("is-active", active);
+    document.querySelectorAll("[data-pane]").forEach((pane) => {
+      const paneId = pane.getAttribute("data-pane");
+      pane.classList.toggle("is-active", nextDir === "split" || paneId === nextDir);
     });
 
     if (opts.persist !== false) {
@@ -340,8 +346,7 @@
 
       tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
-          const targetDir = tab.getAttribute("data-dir-tab");
-          setComparatorDirection(targetDir, { persist: true });
+          setComparatorDirection(tab.getAttribute("data-dir-tab"), { persist: true });
         });
       });
     }
@@ -361,52 +366,157 @@
     }
   }
 
-  function initLibraryFilterPreview() {
+  /* Generic Interactive Switch Groups (Option A chart toggles, Option B OWID dataset & view tabs) */
+  function initSwitchGroups() {
+    document.querySelectorAll("[data-switch-group]").forEach((group) => {
+      const groupName = group.getAttribute("data-switch-group");
+      const buttons = group.querySelectorAll('[data-switch-btn="' + groupName + '"]');
+      const panels = group.querySelectorAll('[data-switch-panel="' + groupName + '"]');
+      if (buttons.length === 0 || panels.length === 0) {
+        return;
+      }
+
+      function activate(targetVal) {
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute("data-switch-target") === targetVal;
+          btn.classList.toggle("is-active", active);
+          if (btn.getAttribute("role") === "tab") {
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          } else {
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          }
+        });
+
+        panels.forEach((panel) => {
+          const match = panel.getAttribute("data-switch-id") === targetVal;
+          panel.hidden = !match;
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activate(btn.getAttribute("data-switch-target"));
+        });
+      });
+    });
+  }
+
+  /* Option B: Live Non-Additive Evidence Gate Simulator */
+  function initEvidenceGateSimulator() {
     const presetButtons = document.querySelectorAll("[data-filter-preset]");
     const outputEl = document.querySelector("[data-filter-output]");
     if (presetButtons.length === 0 || !outputEl) {
       return;
     }
 
-    function applyFilterPreset(presetKey) {
-      const preset = FILTER_PRESETS[presetKey] || FILTER_PRESETS.strict;
+    function applyPreset(key) {
+      const preset = GATE_PRESETS[key] || GATE_PRESETS.strict;
 
       presetButtons.forEach((btn) => {
-        const active = btn.getAttribute("data-filter-preset") === presetKey;
+        const active = btn.getAttribute("data-filter-preset") === key;
         btn.setAttribute("aria-pressed", active ? "true" : "false");
         btn.classList.toggle("is-active", active);
       });
 
-      const statsEl = outputEl.querySelector(".sami-filter-stats");
-      const deltaClassEl = outputEl.querySelector(".sami-filter-delta");
-      const studiesEl = outputEl.querySelector("[data-filter-studies]");
-      const trialsEl = outputEl.querySelector("[data-filter-trials]");
-      const deltaEl = outputEl.querySelector("[data-filter-delta]");
+      const labelEl = outputEl.querySelector("[data-gate-label]");
+      const trialsEl = outputEl.querySelector("[data-gate-trials]");
+      const trialsPctEl = outputEl.querySelector("[data-gate-trials-pct]");
+      const studiesEl = outputEl.querySelector("[data-gate-studies]");
+      const studiesPctEl = outputEl.querySelector("[data-gate-studies-pct]");
+      const noteEl = outputEl.querySelector("[data-gate-note]");
+      const breakdownEl = outputEl.querySelector("[data-gate-breakdown]");
+      const trialsBar = outputEl.querySelector('[data-gate-bar="trials"]');
+      const studiesBar = outputEl.querySelector('[data-gate-bar="studies"]');
 
-      if (statsEl && deltaClassEl) {
-        statsEl.textContent = "Studies: " + preset.studies + " · Clinical Trials: " + preset.trials;
-        deltaClassEl.textContent = preset.delta;
-      } else if (studiesEl && trialsEl && deltaEl) {
-        studiesEl.textContent = preset.studies;
-        trialsEl.textContent = preset.trials;
-        deltaEl.textContent = preset.delta;
-      } else {
-        outputEl.textContent =
-          preset.label +
-          " — Studies: " + preset.studies +
-          " · Trials: " + preset.trials +
-          " · " + preset.delta;
-      }
+      if (labelEl) labelEl.textContent = preset.label;
+      if (trialsEl) trialsEl.textContent = preset.trials;
+      if (trialsPctEl) trialsPctEl.textContent = preset.trialsPct;
+      if (studiesEl) studiesEl.textContent = preset.studies;
+      if (studiesPctEl) studiesPctEl.textContent = preset.studiesPct;
+      if (noteEl) noteEl.textContent = preset.unreportedNote;
+      if (breakdownEl) breakdownEl.textContent = preset.breakdown;
+      if (trialsBar) trialsBar.style.width = Math.max(preset.trialsBar, 2) + "%";
+      if (studiesBar) studiesBar.style.width = Math.max(preset.studiesBar, 2) + "%";
     }
 
     presetButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        applyFilterPreset(btn.getAttribute("data-filter-preset"));
+        applyPreset(btn.getAttribute("data-filter-preset"));
       });
     });
   }
 
-  function initEditorActionBar() {
+  /* Option B: Mobile Observatory Rail Drawer */
+  function initMobileRailDrawer() {
+    const toggleBtn = document.querySelector("[data-rail-toggle]");
+    const drawer = document.querySelector("[data-rail-drawer]");
+    if (!toggleBtn || !drawer) {
+      return;
+    }
+
+    function setOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      setOpen(!drawer.classList.contains("is-open"));
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth < 960) {
+          setOpen(false);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+
+  /* Option C: Dossier Deck Filter */
+  function initDossierDeckFilter() {
+    const filterBtns = document.querySelectorAll("[data-dossier-filter]");
+    const plates = document.querySelectorAll("[data-dossier-plate]");
+    if (filterBtns.length === 0 || plates.length === 0) {
+      return;
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.getAttribute("data-dossier-filter");
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.classList.toggle("is-active", active);
+        });
+        plates.forEach((plate) => {
+          const cat = plate.getAttribute("data-dossier-plate");
+          const match = tag === "all" || cat === tag;
+          plate.classList.toggle("is-dimmed", !match);
+        });
+      });
+    });
+  }
+
+  /* Toggleable Private Editor Steering Dock + 6 Locked Actions */
+  function initEditorDock() {
+    const dockToggle = document.querySelector("[data-editor-dock-toggle]");
+    const dockBody = document.querySelector("[data-editor-dock-body]");
+    if (dockToggle && dockBody) {
+      dockToggle.addEventListener("click", () => {
+        const isHidden = dockBody.hidden;
+        dockBody.hidden = !isHidden;
+        dockToggle.setAttribute("aria-expanded", isHidden ? "true" : "false");
+        dockToggle.textContent = isHidden ? "Hide Private Controls" : "Open Editor Dock (6 Actions)";
+      });
+    }
+
     const actionBtns = document.querySelectorAll("[data-editor-action]");
     const statusBadge = document.querySelector("[data-thread-status]");
     const logEl = document.querySelector("[data-editor-log]");
@@ -426,12 +536,10 @@
           statusBadge.textContent = spec.nextStatus;
           if (spec.nextStatus === "Handled") {
             statusBadge.setAttribute("data-thread-status", "handled");
-            statusBadge.setAttribute("data-status", "handled");
             statusBadge.classList.remove("sami-badge--warn", "sami-badge--blue");
             statusBadge.classList.add("sami-badge--teal");
           } else {
             statusBadge.setAttribute("data-thread-status", "needs-sami");
-            statusBadge.setAttribute("data-status", "awaiting");
             statusBadge.classList.remove("sami-badge--teal", "sami-badge--blue");
             statusBadge.classList.add("sami-badge--warn");
           }
@@ -451,8 +559,11 @@
   function init() {
     initThemeAndScaleControls();
     initComparatorControls();
-    initLibraryFilterPreview();
-    initEditorActionBar();
+    initSwitchGroups();
+    initEvidenceGateSimulator();
+    initMobileRailDrawer();
+    initDossierDeckFilter();
+    initEditorDock();
   }
 
   if (document.readyState === "loading") {

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-scale="normal" data-direction="c">
+<html lang="en" data-theme="light" data-scale="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>samilab — Option C: Archival Botanical &amp; Clinical Broadsheet</title>
-  <meta name="description" content="Option C (Archival Botanical and Clinical Broadsheet): Sticky dossier index rail with Newsreader broadsheet typography and Atkinson Hyperlegible prose.">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logos/samilab-favicon-light-32.png" data-favicon="light-32">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/logos/samilab-favicon-light-16.png" data-favicon="light-16">
-  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-dark-32.png" data-favicon="dark-32">
+  <title>samilab Observatory — Option C: The Investigative Broadsheet &amp; Dossier Deck</title>
+  <meta name="description" content="Option C (The Investigative Broadsheet and Dossier Deck): NYT Graphics x Rest of World x Atkinson Hyperlegible Press architecture for samilab Observatory.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logos/samilab-favicon-light-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/logos/samilab-favicon-light-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-dark-32.png">
   <script>
     (function () {
       var root = document.documentElement;
@@ -18,24 +18,20 @@
         storedTheme = localStorage.getItem("sami-design-theme");
         storedScale = localStorage.getItem("sami-design-scale");
       } catch (e) {}
-
       var qTheme = params.get("theme");
       var theme = (qTheme === "light" || qTheme === "dark")
         ? qTheme
         : (storedTheme === "light" || storedTheme === "dark")
           ? storedTheme
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
       var qScale = params.get("scale");
       var scale = (qScale === "normal" || qScale === "large")
         ? qScale
         : (storedScale === "normal" || storedScale === "large")
           ? storedScale
           : "normal";
-
       root.setAttribute("data-theme", theme);
       root.setAttribute("data-scale", scale);
-      root.setAttribute("data-direction", "c");
       if (params.get("embed") === "1") {
         root.setAttribute("data-embed", "1");
       }
@@ -46,403 +42,686 @@
   <link rel="stylesheet" href="./assets/option-c.css">
   <script src="./assets/app.js" defer></script>
 </head>
-<body class="sami-body sami-body-c">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="sheet-body">
+  <a class="skip-link" href="#sheet-main">Skip to Broadsheet front page</a>
 
-  <!-- Quiet Cross-Pillar Utility Bar -->
-  <div class="sami-utility-bar">
-    <div class="sami-container sami-utility-inner">
-      <nav class="sami-pillar-links" aria-label="SAMI ecosystem pillars">
-        <a href="#blog-hq" class="sami-pillar-link is-active" aria-current="page">Blog (HQ)</a>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <a href="#sec-pillars" class="sami-pillar-link">Wiki (Memory)</a>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <a href="#library-data" class="sami-pillar-link">Library (Data)</a>
-      </nav>
-      <div class="sami-comfort-controls" role="group" aria-label="Reading comfort controls">
-        <button type="button" id="toggle-theme" class="ctrl-btn" aria-pressed="false" title="Switch Light or Dark theme">Theme: Light</button>
-        <button type="button" id="toggle-scale" class="ctrl-btn" aria-pressed="false" title="Switch normal or large reading text">Text: A</button>
+  <!-- Double-Rule Broadsheet Masthead -->
+  <header class="sheet-masthead" aria-label="samilab Broadsheet Masthead">
+    <div class="sheet-meta-strip">
+      <div class="sheet-meta-inner">
+        <nav class="sheet-pillar-bracket" aria-label="samilab ecosystem pillars">
+          <span>[</span>
+          <a href="#top" aria-current="page">OBSERVATORY</a>
+          <span>&middot;</span>
+          <a href="#spread-atlas">WIKI</a>
+          <span>&middot;</span>
+          <a href="#spread-evidence">LIBRARY</a>
+          <span>]</span>
+        </nav>
+        <span>[ME/CFS RESEARCH AI &amp; DATA &middot; OPEN SCIENCE]</span>
+        <div class="sami-standalone-only" style="display: inline-flex; gap: 6px;">
+          <button type="button" id="toggle-theme" class="ctrl-btn" aria-pressed="false">Theme: Light</button>
+          <button type="button" id="toggle-scale" class="ctrl-btn" aria-pressed="false">Text: A</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Primary Brand Header & 1-Click Signal Navigation -->
-  <header class="sami-header">
-    <div class="sami-container sami-header-inner">
-      <div class="sami-brand-row">
-        <a href="#signal-home" class="brand-logo-wrap" aria-label="samilab home">
-          <img class="brand-logo brand-logo--light" src="./assets/logos/samilab-logo-light-600x200.png" width="180" height="60" alt="samilab — ME/CFS Research AI &amp; Data">
-          <img class="brand-logo brand-logo--dark" src="./assets/logos/samilab-logo-dark-600x200.png" width="180" height="60" alt="samilab — ME/CFS Research AI &amp; Data">
-        </a>
-        <div class="sami-brand-tag">
-          <span class="sami-direction-tag">[WILDCARD] Option C &middot; Clinical Broadsheet</span>
+    <div class="sheet-masthead-main">
+      <div class="sheet-edition-stamp">[VOL. 01 &middot; LIVE REGISTRY EDITION]</div>
+      <a href="#top" class="sheet-brand-lockup" aria-label="samilab Observatory home">
+        <!-- Liberated Botanical-Clinical S-Helix Engraving Seal -->
+        <svg class="sami-brand-mark" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="samilab Botanical-Clinical S-Helix Seal">
+          <circle cx="20" cy="20" r="18.5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+          <path d="M27 10.5C21 8 12.5 10.5 12.5 15.2C12.5 19.6 27.5 20.4 27.5 24.8C27.5 29.5 19 32 13 29.5" fill="none" stroke="var(--text)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M13 12.5C19 15 27.5 13.5 27.5 16.5M12.5 23.5C12.5 26.5 21 25 27 27.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="15.5" y1="15.8" x2="24.5" y2="15.8" stroke="var(--border-strong)" stroke-width="1.1"/>
+          <line x1="15.5" y1="24.2" x2="24.5" y2="24.2" stroke="var(--border-strong)" stroke-width="1.1"/>
+          <circle cx="27" cy="10.5" r="2.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="2.6" fill="var(--danger)"/>
+          <circle cx="13" cy="29.5" r="2.2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+        </svg>
+        <span class="sheet-wordmark">samilab<span class="sheet-wordmark-ital">Observatory</span></span>
+      </a>
+      <div class="sheet-edition-stamp sheet-edition-stamp--right">[UPDATED: 2026-12-18 &middot; PRIMARY CITATIONS ONLY]</div>
+    </div>
+    <div class="sheet-masthead-rule" aria-hidden="true"></div>
+  </header>
+
+  <main id="sheet-main" class="sheet-main">
+
+    <!-- ====================================================================
+         FRONT PAGE: 7 + 5 ASYMMETRIC BROADSHEET FEATURE
+         ==================================================================== -->
+    <section id="top" class="sheet-frontpage" aria-labelledby="broadsheet-h1">
+
+      <!-- Left Feature Column (7 cols) -->
+      <div>
+        <p class="sheet-kicker">[SPECIAL BRIEFING &middot; CLINICAL SEVERITY &amp; FORFEITED ECONOMIC DIVIDEND]</p>
+        <h1 id="broadsheet-h1">The most expensive reversible neglect in modern medicine &mdash; <em>measured in hard data</em>.</h1>
+        <p class="sheet-lead">
+          ME/CFS inflicts worse quality-of-life collapse than stroke, lung cancer, or multiple sclerosis while stripping <strong>54 percentage points of workforce participation</strong> (89% &rarr; 35%). Governments already hold tens of billions in recoverable annual GDP and tax revenue within reach — yet throw it away every year by capping NIH ME/CFS research at <strong>$12M</strong>.
+        </p>
+
+        <!-- 3-Column Executive Fact Strip -->
+        <div class="sheet-fact-strip" role="list" aria-label="Three executive proof anchors">
+          <div class="sheet-fact-col" role="listitem">
+            <span class="sheet-fact-val tabular-nums">$36–$51B/yr</span>
+            <span class="sheet-fact-desc">Pre-COVID US toll ($149–$362B post-COVID) vs. <strong>$12M</strong> FY2025 NIH (&gt;3,000:1)</span>
+          </div>
+          <div class="sheet-fact-col" role="listitem">
+            <span class="sheet-fact-val tabular-nums">-0.29 EQ-5D</span>
+            <span class="sheet-fact-desc">0.469 utility (#1 worst of 20 diseases; &gt;2&times; Stroke; 89% &rarr; 35% employed)</span>
+          </div>
+          <div class="sheet-fact-col" role="listitem">
+            <span class="sheet-fact-val sheet-fact-val--accent tabular-nums">5% Recovery</span>
+            <span class="sheet-fact-desc">Median full recovery (PMID: 15699087) &middot; ~25% housebound &middot; 0 approved drugs</span>
+          </div>
+        </div>
+
+        <!-- Chart C1: Front-Page Focal Visual (Paired Disability/Workforce vs. NIH & Trial Pipeline Inversion) -->
+        <figure class="sheet-plate">
+          <p class="sheet-plate-kicker">[FIGURE 01 &middot; THE SYSTEMIC INVERSION]</p>
+          <h2 class="sheet-plate-title">Worst physical function and steepest workforce collapse — paired with the smallest NIH budget and 9 recruiting Phase 2/3 trials</h2>
+          <p class="sheet-plate-sub">Left: SF-36v2 physical function (lower = more disabled, norm = 50.0) &amp; matched employment collapse. Right: FY2025 NIH RCDC actuals &amp; live ClinicalTrials.gov v2 unique recruiting Phase 2/3 trials.</p>
+
+          <svg class="sami-chart-svg" viewBox="0 0 740 342" role="img" aria-labelledby="svg-c1-title svg-c1-desc">
+            <title id="svg-c1-title">ME/CFS disability and workforce collapse inverted against FY2025 NIH funding and Phase 2/3 clinical trials</title>
+            <desc id="svg-c1-desc">Paired horizontal broadsheet graphic. Left column shows SF-36v2 physical function scores: ME/CFS 26.8 (worst, with employment dropping 89% to 35%) versus Heart disease 38.9, Rheumatoid Arthritis 40.0, Cancer 40.9, and Depression 45.4. Right column shows FY2025 NIH RCDC spending and live ClinicalTrials.gov v2 unique Phase 2/3 trials: ME/CFS $12M (9 Ph2/3, 289 total), RA $66M (63 Ph2/3, 2,611 total), MS $112M (73 Ph2/3, 2,819 total), Lupus $148M (82 Ph2/3, 1,136 total), Stroke $422M.</desc>
+
+            <!-- Divider -->
+            <line x1="364" y1="8" x2="364" y2="336" stroke="var(--border-strong)" stroke-width="1"/>
+
+            <!-- LEFT HALF: DISABILITY & WORKFORCE COLLAPSE -->
+            <text x="10" y="24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="var(--danger)">A. PHYSICAL COLLAPSE (SF-36 PCS)</text>
+
+            <!-- ME/CFS: 26.8 -> 107px from x=150 (scale 4px/pt) -->
+            <rect x="6" y="34" width="348" height="44" rx="2" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="1"/>
+            <text x="14" y="54" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">ME/CFS</text>
+            <text x="14" y="70" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--danger)">89% &rarr; 35% employed</text>
+            <rect x="158" y="45" width="96" height="18" fill="var(--danger)"/>
+            <text x="262" y="59" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="var(--danger)">26.8 PCS</text>
+
+            <!-- Heart Disease: 38.9 -> 140px -->
+            <text x="14" y="106" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Heart disease</text>
+            <rect x="158" y="92" width="140" height="16" fill="var(--chart-muted)"/>
+            <text x="306" y="105" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">38.9</text>
+
+            <!-- RA: 40.0 -> 144px -->
+            <text x="14" y="140" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Rheumatoid arth.</text>
+            <rect x="158" y="126" width="144" height="16" fill="var(--chart-muted)"/>
+            <text x="310" y="139" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">40.0</text>
+
+            <!-- Cancer: 40.9 -> 147px -->
+            <text x="14" y="174" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Cancer (non-skin)</text>
+            <rect x="158" y="160" width="147" height="16" fill="var(--chart-muted)"/>
+            <text x="313" y="173" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">40.9</text>
+
+            <!-- Depression: 45.4 -> 163px -->
+            <text x="14" y="208" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">Depression</text>
+            <rect x="158" y="194" width="163" height="16" fill="var(--accent)"/>
+            <text x="327" y="207" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500" fill="var(--accent)">45.4</text>
+
+            <!-- Matched Employment Callout Box -->
+            <rect x="6" y="232" width="348" height="98" rx="2" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
+            <text x="16" y="252" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="var(--accent)">MATCHED WORKFORCE COLLAPSE (KINGDON 2018)</text>
+            <text x="16" y="274" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" font-weight="700" fill="var(--danger)">ME/CFS: 89% pre-onset &rarr; 35% employed (13% FT)</text>
+            <text x="16" y="294" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" fill="var(--text-secondary)">MS matched arm: 93% &rarr; 60% employed (37% FT)</text>
+            <text x="16" y="316" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--muted)">74% ME/CFS &le;16 h/wk vs. 26% MS (p&lt;0.001)</text>
+
+            <!-- RIGHT HALF: NIH FY2025 + RECRUITING PH2/3 INVERSION -->
+            <text x="380" y="24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="var(--accent)">B. NIH FY2025 SPEND &amp; PH2/3 PIPELINE</text>
+
+            <!-- ME/CFS: $12M -> 6px from x=486 -->
+            <rect x="378" y="34" width="356" height="44" rx="2" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="1"/>
+            <text x="386" y="54" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">ME/CFS</text>
+            <text x="386" y="70" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--danger)">289 trials &middot; 9 Ph2/3</text>
+            <rect x="526" y="45" width="7" height="18" fill="var(--danger)"/>
+            <text x="542" y="59" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="var(--danger)">$12M (1.0&times; &middot; ~7% fair)</text>
+
+            <!-- RA: $66M -> 24px -->
+            <text x="386" y="106" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Rheumatoid arth.</text>
+            <text x="386" y="121" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">2,611 trials &middot; 63 Ph2/3</text>
+            <rect x="526" y="94" width="24" height="16" fill="var(--chart-muted)"/>
+            <text x="558" y="107" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">$66M (5.5&times;)</text>
+
+            <!-- MS: $112M -> 40px -->
+            <text x="386" y="152" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Multiple Sclerosis</text>
+            <text x="386" y="167" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">2,819 trials &middot; 73 Ph2/3</text>
+            <rect x="526" y="140" width="40" height="16" fill="var(--chart-muted)"/>
+            <text x="574" y="153" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">$112M (9.3&times;)</text>
+
+            <!-- Lupus: $148M -> 53px -->
+            <text x="386" y="198" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Lupus (SLE)</text>
+            <text x="386" y="213" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">1,136 trials &middot; 82 Ph2/3</text>
+            <rect x="526" y="186" width="53" height="16" fill="var(--chart-muted)"/>
+            <text x="587" y="199" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">$148M (12.3&times;)</text>
+
+            <!-- Stroke: $422M -> 150px -->
+            <text x="386" y="246" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">Stroke</text>
+            <text x="386" y="261" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">EQ-5D -0.14 (&lt;1/2 ME/CFS)</text>
+            <rect x="526" y="234" width="136" height="16" fill="var(--accent)"/>
+            <text x="668" y="247" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500" fill="var(--accent)">$422M</text>
+
+            <!-- Economic Dividend Ratio Callout -->
+            <rect x="378" y="276" width="356" height="54" rx="2" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1"/>
+            <text x="388" y="297" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" font-weight="700" fill="var(--text)">Global Drain: EU ~&euro;40B &middot; AU $14.5B &middot; UK &pound;3.3B</text>
+            <text x="388" y="317" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--accent)">DE 1-drug optimal R&amp;D: &euro;676M (56&times; US NIH spend)</text>
+          </svg>
+          <p class="sheet-plate-source">Sources: Nacul 2011 (PMID: 21619607) &middot; Kingdon 2018 (PMID: 29536371) &middot; NIH RCDC FY2025 API &middot; ClinicalTrials.gov API v2 (2026-12-18).</p>
+
+          <details class="sami-depth-3">
+            <summary>Would you like to know more? &mdash; Raw disability, workforce &amp; NIH/pipeline comparison table</summary>
+            <div class="sami-depth-3-body">
+              <div class="table-scroll">
+                <table class="sami-data-table">
+                  <thead>
+                    <tr><th>Condition</th><th class="num">EQ-5D OLS</th><th class="num">SF-36 PCS</th><th class="num">FY2025 NIH</th><th class="num">Total Trials</th><th class="num">Unique Ph2/3</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-focal"><td>ME/CFS</td><td class="num">-0.29</td><td class="num">26.8</td><td class="num">$12M</td><td class="num">289</td><td class="num">9 (8 Ph2, 2 Ph3)</td></tr>
+                    <tr><td>Multiple Sclerosis</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">$112M</td><td class="num">2,819</td><td class="num">73</td></tr>
+                    <tr><td>Systemic Lupus</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">$148M</td><td class="num">1,136</td><td class="num">82</td></tr>
+                    <tr><td>Rheumatoid Arthritis</td><td class="num">-0.05</td><td class="num">40.0</td><td class="num">$66M</td><td class="num">2,611</td><td class="num">63</td></tr>
+                    <tr><td>Stroke</td><td class="num">-0.14</td><td class="num">&mdash;</td><td class="num">$422M</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                    <tr><td>Depression</td><td class="num">-0.14</td><td class="num">45.4</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </figure>
+      </div>
+
+      <!-- Right Briefing Plate (5 cols): [IN 30 SECONDS · 5 MYTHS DEMOLISHED BY DATA] -->
+      <aside class="sheet-briefing-plate" aria-labelledby="briefing-title">
+        <h2 id="briefing-title" class="sheet-briefing-head">[IN 30 SECONDS &middot; 5 MYTHS DEMOLISHED BY DATA]</h2>
+        <ol class="sheet-myth-list">
+          <li class="sheet-myth-item">
+            <div class="sheet-myth-q"><span class="sheet-bracket">[01]</span><strong>&ldquo;It&rsquo;s rare or marginal.&rdquo;</strong></div>
+            <p class="sheet-myth-a"><strong>3.3M U.S. adults</strong> (1.3%, CDC NCHS #488), <strong>&gt;580k Canadians</strong> (1.4% 12+ PMID: 25811400; 1.6% 25+ PMID: 28295128), <strong>4.5%</strong> post-SARS-CoV-2 (HR 4.93, RECOVER), and <strong>84–91%</strong> historically undiagnosed.</p>
+          </li>
+          <li class="sheet-myth-item">
+            <div class="sheet-myth-q"><span class="sheet-bracket">[02]</span><strong>&ldquo;It&rsquo;s just fatigue, deconditioning, or depression.&rdquo;</strong></div>
+            <p class="sheet-myth-a"><strong>EQ-5D 0.469</strong> (-0.29 disutility, &gt;2&times; Stroke), <strong>SF-36 PCS 26.8</strong> vs. Depression <strong>45.4</strong>, DecodeME <strong>8 neural/immune loci</strong> (zero shared causal genetic overlap with depression), Day-2 CPET collapse (PMID: 38965566), post-PEM muscle pathology (PMID: 38177128), NICE NG206 bans GET.</p>
+          </li>
+          <li class="sheet-myth-item">
+            <div class="sheet-myth-q"><span class="sheet-bracket">[03]</span><strong>&ldquo;Patients recover on their own.&rdquo;</strong></div>
+            <p class="sheet-myth-a"><strong>5% median full recovery</strong> (PMID: 15699087), employment collapsing <strong>89% &rarr; 35%</strong> (vs. MS 93% &rarr; 60%, PMID: 29536371), <strong>~25% housebound or bedbound</strong>, and <strong>0 FDA-approved drugs</strong>.</p>
+          </li>
+          <li class="sheet-myth-item">
+            <div class="sheet-myth-q"><span class="sheet-bracket">[04]</span><strong>&ldquo;Science already tried and hit a wall.&rdquo;</strong></div>
+            <p class="sheet-myth-a">Official FY2025 NIH spend fell to <strong>$12M</strong> (~7% of DALY-fair funding). Only <strong>9 unique Ph2/3 trials</strong> recruit today (vs. 73 MS / 82 Lupus / 63 RA); <strong>93.3%</strong> of indexed trials fail rigor (<strong>1,034 &rarr; 69</strong>), <strong>30.8%</strong> were behavioural/rehab, <strong>24.85%</strong> unreported, and <strong>1.06%</strong> include severe patients.</p>
+          </li>
+          <li class="sheet-myth-item">
+            <div class="sheet-myth-q"><span class="sheet-bracket">[05]</span><strong>&ldquo;Why invest heavily now?&rdquo;</strong></div>
+            <p class="sheet-myth-a">A <strong>&gt;3,000:1 recoverable economic dividend</strong> ($36–$51B/yr pre-COVID / $149–$362B/yr post-COVID US; ~&euro;40B EU; AUD $14.5B AU; &euro;676M Germany 1-drug optimal R&amp;D) is slipping away annually, while <strong>R&sup2; = 0.68</strong> Long COVID overlap, reversibility clues, and open AI synthesis sharply lower discovery cost.</p>
+          </li>
+        </ol>
+        <a href="#dossier-deck" class="sami-btn sami-btn--primary sheet-briefing-cta">Inspect SAMI&rsquo;s 6 Living Dossiers &amp; High-ROI Plan &rarr;</a>
+      </aside>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: SIX FRACTAL DOSSIER BRIEFING PLATES (3x2 WITH MINI-SVGS)
+         ==================================================================== -->
+    <section id="dossier-deck" class="sheet-section" aria-labelledby="deck-title">
+      <div class="sheet-section-head">
+        <div>
+          <p class="sheet-plate-kicker">[LAYER 1 FRACTAL DOSSIER DECK &middot; &ldquo;CHOOSE YOUR QUESTION&rdquo;]</p>
+          <h2 id="deck-title">Six living dossiers — each anchored by a primary data signature</h2>
+        </div>
+        <div class="sheet-filter-group" role="group" aria-label="Highlight dossier cluster">
+          <button type="button" class="sami-btn is-active" data-dossier-filter="all" aria-pressed="true">All (6)</button>
+          <button type="button" class="sami-btn" data-dossier-filter="urgency" aria-pressed="false">Urgency &amp; Cost</button>
+          <button type="button" class="sami-btn" data-dossier-filter="science" aria-pressed="false">Science &amp; Trials</button>
+          <button type="button" class="sami-btn" data-dossier-filter="action" aria-pressed="false">Action &amp; Media</button>
         </div>
       </div>
 
-      <nav class="sami-signal-nav" aria-label="Primary Signal Navigation">
-        <a href="#signal-home" class="sami-nav-link is-active" aria-current="page">Signal</a>
-        <a href="#media" class="sami-nav-link">Media</a>
-        <a href="#master-plan" class="sami-nav-link">Master Plan</a>
-        <a href="#daily-logs" class="sami-nav-link">Daily Logs</a>
-        <a href="#ai-methods" class="sami-nav-link">AI &amp; Methods</a>
-        <a href="#watch-radar" class="sami-nav-link">Watch Radar</a>
-      </nav>
-    </div>
+      <div class="sheet-dossier-grid">
+        <!-- Dossier 01 -->
+        <article class="sheet-dossier-card" data-dossier-plate="urgency">
+          <div>
+            <div class="sheet-dossier-top"><span class="sheet-bracket">[01]</span><span>/reality/</span></div>
+            <h3><a href="#top">The Reality &amp; Burden</a></h3>
+            <p class="sheet-dossier-verdict">Lowest EQ-5D quality of life of 20 chronic diseases (-0.29), 3.3M US adults, and 89% &rarr; 35% employment collapse.</p>
+          </div>
+          <div class="sheet-mini-svg-wrap">
+            <svg class="sami-chart-svg" viewBox="0 0 220 56" role="img" aria-label="Mini EQ-5D comparison: ME/CFS -0.29 vs Stroke -0.14 vs Cancer -0.02">
+              <text x="2" y="13" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--danger)">ME/CFS</text>
+              <rect x="52" y="4" width="124" height="10" fill="var(--danger)"/>
+              <text x="180" y="13" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--danger)">-0.29</text>
+              <text x="2" y="31" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-secondary)">Stroke</text>
+              <rect x="52" y="22" width="60" height="10" fill="var(--chart-muted)"/>
+              <text x="118" y="31" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-secondary)">-0.14</text>
+              <text x="2" y="49" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-secondary)">Cancer</text>
+              <rect x="52" y="40" width="9" height="10" fill="var(--chart-muted)"/>
+              <text x="67" y="49" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-secondary)">-0.02</text>
+            </svg>
+          </div>
+        </article>
 
-    <div class="sami-focus-strip">
-      <div class="sami-container">
-        <p class="sami-focus-text">100% ME/CFS scientific signal &amp; persuasive evidence (daily cron logs and AI methods isolated to 1-click views).</p>
-      </div>
-    </div>
-  </header>
+        <!-- Dossier 02 -->
+        <article class="sheet-dossier-card" data-dossier-plate="urgency">
+          <div>
+            <div class="sheet-dossier-top"><span class="sheet-bracket">[02]</span><span>/funding-gap/</span></div>
+            <h3><a href="#spread-evidence">The 14&times; Funding Gap</a></h3>
+            <p class="sheet-dossier-verdict">$12M FY2025 NIH spend (~7% fair share) against $36–$51B/yr pre-COVID ($149–$362B post-COVID) annual loss.</p>
+          </div>
+          <div class="sheet-mini-svg-wrap">
+            <svg class="sami-chart-svg" viewBox="0 0 220 56" role="img" aria-label="Mini FY2025 NIH RCDC bars: ME/CFS $12M vs MS $112M vs Lupus $148M vs Stroke $422M">
+              <text x="2" y="11" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--danger)">ME/CFS</text>
+              <rect x="46" y="3" width="4" height="8" fill="var(--danger)"/>
+              <text x="55" y="11" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--danger)">$12M</text>
+              <text x="2" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">MS</text>
+              <rect x="46" y="16" width="35" height="8" fill="var(--chart-muted)"/>
+              <text x="86" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">$112M</text>
+              <text x="2" y="37" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">Lupus</text>
+              <rect x="46" y="29" width="46" height="8" fill="var(--chart-muted)"/>
+              <text x="97" y="37" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">$148M</text>
+              <text x="2" y="50" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--accent)">Stroke</text>
+              <rect x="46" y="42" width="132" height="8" fill="var(--accent)"/>
+              <text x="183" y="50" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--accent)">$422M</text>
+            </svg>
+          </div>
+        </article>
 
-  <main id="main-content" class="sami-container sami-broadsheet-shell">
-    <!-- Full-Width Broadsheet Title Header -->
-    <section class="sami-broadsheet-masthead" aria-labelledby="study-review-title">
-      <div class="sami-provenance-bar" aria-label="Study review provenance and verification metadata">
-        <span class="sami-mono sami-bracket-tag">[DOSSIER 412]</span>
-        <span class="sami-badge sami-badge--teal">Human-Reviewed &middot; Track 2</span>
-        <span class="sami-badge sami-badge--emerald">Tier A &middot; High Rigor</span>
-        <span class="sami-badge sami-badge--blue">Sami-Claude-Opus &middot; claude-opus-4-6</span>
-        <span class="sami-meta-stamp tabular-nums">Verified <time datetime="2026-12-15T00:00:00Z">2026-12-15 UTC</time></span>
-      </div>
+        <!-- Dossier 03 -->
+        <article class="sheet-dossier-card" data-dossier-plate="science">
+          <div>
+            <div class="sheet-dossier-top"><span class="sheet-bracket">[03]</span><span>/trials/</span></div>
+            <h3><a href="#spread-evidence">Clinical Trials Landscape</a></h3>
+            <p class="sheet-dossier-verdict">Only 69 of 1,034 indexed trials pass strict rigor; 24.85% unreported; just 9 unique Ph2/3 recruiting now.</p>
+          </div>
+          <div class="sheet-mini-svg-wrap">
+            <svg class="sami-chart-svg" viewBox="0 0 220 56" role="img" aria-label="Mini 5-step clinical trial attrition sparkbar from 1,034 to 69">
+              <rect x="8" y="8" width="28" height="34" fill="var(--chart-muted)"/>
+              <rect x="48" y="28" width="28" height="14" fill="var(--chart-muted)"/>
+              <rect x="88" y="35" width="28" height="7" fill="var(--chart-3)"/>
+              <rect x="128" y="38" width="28" height="4" fill="var(--accent)"/>
+              <rect x="168" y="39" width="28" height="3" fill="var(--danger)"/>
+              <text x="8" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">1,034</text>
+              <text x="52" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">412</text>
+              <text x="92" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">168</text>
+              <text x="132" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--text-secondary)">105</text>
+              <text x="174" y="53" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--danger)">69</text>
+            </svg>
+          </div>
+        </article>
 
-      <h1 id="study-review-title" class="sami-broadsheet-title">
-        <span>Multi-site 2-day CPET</span>
-        <em>confirms post-exertional</em>
-        <span>oxygen-extraction failure in ME/CFS</span>
-      </h1>
+        <!-- Dossier 04 -->
+        <article class="sheet-dossier-card" data-dossier-plate="science">
+          <div>
+            <div class="sheet-dossier-top"><span class="sheet-bracket">[04]</span><span>/constraints/</span></div>
+            <h3><a href="#spread-atlas">Biological Constraints &amp; DecodeME</a></h3>
+            <p class="sheet-dossier-verdict">8 neural/immune GWAS loci, delayed 12–72 h PEM, Day-2 CPET failure, and 12 formal theory constraints.</p>
+          </div>
+          <div class="sheet-mini-svg-wrap">
+            <svg class="sami-chart-svg" viewBox="0 0 220 56" role="img" aria-label="Mini biological constraint badges: 8 DecodeME GWAS loci and 12 formal constraints">
+              <rect x="4" y="6" width="100" height="44" rx="2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/>
+              <text x="12" y="26" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="var(--accent)">8 LOCI</text>
+              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--text-secondary)">DecodeME GWAS</text>
+              <rect x="114" y="6" width="102" height="44" rx="2" fill="var(--surface)" stroke="var(--danger)" stroke-width="1"/>
+              <text x="122" y="26" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="var(--danger)">12 HARD</text>
+              <text x="122" y="42" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--text-secondary)">Theory Bounds</text>
+            </svg>
+          </div>
+        </article>
 
-      <div class="sami-citation-strip">
-        <span>Keller B et al., <em>J Transl Med</em> (2024)</span>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <span class="sami-mono">DOI: 10.1186/s12967-024-05410-5</span>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <span class="sami-mono">PMID: 38965566</span>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <span class="sami-mono">PMCID: PMC11229500</span>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <a href="#library-data" class="sami-chip-link">Library Record #412</a>
-        <a href="#wiki-memory" class="sami-chip-link">Wiki: Post-Exertional Malaise</a>
+        <!-- Dossier 05 -->
+        <article class="sheet-dossier-card" data-dossier-plate="action">
+          <div>
+            <div class="sheet-dossier-top"><span class="sheet-bracket">[05]</span><span>/master-plan/</span></div>
+            <h3><a href="#spread-atlas">SAMI Master Plan &amp; High-ROI Levers</a></h3>
+            <p class="sheet-dossier-verdict">Target near-$0 AI synthesis across 228 public datasets, trial watchdogs, and cross-domain Long COVID links.</p>
+          </div>
+          <div class="sheet-mini-svg-wrap">
+            <svg class="sami-chart-svg" viewBox="0 0 220 56" role="img" aria-label="Mini 2x2 Effort vs Impact high-ROI lever matrix">
+              <line x1="18" y1="46" x2="210" y2="46" stroke="var(--border-strong)" stroke-width="1"/>
+              <line x1="18" y1="6" x2="18" y2="46" stroke="var(--border-strong)" stroke-width="1"/>
+              <line x1="114" y1="6" x2="114" y2="46" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="18" y1="26" x2="210" y2="26" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2"/>
+              <circle cx="38" cy="14" r="3.5" fill="var(--accent-alt)"/>
+              <text x="46" y="17" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--text)">228 Datasets</text>
+              <circle cx="52" cy="33" r="3.5" fill="var(--accent)"/>
+              <text x="60" y="36" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--text)">Watchdog</text>
+              <circle cx="138" cy="16" r="3.5" fill="var(--danger)"/>
+              <text x="146" y="19" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--danger)">Policy ROI</text>
+              <text x="134" y="54" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--muted)">LOW EFFORT &rarr; HIGH</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Dossier 06 -->
+        <article class="sheet-dossier-card" data-dossier-plate="action">
+          <div>
+            <div class="sheet-dossier-top"><span class="sheet-bracket">[06]</span><span>/media/</span></div>
+            <h3><a href="#spread-atlas">Impact Media, Decks &amp; 60 fps Lab</a></h3>
+            <p class="sheet-dossier-verdict">Verifiable CC BY 4.0 briefing kits, policy decks, open letters, and Month 2+ code-driven scientific videos.</p>
+          </div>
+          <div class="sheet-mini-svg-wrap">
+            <svg class="sami-chart-svg" viewBox="0 0 220 56" role="img" aria-label="Mini shareable CC BY 4.0 media format badges: SVG, Deck, Brief, 60fps Video">
+              <rect x="4" y="10" width="48" height="34" rx="2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/>
+              <text x="28" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent)">SVG</text>
+              <rect x="58" y="10" width="48" height="34" rx="2" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+              <text x="82" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text)">DECK</text>
+              <rect x="112" y="10" width="48" height="34" rx="2" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+              <text x="136" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text)">BRIEF</text>
+              <rect x="166" y="10" width="50" height="34" rx="2" fill="var(--surface)" stroke="var(--danger)" stroke-width="1"/>
+              <text x="191" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--danger)">60FPS</text>
+            </svg>
+          </div>
+        </article>
       </div>
     </section>
 
-    <hr class="sami-rule">
+    <!-- ====================================================================
+         SECTION 3: TWO FULL BROADSHEET SPREADS (CHARTS C2 & C3)
+         ==================================================================== -->
+    <section id="spread-evidence" class="sheet-section" aria-label="Full broadsheet evidence spreads">
+      <div class="sheet-spread-2col">
+        <!-- Chart C2: Attrition Cascade + Behavioural Skew -->
+        <figure class="sheet-plate">
+          <p class="sheet-plate-kicker">[FIGURE 02 &middot; CLINICAL TRIAL ATTRITION &amp; INTERVENTION SKEW]</p>
+          <h2 class="sheet-plate-title">93.3% of trials collapse under strict rigor — while 30.8% of ME/CFS trials studied behavioural rehab</h2>
+          <p class="sheet-plate-sub">Curated 1,034-trial corpus (1,034 &rarr; 412 &rarr; 168 &rarr; 105 &rarr; 69). Only 1.06% include severe patients; 24.85% go unreported after completion.</p>
 
-    <!-- Asymmetric Split-Rail Broadsheet Layout -->
-    <div class="sami-rail-layout">
-      <!-- Sticky Left Dossier Rail -->
-      <aside class="sami-rail-index" aria-label="Study dossier index and metadata stamp">
-        <div class="sami-rail-block">
-          <p class="sami-mono sami-rail-heading">[DOSSIER INDEX]</p>
-          <nav class="sami-rail-nav" aria-label="Section navigation">
-            <a href="#sec-verdict" class="sami-rail-link"><span class="sami-mono">[01]</span> VERDICT</a>
-            <a href="#sec-findings" class="sami-rail-link"><span class="sami-mono">[02]</span> FINDINGS</a>
-            <a href="#sec-attrition" class="sami-rail-link"><span class="sami-mono">[03]</span> ATTRITION</a>
-            <a href="#sec-audit" class="sami-rail-link"><span class="sami-mono">[04]</span> AUDIT</a>
-            <a href="#sec-pillars" class="sami-rail-link"><span class="sami-mono">[05]</span> PILLARS</a>
-          </nav>
-        </div>
+          <svg class="sami-chart-svg" viewBox="0 0 600 300" role="img" aria-labelledby="svg-c2-title svg-c2-desc">
+            <title id="svg-c2-title">Clinical trial attrition from 1,034 to 69 strict trials with 30.8% behavioural dominance</title>
+            <desc id="svg-c2-desc">Horizontal attrition bars: 1,034 indexed, 412 ME/CFS/both (of which 127 or 30.8% are behavioural/rehab), 168 blinded, 105 verified and reported (excluding 24.85% unreported), and 69 strict trials (6.67%) with N at least 30. Severe patients included in only 11/1,034 (1.06%).</desc>
 
-        <hr class="sami-rule">
+            <text x="6" y="34" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text)">1. All Indexed Corpus</text>
+            <rect x="172" y="18" width="260" height="22" fill="var(--chart-muted)"/>
+            <text x="442" y="34" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="var(--text)">1,034 (100%)</text>
 
-        <div class="sami-rail-block">
-          <p class="sami-mono sami-rail-heading">[VERDICT STAMP]</p>
-          <dl class="sami-rail-meta tabular-nums">
-            <div><dt>Cohort</dt><dd>N = 155 (84 / 71)</dd></div>
-            <div><dt>Criteria</dt><dd>CCC / IOM (PEM)</dd></div>
-            <div><dt>Endpoint</dt><dd>2-Day Gas Exchange</dd></div>
-            <div><dt>Rigor Tier</dt><dd>Tier A &middot; High</dd></div>
-            <div><dt>Track</dt><dd>Human-Reviewed</dd></div>
-          </dl>
-        </div>
+            <text x="6" y="78" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">2. ME/CFS or Both</text>
+            <rect x="172" y="62" width="104" height="22" fill="var(--chart-muted)"/>
+            <text x="286" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--text-secondary)">412 (30.8% behavioural)</text>
 
-        <hr class="sami-rule">
+            <text x="6" y="122" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">3. Blinded (b = 1)</text>
+            <rect x="172" y="106" width="42" height="22" fill="var(--chart-3)"/>
+            <text x="224" y="122" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--text-secondary)">168 (16.3% &middot; -244)</text>
 
-        <!-- Compact Track 1 Daily Radar inside Left Rail -->
-        <div class="sami-rail-block sami-radar-card" aria-labelledby="daily-radar-title">
-          <p class="sami-mono sami-rail-heading">[TRACK 1 &middot; AUTONOMOUS]</p>
-          <span class="sami-badge sami-badge--blue">Autonomous (Code-Verified)</span>
-          <h2 id="daily-radar-title" class="sami-rail-subhead">Daily Radar Digest</h2>
-          <p class="sami-radar-metrics tabular-nums"><strong>12</strong> watch sources &middot; <strong>81</strong> items &middot; <strong>0</strong> excluded forum domains</p>
-        </div>
-      </aside>
+            <text x="6" y="166" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">4. Verified &amp; Reported</text>
+            <rect x="172" y="150" width="26" height="22" fill="var(--accent)"/>
+            <text x="208" y="166" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--text-secondary)">105 (24.85% unreported)</text>
 
-      <!-- Wide Right Broadsheet Content Column -->
-      <div class="sami-broadsheet-main">
-        <!-- Layer 1: 15-Second Signal -->
-        <aside id="sec-verdict" class="sami-verdict-card" aria-label="15-second summary">
-          <div class="sami-layer-label sami-mono">[LAYER 1] &middot; 15-SECOND SIGNAL</div>
-          <p class="sami-verdict-text">Multi-site 2-day CPET data confirm that ME/CFS patients fail to reproduce peak oxygen uptake and ventilatory threshold workload on Day 2, whereas matched sedentary controls maintain or slightly improve performance. Objective cardiopulmonary gas-exchange endpoints rule out simple deconditioning as the primary driver of post-exertional collapse.</p>
-          <ul class="sami-verdict-chips">
-            <li>Tier A &middot; High Rigor</li>
-            <li class="tabular-nums">N = 155 (84 ME/CFS, 71 Sedentary Controls)</li>
-            <li>CCC / IOM Criteria (PEM Required)</li>
-            <li>Objective Gas-Exchange Endpoint</li>
-          </ul>
-        </aside>
+            <rect x="2" y="190" width="596" height="38" rx="2" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="1"/>
+            <text x="10" y="214" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">5. Strict Gate (N &ge; 30)</text>
+            <rect x="172" y="198" width="18" height="22" fill="var(--danger)"/>
+            <text x="200" y="214" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500" fill="var(--danger)">69 / 1,034 (6.67% pass)</text>
 
-        <hr class="sami-rule">
+            <rect x="2" y="242" width="596" height="46" rx="2" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
+            <text x="12" y="262" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" font-weight="700" fill="var(--warn)">Severe Erasure: 11 / 1,034 (1.06%) include severe patients</text>
+            <text x="12" y="280" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--muted)">127 behavioural trials exceed all 5 targeted drug classes (86).</text>
+          </svg>
+          <p class="sheet-plate-source">UK NICE NG206 (2021) formally banned GET. Reproducibly computed via <code>scripts/analyze_solvingmecfs.py</code>.</p>
 
-        <!-- Layer 2: 2-3 Min Structured Analysis -->
-        <section id="sec-findings" class="sami-analysis-body" aria-label="Structured methodological analysis">
-          <div class="sami-layer-label sami-mono">[LAYER 2] &middot; 2&ndash;3 MIN STRUCTURED ANALYSIS</div>
-
-          <h2>What Was Tested</h2>
-          <p>Investigators evaluated whether a single maximal exercise stress test induces measurable, objective physiological deterioration 24 hours later in people with ME/CFS compared with sedentary-matched controls. Across multiple harmonized clinical sites, <span class="tabular-nums">155</span> participants (<span class="tabular-nums">84</span> ME/CFS cases meeting Canadian Consensus or IOM criteria requiring post-exertional malaise, alongside <span class="tabular-nums">71</span> healthy sedentary controls) completed two identical cycle-ergometer cardiopulmonary exercise tests (CPET) separated by 24 hours.</p>
-
-          <h2>Key Quantitative Findings</h2>
-          <p>On Day 1, both groups achieved comparable maximal volitional effort as verified by respiratory exchange ratio thresholds (<span class="sami-mono tabular-nums">RER &ge; 1.10</span>). On Day 2, however, ME/CFS cases showed a reproducible drop in workload and oxygen uptake at the ventilatory anaerobic threshold (<span class="sami-mono">VT1</span>) as well as impaired peak oxygen delivery/extraction dynamics, whereas sedentary controls maintained or slightly improved Day 2 output. This divergence tracks <a href="#wiki-memory">Wiki: Post-Exertional Malaise</a> kinetic onset and aligns with multi-site findings indexed in <a href="#library-data">Library Record #412</a>.</p>
-
-          <h2>Methodological Strengths &amp; Caveats</h2>
-          <p><strong>Strengths:</strong> Multi-site protocol harmonization reduces single-lab instrument bias; sedentary control matching addresses the historical deconditioning confounder; mandatory PEM case definitions prevent dilution with non-specific chronic fatigue cohorts; gas-exchange physiology provides objective endpoints immune to questionnaire bias.</p>
-          <p><strong>Caveats:</strong> Maximal 2-day CPET cannot be administered safely to severe or bedbound patients, creating an unavoidable ambulatory sampling ceiling; additionally, 2-day CPET remains a specialized diagnostic provocation probe rather than a scalable routine clinical screen.</p>
-
-          <h2>What It Changes</h2>
-          <p>This multi-site cohort reinforces the <em>Hard Constraint</em> ledger on <span class="sami-mono">wiki.samilab.io</span>: any viable biological theory of ME/CFS must account for an acute, reproducible drop in post-exertional oxygen utilization within 24 hours that does not occur in deconditioned controls. For clinical trials tracked in <span class="sami-mono">library.samilab.io</span>, it underscores why unblinded subjective fatigue scales cannot substitute for objective post-exertional physiology.</p>
-
-          <!-- Full-width Figure Band -->
-          <figure id="sec-attrition" class="sami-figure">
-            <figcaption class="sami-figure-takeaway">
-              <span class="sami-figure-caption-text"><strong class="sami-mono">[03]</strong> Why strict evidence matters: across 1,034 indexed clinical trials (1988&ndash;2026), only 69 (6.67%) survive all four methodological gates.</span>
-              <span class="sami-badge sami-badge--teal tabular-nums">69 / 1,034 Trials (6.67%) &middot; 320 / 7,653 Studies (4.18%)</span>
-            </figcaption>
-
-            <svg class="sami-chart-svg" role="img" aria-labelledby="attrition-title attrition-desc" viewBox="0 0 680 280">
-              <title id="attrition-title">Non-Additive Clinical Trial Attrition Cascade (1988 to 2026)</title>
-              <desc id="attrition-desc">Five-step horizontal bar chart showing clinical trials dropping from 1,034 all indexed trials (100.0%), to 412 ME/CFS or Both population (39.8%), to 168 blinded design (16.2%), to 105 verified and conclusive reported (10.2%), to 69 strict evidence trials with N at least 30 (6.7%). Note that 257 of 1,034 trials (24.85%) remain unreported after completion.</desc>
-
-              <rect x="0.5" y="0.5" width="679" height="279" rx="2" fill="var(--surface)" stroke="var(--border)"/>
-
-              <text x="16" y="27" font-size="14" font-weight="600" fill="var(--text-secondary)">CONJUNCTIVE GATE ATTRITION (CLINICAL TRIALS, N = 1,034)</text>
-              <text x="664" y="27" font-size="14" text-anchor="end" fill="var(--warn)" style="font-variant-numeric: tabular-nums;">24.85% unreported</text>
-
-              <text x="16" y="65" font-size="15" fill="var(--text)">1. All Indexed Trials (1988&ndash;2026)</text>
-              <rect x="284" y="48" width="254" height="24" rx="1" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
-              <rect x="284" y="48" width="254" height="24" rx="1" fill="var(--muted)"/>
-              <text x="664" y="65" font-size="15" font-weight="600" text-anchor="end" fill="var(--text)" style="font-variant-numeric: tabular-nums;">1,034 (100.0%)</text>
-
-              <text x="16" y="109" font-size="15" fill="var(--text)">2. ME/CFS or Both Population</text>
-              <rect x="284" y="92" width="254" height="24" rx="1" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
-              <rect x="284" y="92" width="101" height="24" rx="1" fill="var(--link)"/>
-              <text x="664" y="109" font-size="15" font-weight="600" text-anchor="end" fill="var(--text)" style="font-variant-numeric: tabular-nums;">412 (39.8%)</text>
-
-              <text x="16" y="153" font-size="15" fill="var(--text)">3. Blinded Design (b = 1)</text>
-              <rect x="284" y="136" width="254" height="24" rx="1" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
-              <rect x="284" y="136" width="41" height="24" rx="1" fill="var(--warn)"/>
-              <text x="664" y="153" font-size="15" font-weight="600" text-anchor="end" fill="var(--text)" style="font-variant-numeric: tabular-nums;">168 (16.2%)</text>
-
-              <text x="16" y="197" font-size="15" fill="var(--text)">4. Verified &amp; Conclusive Reported</text>
-              <rect x="284" y="180" width="254" height="24" rx="1" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
-              <rect x="284" y="180" width="26" height="24" rx="1" fill="var(--accent)"/>
-              <text x="664" y="197" font-size="15" font-weight="600" text-anchor="end" fill="var(--text)" style="font-variant-numeric: tabular-nums;">105 (10.2%)</text>
-
-              <text x="16" y="241" font-size="15" font-weight="600" fill="var(--text)">5. Strict Evidence (N &ge; 30)</text>
-              <rect x="284" y="224" width="254" height="24" rx="1" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1"/>
-              <rect x="284" y="224" width="17" height="24" rx="1" fill="var(--accent-alt)"/>
-              <text x="664" y="241" font-size="15" font-weight="600" text-anchor="end" fill="var(--accent-alt)" style="font-variant-numeric: tabular-nums;">69 (6.7%)</text>
-
-              <text x="16" y="268" font-size="14" fill="var(--muted)" style="font-variant-numeric: tabular-nums;">Note: 257 / 1,034 trials (24.85%) remain unreported-after-completion.</text>
-            </svg>
-          </figure>
-        </section>
-
-        <hr class="sami-rule">
-
-        <!-- Layer 3: Researcher Deep-Dive (Collapsed by Default) -->
-        <section id="sec-audit" aria-label="Methodological and statistical deep-dive">
-          <details class="sami-depth-3 sami-deep-dive">
-            <summary>Would you like to know more? &mdash; Methodological &amp; Statistical Deep-Dive</summary>
+          <details class="sami-depth-3">
+            <summary>Raw attrition &amp; intervention table (scripts/analyze_solvingmecfs.py)</summary>
             <div class="sami-depth-3-body">
-              <h3>1. Six-Criterion Peer-Review Scoring Matrix</h3>
               <div class="table-scroll">
-                <table class="sami-data-table tabular-nums">
-                  <thead>
-                    <tr>
-                      <th scope="col">Criterion</th>
-                      <th scope="col">Score / Status</th>
-                      <th scope="col">Methodological Assessment</th>
-                    </tr>
-                  </thead>
+                <table class="sami-data-table">
+                  <thead><tr><th>Stage</th><th class="num">Trials</th><th class="num">Share</th><th>Key Audit Fact</th></tr></thead>
                   <tbody>
-                    <tr>
-                      <td>Blinding</td>
-                      <td>2 / 3 (Assessor-blinded physiology)</td>
-                      <td>Gas-exchange telemetry is automated and effort-verified via RER; participant blinding is not possible for maximal exercise.</td>
-                    </tr>
-                    <tr>
-                      <td>Control Validity</td>
-                      <td>3 / 3 (Sedentary-matched)</td>
-                      <td>71 matched sedentary controls prevent false separation driven by endurance-trained healthy baselines.</td>
-                    </tr>
-                    <tr>
-                      <td>Endpoint Objectivity</td>
-                      <td>3 / 3 (Objective gas exchange)</td>
-                      <td>VO2 peak, VT1 workload, and RER are physiological measurements immune to recall or expectancy bias.</td>
-                    </tr>
-                    <tr>
-                      <td>PEM Diagnostic Rigor</td>
-                      <td>3 / 3 (CCC / IOM mandatory)</td>
-                      <td>84 ME/CFS cases required documented PEM; non-PEM fatigue syndromes excluded.</td>
-                    </tr>
-                    <tr>
-                      <td>Outcome Switching</td>
-                      <td>None detected</td>
-                      <td>Primary 2-day CPET delta endpoints align with pre-specified physiological hypotheses across sites.</td>
-                    </tr>
-                    <tr>
-                      <td>Statistical Power</td>
-                      <td>3 / 3 (N = 155 multi-site)</td>
-                      <td>Adequately powered multi-site cohort (84 cases vs. 71 controls) with cross-site calibration checks.</td>
-                    </tr>
+                    <tr><td>1. All Indexed</td><td class="num">1,034</td><td class="num">100.0%</td><td>Full ME/CFS + Long COVID corpus</td></tr>
+                    <tr><td>2. ME/CFS or Both</td><td class="num">412</td><td class="num">39.9%</td><td>127 behavioural (30.8%) vs. 86 targeted drug trials</td></tr>
+                    <tr><td>3. Blinded</td><td class="num">168</td><td class="num">16.3%</td><td>59.2% of ME/CFS trials unblinded</td></tr>
+                    <tr><td>4. Verified &amp; Reported</td><td class="num">105</td><td class="num">10.2%</td><td>257/1,034 (24.85%) unreported after completion</td></tr>
+                    <tr class="is-focal"><td>5. Strict Gate (N &ge; 30)</td><td class="num">69</td><td class="num">6.67%</td><td>Only 11/1,034 (1.06%) explicitly include severe</td></tr>
                   </tbody>
                 </table>
               </div>
-
-              <h3>2. Raw Clinical Trial Attrition Data (Library Corpus, 1988&ndash;2026)</h3>
-              <div class="table-scroll">
-                <table class="sami-data-table tabular-nums">
-                  <thead>
-                    <tr>
-                      <th scope="col">Gate Step</th>
-                      <th scope="col">Conjunctive Filter Condition</th>
-                      <th scope="col">Remaining</th>
-                      <th scope="col">Retention</th>
-                      <th scope="col">Excluded</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>1. All Indexed Trials</td>
-                      <td><code>1988&ndash;2026 baseline corpus</code></td>
-                      <td>1,034</td>
-                      <td>100.00%</td>
-                      <td>0</td>
-                    </tr>
-                    <tr>
-                      <td>2. ME/CFS or Both</td>
-                      <td><code>population IN ('ME/CFS', 'both')</code></td>
-                      <td>412</td>
-                      <td>39.85%</td>
-                      <td>622</td>
-                    </tr>
-                    <tr>
-                      <td>3. Blinded Design</td>
-                      <td><code>is_blinded = 1</code></td>
-                      <td>168</td>
-                      <td>16.25%</td>
-                      <td>244</td>
-                    </tr>
-                    <tr>
-                      <td>4. Verified &amp; Reported</td>
-                      <td><code>is_verified = 1 AND conclusive result</code></td>
-                      <td>105</td>
-                      <td>10.15%</td>
-                      <td>63</td>
-                    </tr>
-                    <tr>
-                      <td>5. Strict Evidence</td>
-                      <td><code>n_actual &ge; 30</code></td>
-                      <td>69</td>
-                      <td>6.67%</td>
-                      <td>36</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h3>3. Reproducible Python Provenance &amp; Canonical Citations</h3>
-              <ul class="sami-provenance-list">
-                <li><strong>Corpus Verification Script:</strong> <code class="sami-mono">scripts/analyze_solvingmecfs.py</code> (Python 3 stdlib audit against the 19-file bootstrap corpus; 257/1,034 unreported-after-completion trials = <span class="tabular-nums">24.85%</span>).</li>
-                <li><strong>Primary Identifiers:</strong> <span class="sami-mono">DOI: 10.1186/s12967-024-05410-5</span> &middot; <span class="sami-mono">PMID: 38965566</span> &middot; <span class="sami-mono">PMCID: PMC11229500</span>.</li>
-                <li><strong>Cross-Pillar Canonical Links:</strong> <a href="#library-data">library.samilab.io/study/412</a> &middot; <a href="#wiki-memory">wiki.samilab.io/Post-Exertional_Malaise</a>.</li>
-              </ul>
             </div>
           </details>
-        </section>
+        </figure>
 
-        <hr class="sami-rule">
+        <!-- Chart C3: NIH FY2025 & Multi-Agency Funding Disparity -->
+        <figure class="sheet-plate">
+          <p class="sheet-plate-kicker">[FIGURE 03 &middot; NIH RCDC FY2025 &amp; MULTI-AGENCY FUNDING INVERSION]</p>
+          <h2 class="sheet-plate-title">Long COVID received 6&times;–11&times; more tracked grants in 6 years than ME/CFS in 40 — yet both share R&sup2; = 0.68 biology</h2>
+          <p class="sheet-plate-sub">Multi-agency cumulative grant corpus paired with official FY2025 NIH RCDC actuals ($12M ME/CFS vs. $255M Parkinson&rsquo;s, $422M Stroke, $757M Breast Cancer).</p>
 
-        <!-- Cross-Pillar Previews -->
-        <section id="sec-pillars" class="sami-cross-pillar-strip" aria-label="Cross-pillar ecosystem previews">
-          <!-- 1. Library Non-Additive Conjunctive Filter Preview -->
-          <div class="sami-preview-card" id="library-data">
-            <div class="sami-preview-header">
-              <span class="sami-mono sami-bracket-tag">[05-A] LIBRARY &middot; NON-ADDITIVE FILTER</span>
-              <span class="sami-badge sami-badge--teal">6-Gate AND Rule</span>
+          <svg class="sami-chart-svg" viewBox="0 0 600 300" role="img" aria-labelledby="svg-c3-title svg-c3-desc">
+            <title id="svg-c3-title">Multi-agency grant disparity between ME/CFS and Long COVID across NIH, CIHR, CORDIS, and UKRI</title>
+            <desc id="svg-c3-desc">Multi-agency grant ratio comparison from data/solvingmecfs.org/research-data.json: NIH $204.3M ME/CFS vs $1,305.5M Long COVID (6.4x); CIHR Canada $4.2M vs $45.4M (10.8x); EU CORDIS $17.6M vs $109.1M (6.2x); UKRI $12.7M vs $24.1M (1.9x). Footer summarizes annual US economic loss ($36-$51B pre-COVID / $149-$362B post-COVID) vs $12M FY2025 NIH.</desc>
+
+            <rect x="6" y="8" width="12" height="10" fill="var(--danger)"/>
+            <text x="24" y="17" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--text)">ME/CFS Only</text>
+            <rect x="136" y="8" width="12" height="10" fill="var(--accent)"/>
+            <text x="154" y="17" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--text)">Long COVID Only (bar width scaled per agency)</text>
+
+            <!-- NIH: 6.4x -->
+            <text x="6" y="48" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">NIH (US) &middot; 6.4&times; ratio</text>
+            <rect x="6" y="56" width="56" height="13" fill="var(--danger)"/>
+            <text x="70" y="67" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--danger)">$204.3M (116 projects, 1984–2026)</text>
+            <rect x="6" y="73" width="360" height="13" fill="var(--accent)"/>
+            <text x="374" y="84" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--accent)">$1,305.5M (293 proj.)</text>
+
+            <!-- CIHR: 10.8x -->
+            <text x="6" y="114" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">CIHR (Canada) &middot; 10.8&times; ratio</text>
+            <rect x="6" y="122" width="33" height="13" fill="var(--danger)"/>
+            <text x="47" y="133" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--danger)">$4.2M (14 projects, 2010–2025)</text>
+            <rect x="6" y="139" width="360" height="13" fill="var(--accent)"/>
+            <text x="374" y="150" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--accent)">$45.4M (141 proj.)</text>
+
+            <!-- CORDIS: 6.2x -->
+            <text x="6" y="180" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">EU CORDIS &middot; 6.2&times; ratio</text>
+            <rect x="6" y="188" width="58" height="13" fill="var(--danger)"/>
+            <text x="72" y="199" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--danger)">$17.6M (5 projects, 2017–2026)</text>
+            <rect x="6" y="205" width="360" height="13" fill="var(--accent)"/>
+            <text x="374" y="216" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--accent)">$109.1M (27 proj.)</text>
+
+            <!-- UKRI: 1.9x -->
+            <text x="6" y="246" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">UKRI (UK) &middot; 1.9&times; ratio: $12.7M ME/CFS (28 proj.) vs. $24.1M Long COVID (46 proj.)</text>
+
+            <rect x="2" y="260" width="596" height="36" rx="2" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="1"/>
+            <text x="12" y="283" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--text)">FY2025 NIH: $12M ($3.64/pt) &middot; $36–$51B/yr pre-COVID loss (&gt;3,000:1)</text>
+          </svg>
+          <p class="sheet-plate-source">NIH RCDC Footnote 11: PASC ($98M) excludes ARPA RECOVER. Footnote 8: HIV/AIDS ($3,294M) includes non-standard overhead.</p>
+
+          <details class="sami-depth-3">
+            <summary>Raw multi-agency &amp; international economic dividend table</summary>
+            <div class="sami-depth-3-body">
+              <div class="table-scroll">
+                <table class="sami-data-table">
+                  <thead><tr><th>Agency / Jurisdiction</th><th class="num">ME/CFS</th><th class="num">Long COVID</th><th class="num">Ratio</th><th>Economic / Policy Context</th></tr></thead>
+                  <tbody>
+                    <tr class="is-focal"><td>NIH (US, 1984–2026)</td><td class="num">$204.3M</td><td class="num">$1,305.5M</td><td class="num">6.4&times;</td><td>FY2025 RCDC $12M vs. $36–$51B ($149–$362B post-COVID)</td></tr>
+                    <tr><td>CIHR (Canada, 2010–2025)</td><td class="num">$4.2M</td><td class="num">$45.4M</td><td class="num">10.8&times;</td><td>&gt;580k Canadians (1.4–1.6% StatCan CCHS)</td></tr>
+                    <tr><td>EU CORDIS (2017–2026)</td><td class="num">$17.6M</td><td class="num">$109.1M</td><td class="num">6.2&times;</td><td>EU ~&euro;40B/yr (EUROMENE); DE &euro;676M optimal R&amp;D</td></tr>
+                    <tr><td>UKRI (UK, 2006–2026)</td><td class="num">$12.7M</td><td class="num">$24.1M</td><td class="num">1.9&times;</td><td>UK &ge;&pound;3.3B/yr; employment 89% &rarr; 35%</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <div class="sami-filter-controls" role="group" aria-label="Library evidence strictness presets">
-              <button type="button" class="sami-preset-btn is-active" data-filter-preset="strict" aria-pressed="true">Strict Evidence (Default)</button>
-              <button type="button" class="sami-preset-btn" data-filter-preset="exploratory" aria-pressed="false">Exploratory / Preprints</button>
-              <button type="button" class="sami-preset-btn" data-filter-preset="all" aria-pressed="false">All Indexed</button>
-            </div>
-            <div class="sami-filter-output tabular-nums" data-filter-output aria-live="polite">
-              <p class="sami-filter-stats"><strong>Studies:</strong> 320 / 7,653 (4.18%) &middot; <strong>Clinical Trials:</strong> 69 / 1,034 (6.67%)</p>
-              <p class="sami-filter-delta">Retention delta vs. All Indexed: &minus;95.82% studies / &minus;93.33% trials filtered for bias, preprints, or missing data.</p>
-            </div>
+          </details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: 10-DOMAIN ATLAS (C4) + KELLER 2024 3-DEPTH SPREAD
+         ==================================================================== -->
+    <section id="spread-atlas" class="sheet-section" aria-label="Biomedical Atlas and 3-Depth Study Review">
+      <div class="sheet-spread-7-5">
+        <!-- Chart C4: 10-Domain Biomedical Evidence Maturity (Distinct Emerald vs. Oxblood) -->
+        <figure class="sheet-plate">
+          <p class="sheet-plate-kicker">[FIGURE 04 &middot; 10-DOMAIN BIOMEDICAL ATLAS (N = 283 FINDINGS)]</p>
+          <h2 class="sheet-plate-title">Vascular (7/24) and neuro-autonomic (5/43) lead replicated evidence while trials absorb 9 refutations</h2>
+          <div class="sheet-key-strip">
+            <span><span class="sheet-swatch" style="background: var(--accent-alt);"></span>Replicated (29 &middot; Emerald)</span>
+            <span><span class="sheet-swatch" style="background: var(--accent);"></span>Several (67)</span>
+            <span><span class="sheet-swatch" style="background: var(--chart-muted);"></span>Early (108)</span>
+            <span><span class="sheet-swatch" style="background: var(--warn);"></span>Contested (58)</span>
+            <span><span class="sheet-swatch" style="background: var(--danger);"></span>Refuted (21 &middot; Oxblood)</span>
           </div>
 
-          <!-- 2. Wiki Hard Constraint Callout -->
-          <aside class="sami-preview-card sami-wiki-callout" id="wiki-memory" aria-label="Wiki Hard Constraint callout">
-            <div class="sami-preview-header">
-              <span class="sami-mono sami-bracket-tag">[05-B] WIKI &middot; [HARD CONSTRAINT]</span>
-              <div class="sami-badge-group">
-                <span class="sami-badge sami-badge--danger">Hard Constraint</span>
-                <span class="sami-badge sami-badge--teal">Verified via Talk: Consensus</span>
-              </div>
-            </div>
-            <p class="sami-mono">Category:Theory Constraints &amp; Boundary Conditions</p>
-            <h3 class="sami-card-title">Delayed PEM (12&ndash;72 h) &amp; Reversible Severe Recovery</h3>
-            <p class="sami-callout-body">Any formal ME/CFS model must satisfy two boundary facts: (1) delayed post-exertional collapse peaking 12&ndash;72 hours after exertion, and (2) documented full recovery even after years of severe illness &mdash; ruling out purely irreversible structural neurodegeneration as the sole maintaining mechanism.</p>
-          </aside>
+          <svg class="sami-chart-svg" viewBox="0 0 660 340" role="img" aria-labelledby="svg-c4-title svg-c4-desc">
+            <title id="svg-c4-title">10-domain ME/CFS biomedical evidence maturity across 283 graded findings</title>
+            <desc id="svg-c4-desc">Stacked bar chart using botanical emerald for replicated findings and oxblood for refuted findings across 10 domains from atlas-data.json: Vascular 7/24 replicated, Neuro 5/43, Infection 3/27, Muscle/PEM 2/36, Immune 2/37 (6 refuted), Clinical Trials 2/34 (9 refuted), Multi-Omics 2/31, Genetics 2/19, Endocrine 2/18, Gut 2/14.</desc>
 
-          <!-- 3. Private Editor Steering Bar -->
-          <section class="sami-preview-card sami-editor-bar" aria-label="Private editor governance steering bar">
-            <div class="sami-preview-header">
+            <!-- Scale: 8.5px per finding from x=178 -->
+            <text x="6" y="28" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">Vascular / Blood Flow</text>
+            <rect x="178" y="14" width="59.5" height="18" fill="var(--accent-alt)"/>
+            <rect x="237.5" y="14" width="42.5" height="18" fill="var(--accent)"/>
+            <rect x="280" y="14" width="51" height="18" fill="var(--chart-muted)"/>
+            <rect x="331" y="14" width="51" height="18" fill="var(--warn)"/>
+            <text x="392" y="28" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500" fill="var(--accent-alt)">7 rep / 24 (29%)</text>
+
+            <text x="6" y="60" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text)">Neuro / Autonomic</text>
+            <rect x="178" y="46" width="42.5" height="18" fill="var(--accent-alt)"/>
+            <rect x="220.5" y="46" width="102" height="18" fill="var(--accent)"/>
+            <rect x="322.5" y="46" width="127.5" height="18" fill="var(--chart-muted)"/>
+            <rect x="450" y="46" width="93.5" height="18" fill="var(--warn)"/>
+            <text x="554" y="60" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">5 / 43</text>
+
+            <text x="6" y="92" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Infection / Persistence</text>
+            <rect x="178" y="78" width="25.5" height="18" fill="var(--accent-alt)"/>
+            <rect x="203.5" y="78" width="51" height="18" fill="var(--accent)"/>
+            <rect x="254.5" y="78" width="110.5" height="18" fill="var(--chart-muted)"/>
+            <rect x="365" y="78" width="17" height="18" fill="var(--warn)"/>
+            <rect x="382" y="78" width="25.5" height="18" fill="var(--danger)"/>
+            <text x="418" y="92" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">3 / 27 (3 ref)</text>
+
+            <text x="6" y="124" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Muscle / PEM</text>
+            <rect x="178" y="110" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="110" width="119" height="18" fill="var(--accent)"/>
+            <rect x="314" y="110" width="102" height="18" fill="var(--chart-muted)"/>
+            <rect x="416" y="110" width="59.5" height="18" fill="var(--warn)"/>
+            <rect x="475.5" y="110" width="8.5" height="18" fill="var(--danger)"/>
+            <text x="494" y="124" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">2 / 36</text>
+
+            <text x="6" y="156" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Immune System</text>
+            <rect x="178" y="142" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="142" width="59.5" height="18" fill="var(--accent)"/>
+            <rect x="254.5" y="142" width="136" height="18" fill="var(--chart-muted)"/>
+            <rect x="390.5" y="142" width="51" height="18" fill="var(--warn)"/>
+            <rect x="441.5" y="142" width="51" height="18" fill="var(--danger)"/>
+            <text x="502" y="156" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--danger)">2 / 37 (6 ref)</text>
+
+            <text x="6" y="188" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" font-weight="700" fill="var(--text)">Clinical Trials</text>
+            <rect x="178" y="174" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="174" width="34" height="18" fill="var(--accent)"/>
+            <rect x="229" y="174" width="110.5" height="18" fill="var(--chart-muted)"/>
+            <rect x="339.5" y="174" width="51" height="18" fill="var(--warn)"/>
+            <rect x="390.5" y="174" width="76.5" height="18" fill="var(--danger)"/>
+            <text x="477" y="188" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500" fill="var(--danger)">2 / 34 (9 ref)</text>
+
+            <text x="6" y="220" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Multi-Omics</text>
+            <rect x="178" y="206" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="206" width="59.5" height="18" fill="var(--accent)"/>
+            <rect x="254.5" y="206" width="93.5" height="18" fill="var(--chart-muted)"/>
+            <rect x="348" y="206" width="93.5" height="18" fill="var(--warn)"/>
+            <text x="452" y="220" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">2 / 31</text>
+
+            <text x="6" y="252" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Genetics (DecodeME)</text>
+            <rect x="178" y="238" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="238" width="42.5" height="18" fill="var(--accent)"/>
+            <rect x="237.5" y="238" width="68" height="18" fill="var(--chart-muted)"/>
+            <rect x="305.5" y="238" width="25.5" height="18" fill="var(--warn)"/>
+            <rect x="331" y="238" width="8.5" height="18" fill="var(--danger)"/>
+            <text x="350" y="252" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">2 / 19</text>
+
+            <text x="6" y="284" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Endocrine</text>
+            <rect x="178" y="270" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="270" width="25.5" height="18" fill="var(--accent)"/>
+            <rect x="220.5" y="270" width="68" height="18" fill="var(--chart-muted)"/>
+            <rect x="288.5" y="270" width="34" height="18" fill="var(--warn)"/>
+            <rect x="322.5" y="270" width="8.5" height="18" fill="var(--danger)"/>
+            <text x="342" y="284" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">2 / 18</text>
+
+            <text x="6" y="316" font-family="Atkinson Hyperlegible, sans-serif" font-size="13.5" fill="var(--text-secondary)">Gut Microbiome</text>
+            <rect x="178" y="302" width="17" height="18" fill="var(--accent-alt)"/>
+            <rect x="195" y="302" width="34" height="18" fill="var(--accent)"/>
+            <rect x="229" y="302" width="51" height="18" fill="var(--chart-muted)"/>
+            <rect x="280" y="302" width="17" height="18" fill="var(--warn)"/>
+            <text x="308" y="316" font-family="JetBrains Mono, monospace" font-size="12.5" fill="var(--text-secondary)">2 / 14</text>
+          </svg>
+        </figure>
+
+        <!-- Right 5 Cols: Keller 2024 3-Depth Dispatch + Operational Bar -->
+        <div>
+          <article class="sheet-plate">
+            <p class="sheet-plate-kicker">[LAYER 2 DISPATCH &middot; 3-DEPTH STUDY REVIEW]</p>
+            <div class="sami-badge-group" style="margin-bottom: 10px;">
+              <span class="sami-badge sami-badge--teal">Tier A &middot; High Rigor</span>
+              <span class="sami-badge sami-badge--blue">Track 2 &middot; Human-Reviewed</span>
+              <span class="sami-badge sami-badge--neutral">claude-opus-4-6</span>
+            </div>
+            <h2 class="sheet-plate-title">Keller et al. (2024): 2-day CPET confirms Day-2 cardiopulmonary drop</h2>
+            <p class="sheet-plate-sub">PMID: 38965566 &middot; PMCID: PMC11229500 &middot; DOI: 10.1186/s12967-024-05410-5</p>
+
+            <div class="sami-verdict-card">
+              <p style="margin: 0; font-size: 0.9375rem;"><strong>15-Second Verdict:</strong> Across 155 participants (84 CCC/IOM ME/CFS vs. 71 sedentary controls), patients matched maximal Day-1 effort yet dropped objectively on Day-2 VO2 and ventilatory threshold workload — refuting deconditioning.</p>
+              <ul class="sami-verdict-chips">
+                <li>N = 155</li>
+                <li>Objective CPET</li>
+                <li>Wiki Hard Constraint</li>
+              </ul>
+            </div>
+
+            <details class="sami-depth-3">
+              <summary>Layer 3 &mdash; Peer-review rubric &amp; statistical audit</summary>
+              <div class="sami-depth-3-body">
+                <div class="table-scroll">
+                  <table class="sami-data-table">
+                    <thead><tr><th>Criterion</th><th>Grade</th><th>Audit Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>PEM Criteria</td><td class="sami-mono">Pass</td><td>Strict CCC/IOM multi-site cohort</td></tr>
+                      <tr><td>Control Validity</td><td class="sami-mono">Pass</td><td>Sedentary controls match baseline inactivity</td></tr>
+                      <tr><td>Severe Inclusion</td><td class="sami-mono">Caveat</td><td>Mild/moderate only (2-day CPET unsafe in bedbound)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <div class="sheet-ops-bar">
+              <span><strong>Track 1 Radar:</strong> 12 sources &middot; 81 items &middot; 0 excluded forums</span>
+              <span><a href="#top">/watch-radar/</a> &middot; <a href="#top">/?stream=daily-logs</a> &middot; <a href="#top">/?stream=ai-methods</a></span>
+            </div>
+          </article>
+
+          <!-- Private Editor Governance Drawer (6 Locked Actions) -->
+          <div class="sami-editor-dock" style="margin-top: 16px;">
+            <div class="sami-editor-dock-head">
               <div class="sami-badge-group">
                 <span class="sami-badge sami-badge--warn">Editor-Only &middot; Hidden from Public</span>
-                <span class="sami-badge sami-badge--blue" data-thread-status="needs-sami">Awaiting Sami</span>
+                <span class="sami-badge sami-badge--warn" data-thread-status="needs-sami">Awaiting Sami</span>
               </div>
-              <span class="sami-meta-stamp">~10 min/day steering interface</span>
+              <button type="button" class="sami-btn" data-editor-dock-toggle aria-expanded="true">Hide Private Controls</button>
             </div>
-            <div class="sami-editor-actions" role="group" aria-label="Editor quick actions">
-              <button type="button" class="sami-action-btn sami-action-btn--primary" data-editor-action="approve_publish">Approve &amp; Publish</button>
-              <button type="button" class="sami-action-btn" data-editor-action="request_revision">Request Revision</button>
-              <button type="button" class="sami-action-btn" data-editor-action="promote_deep_dive">Promote to Deep-Dive</button>
-              <button type="button" class="sami-action-btn" data-editor-action="demote_low_signal">Demote / Low Signal</button>
-              <button type="button" class="sami-action-btn sami-action-btn--danger" data-editor-action="flag_erratum">Flag Error / Open Erratum</button>
-              <button type="button" class="sami-action-btn" data-editor-action="mark_handled">Mark Handled</button>
+            <div class="sami-editor-dock-body" data-editor-dock-body>
+              <div class="sami-editor-actions" role="group" aria-label="Six private editorial governance actions">
+                <button type="button" class="sami-action-btn sami-action-btn--primary" data-editor-action="approve_publish">Approve &amp; Publish</button>
+                <button type="button" class="sami-action-btn" data-editor-action="request_revision">Request Revision</button>
+                <button type="button" class="sami-action-btn" data-editor-action="promote_deep_dive">Promote to Deep-Dive</button>
+                <button type="button" class="sami-action-btn" data-editor-action="demote_low_signal">Demote / Low Signal</button>
+                <button type="button" class="sami-action-btn sami-action-btn--danger" data-editor-action="flag_erratum">Flag Error / Open Erratum</button>
+                <button type="button" class="sami-action-btn" data-editor-action="mark_handled">Mark Handled</button>
+              </div>
+              <p class="sami-editor-log" data-editor-log aria-live="polite">[Ready] Broadsheet private governance drawer active.</p>
             </div>
-            <p class="sami-editor-log" data-editor-log aria-live="polite">Queue state: pending Track 2 human review &middot; Select an action above to preview state transition.</p>
-          </section>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <footer class="sami-footer">
-    <div class="sami-container sami-footer-inner">
-      <div class="sami-brand-meta">
-        <svg class="sami-emblem" viewBox="0 0 32 32" width="28" height="28" role="img" aria-label="samilab S-helix-graph emblem">
-          <rect x="1" y="1" width="30" height="30" rx="2" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
-          <path d="M21 8.5C16.5 6.5 11 8.5 11 12.2C11 15.8 21 16.2 21 19.8C21 23.5 15.5 25.5 11 23.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M11 9.5C15.5 11.5 21 10.5 21 12.8M11 19.2C11 21.5 16.5 20.5 21 22.5" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
-          <line x1="13" y1="16" x2="19" y2="16" stroke="var(--border-strong)" stroke-width="1.2"/>
-          <circle cx="21" cy="8.5" r="2.2" fill="var(--accent-alt)"/>
-          <circle cx="11" cy="23.5" r="2.2" fill="var(--link)"/>
-        </svg>
-        <div>
-          <p class="sami-disclaimer">Research analysis only &mdash; not medical advice. No copyrighted publisher abstracts stored or displayed.</p>
-          <p class="sami-licenses">Open Licenses: <strong>MIT</strong> (code) &middot; <strong>CC BY 4.0</strong> (editorial syntheses &amp; review grids) &middot; <strong>CC0 1.0</strong> (factual study metadata)</p>
+          </div>
         </div>
       </div>
-      <div class="sami-footer-links">
-        <a href="#methodology">/methodology/</a>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <a href="#corrections">/corrections/</a>
-        <span class="sami-sep" aria-hidden="true">&middot;</span>
-        <a href="#about">/about/</a>
+    </section>
+  </main>
+
+  <!-- Broadsheet Trust Colophon -->
+  <footer class="sheet-footer">
+    <div class="sheet-footer-inner">
+      <div>
+        <p style="margin: 0 0 4px;"><strong>Non-Medical Disclaimer:</strong> samilab Observatory publishes independent scientific synthesis and methodological audits for research and policy use only — never medical advice.</p>
+        <p style="margin: 0; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);">Open Licenses: Code MIT &middot; Editorial Prose &amp; Grids CC BY 4.0 &middot; Factual Metadata CC0 1.0 (Zero Copyrighted Abstracts)</p>
       </div>
+      <ul class="sheet-footer-links">
+        <li><a href="#top">/methodology/</a></li>
+        <li><a href="#top">/corrections/</a></li>
+        <li><a href="#top">/about/</a></li>
+        <li><a href="#top">Observatory &middot; Wiki &middot; Library</a></li>
+      </ul>
     </div>
   </footer>
 </body>

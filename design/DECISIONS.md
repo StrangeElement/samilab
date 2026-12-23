@@ -1,83 +1,82 @@
-# Stage 1 Design Decisions Log — samilab (`/design/DECISIONS.md`)
+# Stage 1 v2 Design Decisions Log — samilab Observatory (`/design/DECISIONS.md`)
 
-> **Status:** Stage 1 Architectural & Visual Decisions (`feat/design-stage-1`, 2026-12-16)  
-> **Scope:** Documents engineering, accessibility, brand-asset, and content decisions governing Stage 1 (`/design/` comparator & A/B/C exploration) and explicitly lists assumptions awaiting human `/grill-me` arbitration before Stage 2 (`design/tokens/samilab-tokens.css` & 3-pillar prototypes).
-
----
-
-## 1. Locked Stage 1 Engineering & Visual Decisions
-
-### D-01 — Zero-Build Architecture & CSS Custom Properties (`design/tokens/` Deferred)
-- **Decision:** Implement Stage 1 purely in native HTML5, CSS custom properties (`var(--*)`), CSS Grid/Flexbox, inline `<svg>`, and lightweight vanilla `ES2020` JS (`design/assets/app.js`) with zero `npm`, zero Sass/Tailwind, and zero bundlers. Keep `design/tokens/samilab-tokens.css` **uncreated** during Stage 1.
-- **Rationale:** All three production targets—WordPress classic PHP (`samilab.io`), MediaWiki (`wiki.samilab.io`), and Read-Only PHP 8.3 (`library.samilab.io`)—consume pure CSS/HTML without Node build pipelines (`AGENTS.md` §5, `design/BRIEF.md` §2). Deferring `samilab-tokens.css` prevents premature lock-in before Richard selects Option A, B, C, or a hybrid.
-
-### D-02 — 100% Self-Hosted OFL-1.1 Local Fonts & Zero External Network Requests
-- **Decision:** Host all seven font families (`Inter`, `Source Serif 4`, `IBM Plex Sans`, `IBM Plex Mono`, `Newsreader`, `Atkinson Hyperlegible`, `JetBrains Mono`) locally as `.woff2` files under `design/assets/fonts/` (`FONTS_MANIFEST.json`, `font-display: swap;`), and enforce strictly relative `./assets/...` paths across HTML and CSS.
-- **Rationale:** Eliminates external font CDNs, trackers, and Gravatars, guaranteeing zero privacy leakage, deterministic offline/local rendering on `http://design.test/`, and clean open-source distribution under `OFL-1.1`.
-
-### D-03 — Transparent RGBA Light/Dark Logo Swap & Adaptive Inline SVG Emblem
-- **Decision:** Stage both Light (`samilab-logos-et-favicons-pale-edition/transparent_for_light_bg/`) and Dark (`samilab-logos-et-favicons-v2/transparent/`) PNG wordmarks (`600x200` and `360x120`) and favicons (`32x32`, `16x16`) into `design/assets/logos/`. Toggle header logos via CSS `[data-theme="light"]` / `[data-theme="dark"]` visibility rules inside `.brand-logo-wrap` without adding an artificial `#121824` pill wrapper, and pair them with a compact `32x32` adaptive inline `<svg class="sami-emblem">` colored exclusively via CSS custom properties (`var(--surface)`, `var(--accent)`, `var(--link)`, `var(--accent-alt)`).
-- **Rationale:** Inspection confirmed the staged PNGs carry true RGBA transparency, allowing the Dark wordmark (`#F8FAFC` / `#66B9B5`) to sit directly on Option A (`#1A2333`), Option B (`#1E2128`), and Option C (`#1E1C19`) dark surfaces cleanly without box clutter, while JS synchronizes `<link rel="icon">` on theme switch.
-
-### D-04 — Python-Verified WCAG AA+ Palettes, Zero `#FFFFFF`, and Contrast Fixes
-- **Decision:** Ban `#FFFFFF`, `#FFF`, `rgb(255,255,255)`, `rgba(255,255,255,...)`, `hsl(0,0%,100%)`, and CSS `white` color properties across every HTML, CSS, SVG, and JS file. Verify every palette mathematically in Python (`scripts/qa_design_stage1.py`) across `--bg`, `--surface`, and `--surface-alt`:
-  - **All text, link, muted, badge, and primary button pairs:** `>= 4.5:1` (body text ranges from `11.65:1` to `15.86:1` across all 6 mode/direction combinations; muted text `>= 5.55:1`; links `>= 5.68:1`).
-  - **Non-text UI boundaries (`--border-strong`) & focus rings (`--focus-ring`):** Enforced `>= 3.0:1` across `--bg`, `--surface`, and `--surface-alt` (measured minima: Option A `3.82:1` / `4.86:1`; Option B `3.52:1` / `6.12:1`; Option C `3.29:1` / `6.15:1`), ensuring crisp input/table/chart readability without high-glare borders.
-  - **Option B Dark Primary Button Fix:** Replaced inverted dark-on-dark risk with a warm stone button (`--btn-primary-bg: #D7D4CA`, `--btn-primary-text: #16181D`, verified `11.97:1` contrast) while preserving the sharp Swiss monochrome aesthetic.
-
-### D-05 — Iframe Comparator Isolation, Anti-Flash `<head>`, and Bidirectional Sync
-- **Decision:** Build `design/index.html` as a sticky comparator workbench embedding `option-a.html?embed=1`, `option-b.html?embed=1`, and `option-c.html?embed=1` inside `<iframe>` elements (single view with `Desktop 1440px` / `Reading 960px` / `Mobile 390px` presets plus `Split Compare (A | B | C)`), without hardcoding `?theme=` or `?scale=` in initial `<iframe>` `src` attributes.
-- **Rationale:**
-  - Iframe isolation guarantees zero CSS bleed between three intentionally incompatible typography and grid architectures.
-  - Every HTML file executes a synchronous inline `<head>` script before stylesheets load, resolving `theme` (`?theme=` -> `localStorage["sami-design-theme"]` -> `prefers-color-scheme` -> `"light"`), `scale` (`?scale=` -> `localStorage["sami-design-scale"]` -> `"normal"`), and `dir` (`?dir=` / `#dir=` -> `localStorage["sami-design-dir"]` -> `"a"`), eliminating white/dark FOUC flashes.
-  - Explicit bounded iframe heights (`calc(100vh - 72px)` desktop / `844px` mobile frame) allow Option C's `position: sticky` left rail to scroll realistically inside the comparator.
-  - Theme and `A`/`A+` scale stay synchronized bidirectionally between `index.html` and embedded frames via `postMessage` (`{ type: "sami-sync", theme, scale }`), `localStorage`, and `storage` events.
-
-### D-06 — Cognitive Ergonomics, `A` / `A+` Scaling & Mobile Overflow Safety
-- **Decision:**
-  - Provide global `Light / Dark` (`#toggle-theme`, `aria-pressed`) and `A / A+` (`#toggle-scale`, `+15%` root/body typography step, e.g., `16px -> 18.5px`) toggles across all views.
-  - Enforce `font-variant-numeric: tabular-nums` on all numeric KPIs, attrition figures, tables, and chart labels.
-  - Wrap every Layer 3 data table in `<div class="table-scroll">` (`overflow-x: auto; max-width: 100%;`) and apply `flex-wrap: wrap` on comparator bars and navigation strips so `390x844` mobile at `A+` never produces horizontal page overflow (`scrollWidth <= innerWidth`).
-  - Disable autoplay animations and honor `@media (prefers-reduced-motion: reduce)`.
-
-### D-07 — Authentic ME/CFS Specimen Grounded in Locked IA Contracts (`docs/ia-*.md`)
-- **Decision:** Populate all three directions with identical, copyright-clean ME/CFS scientific content grounded in `docs/ia-blog.md`, `docs/ia-library.md`, and `docs/ia-wiki.md`:
-  - **Primary 3-Depth Study Review (`study-reviews`, Track 2 `Human-Reviewed`):** Keller B et al., *J Transl Med* 2024 multi-site 2-day CPET cohort (`N = 155`: 84 ME/CFS CCC/IOM vs. 71 sedentary controls; `DOI: 10.1186/s12967-024-05410-5`, `PMID: 38965566`, `PMCID: PMC11229500`; `Sami-Claude-Opus` · `claude-opus-4-6`; `Tier A · High Rigor`). Prose is 100% original `CC BY 4.0` analysis—zero copied publisher abstracts.
-  - **Track 1 Separation (`Autonomous (Code-Verified)`):** Demonstrated on a distinct secondary **`Daily Radar / Research Brief`** card (`12` active watch sources · `81` indexed items · `0` Phase-1-excluded forum domains) rather than mixing Track 1 and Track 2 on the same review.
-  - **Library Non-Additive Filter Preview:** Interactive preset switcher (`Strict Evidence` `320 / 7,653` studies & `69 / 1,034` trials vs. `Exploratory / Preprints` `3,207 / 7,653` & `168 / 1,034` vs. `All Indexed` `7,653` & `1,034`) reflecting the locked conjunctive `AND` gate.
-  - **Wiki Axis 1 Callout:** `Category:Theory Constraints & Boundary Conditions` (`Hard Constraint · Verified via Talk: Consensus`) citing delayed PEM (`12–72 h`) and documented full recovery after prolonged severe illness.
-  - **Private Editor Steering Bar (`sami-governance.php` preview):** Framed as `Editor-Only · Hidden from Public`, rendering all 6 locked quick actions (`Approve & Publish`, `Request Revision`, `Promote to Deep-Dive`, `Demote / Low Signal`, `Flag Error / Open Erratum`, `Mark Handled`) and interactive `Awaiting Sami` -> `Handled` thread state.
-
-### D-08 — Code-Generated Inline `<svg>` Data-Viz Grammar
-- **Decision:** Render the 5-step clinical trial attrition cascade (`1,034` Indexed -> `412` ME/CFS/Both -> `168` Blinded `b = 1` -> `105` Verified & Conclusive [`24.85%` unreported excluded] -> `69` Strict Evidence `N >= 30`) as an accessible inline `<svg role="img" viewBox="0 0 680 280">` backed by `<details class="sami-depth-3">` containing the raw HTML `<table>` and `scripts/analyze_solvingmecfs.py` provenance.
-- **Legibility Rule:** ViewBox labels are `>= 14px`, external right-aligned value labels sit on `var(--surface)` (never trapped inside narrow `< 10%` bars such as `69 / 1,034`), tracks use `stroke="var(--border-strong)"`, and all SVG fills/strokes consume CSS custom properties exclusively.
-
-### D-09 — Security, Licensing & Phase 1 Source Boundaries
-- **Decision:** Enforce the Phase 1 forum-domain exclusion (zero URLs/quotes/citations), zero copyrighted publisher abstracts, zero secrets/config reads (`.env*`, `config.local.php`, `wp-config.php`, `*.secrets`), and explicit footer licensing (`MIT` code · `CC BY 4.0` editorial syntheses & review grids · `CC0 1.0` factual metadata) alongside the non-medical research disclaimer.
+> **Status:** Stage 1 v2 — **Observatory Architectural Rebuild Verified** (`feat/design-stage-1`, 2026-12-22)  
+> **Scope:** Documents engineering, photophobia/anti-halation luminance, liberated SVG brand mark, primary-source economic research, Hostile Skeptic rhetorical auditing, and Google Chrome 159 Pass 1 &rarr; Pass 2 visual QA decisions governing the rebuilt `http://design.test` comparator (`Option A`, `Option B`, `Option C`). Explicitly preserves the Stage 1 scope boundary (zero `design/tokens/samilab-tokens.css` created before human `/grill-me` lock).
 
 ---
 
-## 2. Pass 1 → Pass 2 Visual QA Refinement Log
+## 1. Locked Stage 1 v2 Engineering & Visual Decisions
 
-Headless Chrome inspection of the initial Pass 1 renders (`1440x900` Desktop, `960px` Reading, and `390x844` Mobile at `A+` large scale in Light and Dark modes) surfaced four concrete visual defects that were fixed before Pass 2 sign-off:
+### D-01 — Zero-Build Observatory Architecture & Deferred Shared Token File
+- **Decision:** Keep Stage 1 v2 100% build-free: pure semantic HTML5, CSS custom properties (`var(--*)`), CSS Grid/Flexbox, inline `<svg>`, and lightweight vanilla `ES2020` JS (`design/assets/app.js`). Do **not** create `design/tokens/samilab-tokens.css` until Stage 2 (after Richard selects the winning visual system and complementary role fusion).
+- **Rationale:** All three production pillars (`samilab.io` Classic WordPress PHP 8.3, `wiki.samilab.io` MediaWiki, `library.samilab.io` Read-Only PHP 8.3) consume static assets directly with zero Node/npm build chains (`AGENTS.md` &sect;5, `design/BRIEF.md` v3).
 
-| Ref | Pass 1 Finding | Exact Fix Applied | Verified Files |
-|---|---|---|---|
-| **QA-01** | In embedded comparator iframes (`?embed=1`), `.sami-utility-controls` (`Light / Dark` and `A / A+` toggles) duplicated the sticky Comparator toolbar directly underneath, wasting vertical space in Split Compare. | Hide `.sami-utility-controls` inside `[data-embed="1"]` frames while retaining full standalone toggles when `option-{a,b,c}.html` is opened directly. | `design/assets/base.css` |
-| **QA-02** | On `390x844` Mobile at `A+` scale, the 3rd column of the Layer 3 Peer-Review Scoring Matrix compressed to `~60px`, wrapping cells awkwardly. | Enforce `min-width: 540px` on `.table-scroll table` inside `@media (max-width: 680px)` so columns remain scannable inside the `.table-scroll` container while keeping page `scrollWidth <= innerWidth`. | `design/assets/base.css` |
-| **QA-03** | Placing the adaptive inline `<svg class="sami-emblem">` inside the top header lockup alongside the PNG wordmark visually doubled the S-helix-graph mark. | Relocate `<svg class="sami-emblem">` from the primary header lockup to the footer trust colophon across all three directions. | `design/option-a.html`, `design/option-b.html`, `design/option-c.html` |
-| **QA-04** | At `390px` mobile width, inline SVG attrition bar labels and Option C's sticky `[VERDICT STAMP]` rail rows benefited from stronger visual separation. | Bump inline SVG attrition chart label font size to `15px` and add `1px` row dividers inside Option C's sticky `[VERDICT STAMP]` rail for crisp mobile legibility. | `design/option-a.html`, `design/option-b.html`, `design/option-c.html`, `design/assets/option-c.css` |
+### D-02 — Three Radically Distinct Universes (Zero Shared Wireframes; Complementary by Role in Stage 2)
+- **Decision:** Replace Stage 1 v1's three skins of a single blog template with three completely separate Observatory architectures, palettes, font pairings, and inline SVG brand marks:
+  - **Option A — *The Scrolled Evidence Atlas*** (*The Pudding &times; OWID* Narrative Essay): single minimalist `64px` floating top bar, Mineral Slate Light/Dark, `Source Serif 4` + `Inter` + `JetBrains Mono`, liberated Monoline Editorial S-Helix Crest, sequential 4-chapter visual narrative with live Hero EQ-5D/SF-36 and Chapter II Dividend/Pipeline toggles, 6-row typographic Dossier index, and compact Dispatches band.
+  - **Option B — *The Live Telemetry Cockpit*** (*OWID Grapher &times; Swiss Lab Instrument*): persistent `256px` left Observatory rail (collapsing to a toggleable drawer `< 960px`), Warm Limestone / Lifted Graphite Light/Dark, `IBM Plex Sans` + `IBM Plex Mono` (zero serif), 4-cell hairline macro ledger, `8+4` Bento cockpit with 4-dataset OWID Grapher (`Chart | Raw Data Table | Citations & Provenance`) beside a live interactive Non-Additive Evidence Gate Simulator and Wiki `Hard Constraints` ledger.
+  - **Option C — *The Investigative Broadsheet & Dossier Deck*** (*NYT Graphics &times; Rest of World &times; Atkinson Hyperlegible*): double-rule Broadsheet Masthead with Botanical-Clinical S-Helix Seal, Sage Eucalyptus / Lifted Spruce Light/Dark, `Newsreader` (`400/400i/500/600`) + `Atkinson Hyperlegible` (strictly `400/700` normal) + `JetBrains Mono`, `7+5` front-page feature pairing the Disability/Investment Inversion SVG against `[IN 30 SECONDS · 5 MYTHS DEMOLISHED BY DATA]`, followed by `3×2` Fractal Dossier Briefing Plates each carrying a bespoke `220×56` inline mini-SVG.
+
+### D-03 — Tightened Photophobia & Anti-Halation Luminance Envelope (Python-Verified)
+- **Decision:** Eliminate v1's near-white Light cards (`#F4F6F9`/`#F5F2E9`, 94–97% L) and near-black Dark canvases (`#121824`/`#151412`, 7–11% L) across all three directions, `base.css`, and `comparator.css`:
+  - **Zero Pure White Anywhere:** Zero `#FFFFFF`, `#FFF`, `rgb(255,255,255)`, `hsl(0,0%,100%)`, or CSS/SVG `white` across all `.html`, `.css`, `.svg`, and `.js`.
+  - **Light Mode Bounds:** `--bg` strictly `74.0–82.0%` HSL L (`80.0%` A / `76.5%` B / `78.2%` C), `--surface <= 85.0%` (`84.7%` A / `81.4%` B / `83.3%` C), `--surface-alt` in `70.0–77.5%` (`75.9%` A / `71.4%` B / `73.9%` C).
+  - **Dark Mode Bounds:** `--bg` strictly `16.0–22.0%` HSL L (`19.2%` A / `19.0%` B / `19.4%` C), `--surface` in `20.5–25.0%`, `--surface-alt` strictly `>= 16.0%` (`16.5%` A / `16.3%` B / `16.5%` C), and softly toned `--text` strictly `82.0–88.0%` (`87.3%` A / `85.1%` B / `85.9%` C).
+  - **WCAG Contrast Verified by `scripts/qa_design_stage1.py`:** Primary prose `--text` **WCAG AAA (`7.60:1` to `9.83:1` min across all 3 surfaces)**; all AA semantic/link/muted/badge/button pairs **`>= 4.84:1`**; all UI borders/focus (`--border-strong`, `--focus-ring`) and SVG data series (`--chart-1..3`, `--chart-muted`) **`>= 3.81:1`**.
+
+### D-04 — Liberated Adaptive Inline `<svg>` Brand Marks & Zero Faux-Weights
+- **Decision:** Retire legacy raster PNG header wordmarks (`samilab-logo-*.png`) in favor of three direction-native inline `<svg class="sami-brand-mark">` marks retaining the core `S + DNA double helix + AI data graph` concept, colored strictly via CSS custom properties (`var(--text)`, `var(--accent)`, `var(--link)`, `var(--danger)`, `var(--surface)`). Enforce global `font-synthesis: none;`, `text-wrap: balance;` on headings, `text-wrap: pretty;` on prose, and 100% local OFL-1.1 `.woff2` fonts (`23` verified `wOF2` binaries; zero external CDNs).
+
+### D-05 — Clinical Demolition & Opportunity-Cost Co-Pillar + Added Primary Economic Sources
+- **Decision:** Elevate **both** irrefutable clinical severity (`-0.29` EQ-5D / `0.469` utility, `SF-36 PCS 26.8` vs. Depression `45.4`, `89% -> 35%` employment, DecodeME 8 loci, 2-day CPET `PMID: 38965566`, post-PEM muscle pathology `PMID: 38177128`, NICE NG206) **and** the **Recoverable Economic Dividend Slipping Away** (`$36–$51B/yr` pre-COVID / `$149–$362B/yr` post-COVID US toll vs. `$12M` FY2025 NIH RCDC = `>3,000:1`) right onto Layer 0 across all three options.
+- **Additional Verified Primary Sources Added to `design/mecfs-macro-brief.md` (Verified via Europe PMC Open Access XML, 2026-12-22):**
+  1. **Pheby DFH et al. / EUROMENE (2020), *Healthcare*** (`PMID: 32272608`, `PMCID: PMC7349118`, `DOI: 10.3390/healthcare8020088`) — Europe-wide annual economic burden estimated at **~&euro;40B/yr** (explicitly scoped as UK-extrapolated; indirect productivity loss is the dominant share).
+  2. **Close S et al. (2020), *Frontiers in Public Health*** (`PMID: 32974259`, `PMCID: PMC7472917`, `DOI: 10.3389/fpubh.2020.00420`) — Australian annual ME/CFS cost estimated at **AUD $14.5B/yr** (`$14,499M` across ~191,544 patients; `$75,697`/person/yr), of which **70% is lost income**, 24% direct personal OOP, and 6% (`AUD $858M/yr`) direct government healthcare expenditure.
+  3. **Gandjour A (2024), *PLoS ONE*** (`PMID: 39024303`, `PMCID: PMC11257356`, `DOI: 10.1371/journal.pone.0307086`) — Even a single prospective ME/CFS drug in Germany alone yields **&euro;2.6B** in societal value (~29,000 QALYs), justifying **&euro;676M** in optimal public R&amp;D investment — **56&times;** the entire annual U.S. NIH ME/CFS RCDC budget (`$12M`).
+
+### D-06 — Comparator Iframe Isolation, Anti-Flash `<head>`, and v2 Interactive Controls
+- **Decision:** Keep iframe isolation (`option-{a,b,c}.html?embed=1`), single view (`Desktop 1440px` / `Reading 960px` / `Mobile 390px`) + `Split Compare (A | B | C)`, synchronous anti-flash `<head>` persistence, and bidirectional `postMessage` + `localStorage` sync (`theme` & `scale`). Extend `design/assets/app.js` cleanly for all v2 interactions: Option A hero & Chapter II SVG toggles, Option B 4-dataset OWID Grapher + `Chart | Raw Data Table | Citations` tabs + live Evidence Gate Simulator + mobile rail drawer, Option C Dossier Deck cluster filters, and toggleable Private Editor Steering Docks with all 6 locked actions across A/B/C.
 
 ---
 
-## 3. Stage 1 Assumptions & `/grill-me` Checkpoint Questions (Before Stage 2)
+## 2. Mandatory "Hostile Skeptic" 30-Second Rhetorical Audit
 
-To complete Stage 1 cleanly without blocking, the following reversible choices were adopted and await Richard's decision before locking `design/tokens/samilab-tokens.css` and building Stage 2 3-pillar prototypes:
+Every rendered Option (A, B, C) was audited from the standpoint of a skeptical NIH Institute Director, Treasury Analyst, and Science Editor giving the first screen 30 seconds:
 
-| ID | Stage 1 Assumption Adopted | Decision Needed from Richard at `/grill-me` |
+| Skeptical Objection | How Layer 0 + Chart Assertion Headlines Dismantle It Across A / B / C | Status |
 |---|---|---|
-| **G-01** | Three full options (`A` Editorial Press, `B` Swiss Observatory, `C` Clinical Broadsheet) are built for equal side-by-side inspection. | **Which direction wins—or which hybrid?** (e.g., Option A's Soft Stone palette + Option B's Library telemetry grid + Option C's sticky `[01]`–`[05]` rail or `Atkinson Hyperlegible` body). |
-| **G-02** | Light Mode (`light`) is the initial fallback when `prefers-color-scheme` is unset and no `localStorage` preference exists. | **Confirm default initial theme:** keep low-glare Pale Light default with `prefers-color-scheme: dark` auto-respect, or force Dark default for photophobic first-time visitors? |
-| **G-03** | Option C introduces warm parchment (`#EDEAE0`), Moss Teal (`#14594B`), Oxblood (`#87232B`), and `Atkinson Hyperlegible` specifically to test maximum contrast against Pale Edition (`#EAEEF3`). | **Evaluate eye comfort & typographic readability:** does `Atkinson Hyperlegible` or `IBM Plex Sans` / `Inter` feel noticeably easier to scan under brain fog, and do cool Stone (`A`) vs. warm Limestone (`B`) vs. Parchment (`C`) reduce glare best? |
-| **G-04** | Header uses the transparent Light/Dark PNG wordmarks (`600x200`) paired with a compact `32x32` CSS-var inline SVG emblem in sub-headers/footers. | **Confirm logo asset plan for Stage 2:** keep the `resources/` PNG wordmarks for primary headers + CSS-var SVG emblem for compact/Wiki/Library slots, or vectorize the full wordmark into pure SVG for infinite DPI scaling? |
-| **G-05** | `design/index.html` defaults to single-tab view (`Option A`) with 1-click `Split Compare (A \| B \| C)` and `Desktop / Reading / Mobile` frame widths. | **Confirm Stage 2 handoff scope:** once a direction (or hybrid) is locked, approve generating `design/tokens/samilab-tokens.css` and Stage 2 static prototypes for Blog HQ (`/`, `/media/`, `/master-plan/`, `/methodology/`, `/corrections/`), Library Explorer, and Wiki Concept Page. |
+| *"It's rare or marginal"* | `3.3M` US adults (`1.3%`, CDC NCHS #488), `>580k` Canadians (`1.4–1.6%` StatCan CCHS), `4.5%` post-SARS-CoV-2 (`HR 4.93`, RECOVER), `84–91%` historically undiagnosed. | **Dismantled** |
+| *"It's just fatigue, deconditioning, or depression"* | `-0.29` EQ-5D disutility (`0.469` utility, `>2×` Stroke), `SF-36 PCS 26.8` vs. Depression `45.4`, DecodeME `8` neural/immune GWAS loci (zero psychiatric genetic overlap), Day-2 CPET collapse (`PMID: 38965566`), post-PEM muscle pathology (`PMID: 38177128`), NICE NG206 prohibits GET. | **Dismantled** |
+| *"Patients recover on their own"* | `5%` median full recovery (`PMID: 15699087`), employment collapsing `89% → 35%` (vs. MS `93% → 60%`, `PMID: 29536371`), `~25%` housebound/bedbound, `0` approved drugs. | **Dismantled** |
+| *"Science already tried and hit a wall"* | FY2025 NIH spend fell to `$12M` (`~7%` fair share), only `9` unique recruiting Ph2/3 trials (vs. `73` MS / `82` Lupus / `63` RA), `93.3%` attrition (`1,034 → 69`), `30.8%` behavioural/rehab, `24.85%` unreported, `1.06%` severe included. | **Dismantled** |
+| *"Why invest heavily now?"* | **`>3,000:1`** annual recoverable economic dividend (`$36–$51B/yr` pre-COVID / `$149–$362B/yr` post-COVID US; `~€40B` EU; `AUD $14.5B` AU; `€676M` Germany 1-drug optimal R&amp;D), `R² = 0.68` Long COVID overlap, reversibility clues, and near-`$0` open AI synthesis. | **Dismantled** |
+| *Passive chart titles check* | Audited every `<figure>` and OWID Grapher title across A, B, and C — **zero** passive variable titles; 100% carry unanswerable comparative assertions. | **PASS** |
+
+---
+
+## 3. Google Chrome 159 Headless CDP Visual QA Log (Pass 1 &rarr; Pass 2)
+
+Executed locally via real `Google Chrome 159.0.8154.112` headless CDP across all **16 viewport &times; theme &times; scale cells** (`index.html` Desktop Light/Dark Single + Split Compare; `option-{a,b,c}.html` Desktop `1440×900` Light/Dark + Mobile `390×844` `A+` Light/Dark) plus automated SVG `<text>` bounding-box collision/clipping inspection and live DOM interaction tests:
+
+| Ref | Pass 1 Finding (Visual + Automated CDP Audit) | Exact Fix Applied Before Pass 2 | Verified Files |
+|---|---|---|---|
+| **QA-V2-01..05** | In Option A (`svg-a1-s1`, `svg-a1-s2`, `svg-a2-s5`, `svg-a2-s3`, `svg-a3`), wide monospace SVG footnote strings and right-side bar labels clipped past the SVG `viewBox` right edge (`7px`–`278px`). | Relocated multi-clause RCDC/CT.gov/NICE footnotes into wrapping HTML `.atlas-figure-source` captions, widened `svg-a3` to `980×355` with symmetric twin callout boxes, and recalibrated `svg-a1-s2` x-scale (`13px/pt`) so all labels sit well inside bounds. | `design/option-a.html` |
+| **QA-V2-06** | On Option A Desktop `1440×900` above the fold, Figure 1's header crossed `900px` while the actual ME/CFS `-0.29` bar began just below the fold. | Tightened hero top padding, heading max-width (`28ch`), proof-ribbon padding, and figure header spacing so the focal ME/CFS `-0.29` lollipop bar is immediately visible inside the first `900px` viewport. | `design/assets/option-a.css` |
+| **QA-V2-07..09** | In Option B, `svg-b1` and `svg-b4` SVG footnotes overflowed right (`213px` / `49px`), the top opportunity-cost box text approached the right border, and left rail dossier slugs (`/funding-gap/`) wrapped mid-hyphen at `240px`. | Moved `svg-b1` & `svg-b4` footnotes into wrapping `.owid-chart-note` HTML, shortened top box summary cleanly with `24px` right margin, increased desktop rail width to `256px` with `white-space: nowrap` slug codes so all 6 dossiers sit on crisp single Swiss rows. | `design/option-b.html`, `design/assets/option-b.css` |
+| **QA-V2-10..13** | In Option C, `svg-c1`, `svg-c2`, and `svg-c3` bottom callout/source lines clipped right (`31px`–`136px`), and Dossier `[05]` mini-SVG labels (`228 Datasets` / `Watchdog`) touched vertically by `2px`. | Moved multi-clause sources into `.sheet-plate-source` HTML below SVGs, shortened in-box callouts cleanly inside `viewBox`, and separated Dossier `[05]` coordinates (`y=17` vs `y=36`) for zero overlap. | `design/option-c.html`, `design/assets/option-c.css` |
+| **QA-V2-14** | Pass 1 visual inspection revealed 8 literal markdown backtick characters rendered in HTML figure subtitles/citations across A, B, and C. | Replaced every stray backtick with clean semantic `<code>` tags or plain prose typography across all three directions. | `design/option-{a,b,c}.html` |
+
+### Pass 2 Final Verification Scoreboard (2026-12-22)
+- **`scripts/qa_design_stage1.py`:** **5/5 PASS** (0 pure white, 54 local resource refs / 0 external, 23 `wOF2` fonts verified, 100% tightened Light & Dark luminance envelope + WCAG AAA prose `7.60–9.83:1` / AA `>= 4.84:1` / UI & chart `>= 3.81:1`, 100% Observatory v2 content & structural divergence).
+- **Chrome 159 Pass 2 CDP Matrix (`16/16` captures + `4/4` interactive suites):** **`TOTAL DIAGNOSTIC ISSUES: 0`** — `0px` horizontal overflow across every `1440×900` and `390×844 A+` capture, `0` console/JS errors, `0` failed or external network requests, `0` SVG text clips or collisions across both default and toggled/hidden SVGs, and verified bidirectional `index.html ↔ iframe` theme/scale sync.
+- **`./scripts/check-git-security.sh`:** **PASS** (0 tracked secrets, 0 tracked raw `data/*.json`).
+
+---
+
+## 4. Stage 1 v2 Human `/grill-me` Decision Questions (Before Stage 2)
+
+1. **Winning Visual System (Palette + Typography + SVG Logo):** Which aesthetic universe best protects eye comfort and conveys unmistakable authority for `samilab` — **Option A** (*Mineral Slate + Source Serif 4/Inter + Monoline Crest*), **Option B** (*Warm Limestone / Lifted Graphite + IBM Plex Sans/Mono + Orthogonal Lattice*), or **Option C** (*Sage Eucalyptus / Lifted Spruce + Newsreader/Atkinson Hyperlegible + Botanical-Clinical Seal*)?
+2. **Complementary Role Fusion for Stage 2:** Once the winning aesthetic system is locked into `design/tokens/samilab-tokens.css`, confirm how to fuse our validated layouts by pillar/page role — e.g., **Option C's Front-Page Broadsheet + 5-Myth Plate & Dossier Deck** (or **Option A's Scrolled Evidence Atlas**) on `samilab.io/`, **Option B's OWID Grapher + Non-Additive Gate Simulator + Persistent Rail** on `/trials/` and `library.samilab.io`, and **Option A/C's 3-Depth Narrative** on Study Reviews & Wiki?
+3. **Default First-Visit Theme & Reading Font:** Keep low-glare Pale Light (`76.5–80.0%` L) as default with `prefers-color-scheme: dark` respected, or force Lifted Dark (`19.0–19.4%` L) by default? And did **`Atkinson Hyperlegible`** (`Option C`) noticeably outperform `Inter` / `IBM Plex Sans` for brain-fog scannability?
+4. **Economic Co-Pillar Emphasis:** Does the newly integrated international dividend framing (**US `$36–$51B` / `$149–$362B`**, **EU `~€40B`**, **AU `AUD $14.5B`**, **UK `£3.3B`**, **Germany `€676M` optimal public R&amp;D for 1 drug**) hit the exact tone you want for policymakers and funders without feeling overstated?
+5. **Stage 2 Go-Ahead & Commit Gate:** Once you inspect `http://design.test` locally, authorize committing Stage 1 v2 on `feat/design-stage-1` and opening Stage 2 (`design/tokens/samilab-tokens.css` + 3-pillar static prototypes for Observatory, Library, and Wiki).

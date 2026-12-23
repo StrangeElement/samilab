@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
 """
-Stage 1 Automated QA Harness for /var/www/samilab/design/.
+Stage 1 v2 Automated QA Harness for /var/www/samilab/design/ (samilab Observatory).
 
 Runs strictly offline using Python 3 standard library only and verifies:
   1. Zero Pure White (#FFFFFF, #fff, rgb/rgba/hsl pure white, scoped CSS/SVG 'white')
   2. Zero External URLs in HTML/CSS resource references (<link>, <script>, <img>, @import, url())
   3. Local Font Asset Integrity (fonts.css -> existing .woff2 with 'wOF2' magic bytes + manifest/LICENSE)
-  4. WCAG 2.1 AA Contrast Verification across Light & Dark palettes (Options A/B/C, Comparator, Base)
-  5. Stage 1 Scope & Specimen Content Contract (zero tokens/samilab-tokens.css, zero s4me.info,
-     required HTML/doc files, 6 editor actions, Layer 3 <details>, .table-scroll, attrition numbers, PMID)
+  4. Tightened Luminance Envelope & WCAG Contrast Verification across Light & Dark palettes:
+       - Light: --bg 74.0-82.0% L, --surface <= 85.0% L, --surface-alt 70.0-77.5% L
+       - Dark:  --bg 16.0-22.0% L, --surface 20.5-25.0% L, --surface-alt 16.0-20.0% L, --text 82.0-88.0% L
+       - --text >= 7.0:1 (WCAG AAA) across --bg, --surface, --surface-alt
+       - All AA tokens & badge/button pairs >= 4.5:1
+       - UI borders/focus (--border-strong, --focus-ring) & chart series (--chart-1..3, --chart-muted) >= 3.0:1
+  5. Observatory v2 Content, Scope & Structural Divergence Contract:
+       - Zero design/tokens/samilab-tokens.css, zero s4me.info
+       - >= 3 inline <svg role="img"> data charts + liberated inline <svg class="sami-brand-mark"> per option
+       - Zero raster PNG logo lockup (samilab-logo-) in option headers
+       - Verified macro figures (3.3M, -0.29, $12M, 289, 1,034, 412, 168, 105, 69, PMID: 38965566)
+       - 6 Living Dossier portals, 6 editor actions, <details class="sami-depth-3">, .table-scroll wrapping
+       - Structural divergence across Options A, B, and C (palettes, font families, brand SVGs, layout topologies)
 """
 
 from __future__ import annotations
 
 import argparse
+import colorsys
 import json
 import re
 import sys
@@ -38,7 +49,6 @@ HSL_WHITE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Scoped CSS color properties (excludes white-space, prose, comments, etc.)
 CSS_COLOR_DECL_RE = re.compile(
     r"(?:^|[;{\s])"
     r"(?P<prop>color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?(?:-color)?|fill|stroke|stop-color|outline(?:-color)?)"
@@ -69,6 +79,8 @@ CSS_URL_RE = re.compile(
 REQUIRED_ROOT_DOCS = [
     "benchmark.md",
     "DECISIONS.md",
+    "mecfs-macro-brief.md",
+    "creative-brief-v2.md",
     "index.html",
     "option-a.html",
     "option-b.html",
@@ -96,12 +108,31 @@ REQUIRED_EDITOR_ACTIONS = [
     "mark_handled",
 ]
 
-REQUIRED_ATTRITION_NUMBERS = ["1,034", "412", "168", "105", "69"]
-REQUIRED_PMID = "PMID: 38965566"
+REQUIRED_MACRO_FIGURES = [
+    "3.3M",
+    "-0.29",
+    "$12M",
+    "289",
+    "1,034",
+    "412",
+    "168",
+    "105",
+    "69",
+    "PMID: 38965566",
+]
+
+REQUIRED_DOSSIER_SLUGS = [
+    "/reality/",
+    "/funding-gap/",
+    "/trials/",
+    "/constraints/",
+    "/master-plan/",
+    "/media/",
+]
 
 SURFACES = ["--bg", "--surface", "--surface-alt"]
+AAA_PROSE_TOKENS = ["--text"]
 AA_TEXT_TOKENS = [
-    "--text",
     "--text-secondary",
     "--muted",
     "--link",
@@ -116,7 +147,14 @@ BADGE_PAIRS = [
     ("--badge-warn-text", "--badge-warn-bg"),
     ("--badge-danger-text", "--badge-danger-bg"),
 ]
-UI_3_TO_1_TOKENS = ["--border-strong", "--focus-ring"]
+UI_AND_CHART_3_TO_1_TOKENS = [
+    "--border-strong",
+    "--focus-ring",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-muted",
+]
 
 
 # ---------------------------------------------------------------------------
@@ -125,7 +163,6 @@ UI_3_TO_1_TOKENS = ["--border-strong", "--focus-ring"]
 
 
 def strip_css_comments(text: str) -> str:
-    """Replace CSS comments with spaces preserving line count."""
     return CSS_COMMENT_RE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
 
 
@@ -134,7 +171,6 @@ def line_number_at(text: str, index: int) -> int:
 
 
 def clean_url_path(raw: str) -> str:
-    """Strip query parameters and fragment identifiers from a local URL."""
     return raw.split("#", 1)[0].split("?", 1)[0].strip()
 
 
@@ -144,7 +180,6 @@ def is_external_url(url: str) -> bool:
 
 
 def resolve_within_design(base_dir: Path, rel_url: str, design_dir: Path) -> Path | None:
-    """Resolve rel_url relative to base_dir and verify it does not escape design_dir."""
     cleaned = unquote(clean_url_path(rel_url))
     if not cleaned:
         return None
@@ -196,12 +231,10 @@ def check_zero_pure_white(design_dir: Path) -> tuple[bool, list[str]]:
                         f"{rel}:{ln}: forbidden CSS 'white' in {m.group('prop')}: {val.strip()}"
                     )
         elif ext in {".html", ".svg"}:
-            # Check SVG attributes fill/stroke/stop-color="white"
             for m in SVG_COLOR_ATTR_RE.finditer(text):
                 ln = line_number_at(text, m.start())
                 errors.append(f"{rel}:{ln}: forbidden SVG attribute '{m.group(0)}'")
 
-            # Check inline style="..." attributes for scoped CSS color 'white'
             for m in STYLE_ATTR_RE.finditer(text):
                 body = strip_css_comments(m.group("body"))
                 for cm in CSS_COLOR_DECL_RE.finditer(";" + body):
@@ -211,7 +244,6 @@ def check_zero_pure_white(design_dir: Path) -> tuple[bool, list[str]]:
                             f"{rel}:{ln}: forbidden inline style 'white' in {cm.group('prop')}"
                         )
 
-            # Check <style>...</style> blocks inside HTML/SVG
             for sm in re.finditer(r"<style\b[^>]*>(.*?)</style>", text, re.IGNORECASE | re.DOTALL):
                 css_block = strip_css_comments(sm.group(1))
                 base_line = line_number_at(text, sm.start(1)) - 1
@@ -357,7 +389,6 @@ def check_font_assets(design_dir: Path) -> tuple[bool, list[str], int]:
         verified_woff2 += 1
         seen_files.add(resolved)
 
-    # Verify manifest entries and LICENSE files
     fonts_dir = design_dir / "assets" / "fonts"
     for family, meta in manifest.items():
         fam_dir = fonts_dir / family
@@ -386,7 +417,7 @@ def check_font_assets(design_dir: Path) -> tuple[bool, list[str], int]:
 
 
 # ---------------------------------------------------------------------------
-# Check 4: WCAG 2.1 AA Contrast Verification
+# Check 4: Tightened Luminance Envelope & WCAG AAA/AA Contrast Verification
 # ---------------------------------------------------------------------------
 
 
@@ -408,6 +439,12 @@ def parse_color_to_rgb(value: str) -> tuple[int, int, int] | None:
     return None
 
 
+def hsl_lightness_pct(rgb: tuple[int, int, int]) -> float:
+    r, g, b = rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0
+    _, l_val, _ = colorsys.rgb_to_hls(r, g, b)
+    return l_val * 100.0
+
+
 def relative_luminance(rgb: tuple[int, int, int]) -> float:
     def lin(c8: int) -> float:
         c = c8 / 255.0
@@ -425,7 +462,6 @@ def contrast_ratio(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> float:
 
 
 def extract_css_blocks(css_text: str) -> list[tuple[str, str]]:
-    """Extract top-level selector { declarations } blocks (ignoring @media/@keyframes wrappers by flattening)."""
     text = strip_css_comments(css_text)
     blocks: list[tuple[str, str]] = []
     i = 0
@@ -453,7 +489,6 @@ def extract_css_blocks(css_text: str) -> list[tuple[str, str]]:
 
 
 def extract_theme_vars(css_text: str) -> tuple[dict[str, str], dict[str, str]]:
-    """Return (light_vars, dark_vars) from CSS custom property declarations."""
     light_vars: dict[str, str] = {}
     dark_vars: dict[str, str] = {}
     var_decl_re = re.compile(r"(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);")
@@ -476,7 +511,6 @@ def extract_theme_vars(css_text: str) -> tuple[dict[str, str], dict[str, str]]:
         if is_dark:
             dark_vars.update(parsed)
 
-    # Dark mode inherits unset variables from light/:root defaults
     merged_dark = dict(light_vars)
     merged_dark.update(dark_vars)
     return light_vars, merged_dark
@@ -494,6 +528,7 @@ def resolve_token_rgb(token: str, vars_map: dict[str, str], depth: int = 0) -> t
 
 def evaluate_palette(
     label: str,
+    mode_label: str,
     vars_map: dict[str, str],
     require_full: bool = True,
 ) -> tuple[list[dict[str, Any]], list[str]]:
@@ -514,7 +549,63 @@ def evaluate_palette(
             errors.append(f"{label}: no surface tokens (--bg/--surface/--surface-alt) found")
         return rows, errors
 
-    # 1. Text / semantic tokens vs surfaces (>= 4.5:1)
+    # 0. Tightened Luminance Envelope Bounds (HSL Lightness %)
+    is_dark = mode_label.lower() == "dark"
+    if not is_dark:
+        if "--bg" in surface_rgbs:
+            l_bg = hsl_lightness_pct(surface_rgbs["--bg"])
+            if not (74.0 <= l_bg <= 82.0):
+                errors.append(f"{label}: Light --bg HSL L={l_bg:.1f}% outside [74.0%, 82.0%]")
+        if "--surface" in surface_rgbs:
+            l_s = hsl_lightness_pct(surface_rgbs["--surface"])
+            if l_s > 85.0:
+                errors.append(f"{label}: Light --surface HSL L={l_s:.1f}% exceeds 85.0% glare ceiling")
+        if "--surface-alt" in surface_rgbs:
+            l_a = hsl_lightness_pct(surface_rgbs["--surface-alt"])
+            if not (70.0 <= l_a <= 77.5):
+                errors.append(f"{label}: Light --surface-alt HSL L={l_a:.1f}% outside [70.0%, 77.5%]")
+    else:
+        if "--bg" in surface_rgbs:
+            l_bg = hsl_lightness_pct(surface_rgbs["--bg"])
+            if not (16.0 <= l_bg <= 22.0):
+                errors.append(f"{label}: Dark --bg HSL L={l_bg:.1f}% outside [16.0%, 22.0%]")
+        if "--surface" in surface_rgbs:
+            l_s = hsl_lightness_pct(surface_rgbs["--surface"])
+            if not (20.5 <= l_s <= 25.0):
+                errors.append(f"{label}: Dark --surface HSL L={l_s:.1f}% outside [20.5%, 25.0%]")
+        if "--surface-alt" in surface_rgbs:
+            l_a = hsl_lightness_pct(surface_rgbs["--surface-alt"])
+            if not (16.0 <= l_a <= 20.0):
+                errors.append(f"{label}: Dark --surface-alt HSL L={l_a:.1f}% outside [16.0%, 20.0%]")
+        txt_rgb = resolve_token_rgb("--text", vars_map)
+        if txt_rgb is not None:
+            l_t = hsl_lightness_pct(txt_rgb)
+            if not (82.0 <= l_t <= 88.0):
+                errors.append(f"{label}: Dark --text HSL L={l_t:.1f}% outside [82.0%, 88.0%]")
+
+    # 1. Primary prose --text >= 7.0:1 (WCAG AAA)
+    for tok in AAA_PROSE_TOKENS:
+        fg = resolve_token_rgb(tok, vars_map)
+        if fg is None:
+            if require_full:
+                errors.append(f"{label}: missing or non-color token {tok}")
+            continue
+        ratios = {s: contrast_ratio(fg, bg) for s, bg in surface_rgbs.items()}
+        min_surf, min_ratio = min(ratios.items(), key=lambda kv: kv[1])
+        ok = min_ratio >= 7.0
+        rows.append(
+            {
+                "check": f"{tok} vs surfaces (AAA)",
+                "min_ratio": min_ratio,
+                "target": 7.0,
+                "worst": min_surf,
+                "ok": ok,
+            }
+        )
+        if not ok:
+            errors.append(f"{label}: {tok} vs {min_surf} contrast {min_ratio:.2f}:1 < 7.00:1 (AAA)")
+
+    # 2. Text / semantic tokens vs surfaces (>= 4.5:1 AA)
     for tok in AA_TEXT_TOKENS:
         fg = resolve_token_rgb(tok, vars_map)
         if fg is None:
@@ -534,11 +625,9 @@ def evaluate_palette(
             }
         )
         if not ok:
-            errors.append(
-                f"{label}: {tok} vs {min_surf} contrast {min_ratio:.2f}:1 < 4.50:1"
-            )
+            errors.append(f"{label}: {tok} vs {min_surf} contrast {min_ratio:.2f}:1 < 4.50:1")
 
-    # 2. Badge pairs (>= 4.5:1)
+    # 3. Badge pairs (>= 4.5:1)
     for fg_tok, bg_tok in BADGE_PAIRS:
         fg = resolve_token_rgb(fg_tok, vars_map)
         bg = resolve_token_rgb(bg_tok, vars_map)
@@ -558,11 +647,9 @@ def evaluate_palette(
             }
         )
         if not ok:
-            errors.append(
-                f"{label}: {fg_tok} vs {bg_tok} contrast {ratio:.2f}:1 < 4.50:1"
-            )
+            errors.append(f"{label}: {fg_tok} vs {bg_tok} contrast {ratio:.2f}:1 < 4.50:1")
 
-    # 3. Primary button pair (>= 4.5:1)
+    # 4. Primary button pair (>= 4.5:1)
     btn_fg = resolve_token_rgb("--btn-primary-text", vars_map)
     btn_bg = resolve_token_rgb("--btn-primary-bg", vars_map)
     if btn_fg is None or btn_bg is None:
@@ -581,16 +668,14 @@ def evaluate_palette(
             }
         )
         if not ok:
-            errors.append(
-                f"{label}: --btn-primary-text vs --btn-primary-bg {ratio:.2f}:1 < 4.50:1"
-            )
+            errors.append(f"{label}: --btn-primary-text vs --btn-primary-bg {ratio:.2f}:1 < 4.50:1")
 
-    # 4. --border-strong & --focus-ring vs surfaces (>= 3.0:1)
-    for tok in UI_3_TO_1_TOKENS:
+    # 5. UI borders/focus & SVG chart tokens vs surfaces (>= 3.0:1)
+    for tok in UI_AND_CHART_3_TO_1_TOKENS:
         fg = resolve_token_rgb(tok, vars_map)
         if fg is None:
             if require_full:
-                errors.append(f"{label}: missing or non-color UI token {tok}")
+                errors.append(f"{label}: missing or non-color UI/chart token {tok}")
             continue
         ratios = {s: contrast_ratio(fg, bg) for s, bg in surface_rgbs.items()}
         min_surf, min_ratio = min(ratios.items(), key=lambda kv: kv[1])
@@ -605,23 +690,22 @@ def evaluate_palette(
             }
         )
         if not ok:
-            errors.append(
-                f"{label}: {tok} vs {min_surf} contrast {min_ratio:.2f}:1 < 3.00:1"
-            )
+            errors.append(f"{label}: {tok} vs {min_surf} contrast {min_ratio:.2f}:1 < 3.00:1")
 
     return rows, errors
 
 
-def check_wcag_contrast(design_dir: Path) -> tuple[bool, list[str], list[str]]:
+def check_wcag_and_luminance(design_dir: Path) -> tuple[bool, list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     report_lines: list[str] = []
+    extracted_meta: dict[str, Any] = {}
 
     targets = [
         ("Option A", design_dir / "assets" / "option-a.css", True),
         ("Option B", design_dir / "assets" / "option-b.css", True),
         ("Option C", design_dir / "assets" / "option-c.css", True),
         ("Comparator", design_dir / "assets" / "comparator.css", True),
-        ("Base", design_dir / "assets" / "base.css", False),
+        ("Base", design_dir / "assets" / "base.css", True),
     ]
 
     for name, css_path, require_full in targets:
@@ -630,35 +714,43 @@ def check_wcag_contrast(design_dir: Path) -> tuple[bool, list[str], list[str]]:
             continue
         css_text = css_path.read_text(encoding="utf-8", errors="replace")
         light_vars, dark_vars = extract_theme_vars(css_text)
-
-        has_light_colors = any(resolve_token_rgb(t, light_vars) is not None for t in SURFACES)
-        has_dark_colors = any(resolve_token_rgb(t, dark_vars) is not None for t in SURFACES)
-
-        if not require_full and not has_light_colors and not has_dark_colors:
-            report_lines.append(f"  [{name}] (inherits theme tokens from direction stylesheets; 0 palette overrides)")
-            continue
+        extracted_meta[name] = {"light": light_vars, "dark": dark_vars}
 
         for mode_label, vars_map in (("Light", light_vars), ("Dark", dark_vars)):
-            rows, mode_errors = evaluate_palette(f"{name} ({mode_label})", vars_map, require_full=require_full)
+            rows, mode_errors = evaluate_palette(
+                f"{name} ({mode_label})", mode_label, vars_map, require_full=require_full
+            )
             errors.extend(mode_errors)
-            report_lines.append(f"  [{name} - {mode_label}]")
+            bg_rgb = resolve_token_rgb("--bg", vars_map)
+            surf_rgb = resolve_token_rgb("--surface", vars_map)
+            alt_rgb = resolve_token_rgb("--surface-alt", vars_map)
+            txt_rgb = resolve_token_rgb("--text", vars_map)
+            lum_str = ""
+            if bg_rgb and surf_rgb and alt_rgb and txt_rgb:
+                lum_str = (
+                    f"bgL={hsl_lightness_pct(bg_rgb):.1f}% "
+                    f"surfL={hsl_lightness_pct(surf_rgb):.1f}% "
+                    f"altL={hsl_lightness_pct(alt_rgb):.1f}% "
+                    f"txtL={hsl_lightness_pct(txt_rgb):.1f}%"
+                )
+            report_lines.append(f"  [{name} - {mode_label}] ({lum_str})")
             for row in rows:
                 status = "PASS" if row["ok"] else "FAIL"
                 report_lines.append(
-                    f"    {row['check']:<40} min={row['min_ratio']:6.2f}:1  "
+                    f"    {row['check']:<42} min={row['min_ratio']:6.2f}:1  "
                     f"(req >= {row['target']:.1f}:1, worst={row['worst']})  [{status}]"
                 )
 
-    return len(errors) == 0, errors, report_lines
+    return len(errors) == 0, errors, report_lines, extracted_meta
 
 
 # ---------------------------------------------------------------------------
-# Check 5: Stage 1 Scope & Specimen Content
+# Check 5: Observatory v2 Content, Scope & Structural Divergence
 # ---------------------------------------------------------------------------
 
 
-class SpecimenHTMLInspector(HTMLParser):
-    """Inspect option-{a,b,c}.html DOM invariants (buttons, details, tables inside .table-scroll)."""
+class ObservatoryHTMLInspector(HTMLParser):
+    """Inspect option-{a,b,c}.html DOM invariants (SVG charts, brand mark, actions, details, tables)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -667,6 +759,8 @@ class SpecimenHTMLInspector(HTMLParser):
         self.table_scroll_count = 0
         self.table_count = 0
         self.unwrapped_tables: list[int] = []
+        self.data_svg_count = 0
+        self.brand_mark_count = 0
         self._stack: list[tuple[str, set[str]]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -680,6 +774,12 @@ class SpecimenHTMLInspector(HTMLParser):
         if t == "details" and "sami-depth-3" in classes:
             self.has_depth_3_details = True
 
+        if t == "svg":
+            if "sami-brand-mark" in classes:
+                self.brand_mark_count += 1
+            elif attr_map.get("role", "").lower() == "img":
+                self.data_svg_count += 1
+
         if "table-scroll" in classes:
             self.table_scroll_count += 1
 
@@ -689,8 +789,10 @@ class SpecimenHTMLInspector(HTMLParser):
             if not inside_scroll:
                 self.unwrapped_tables.append(self.getpos()[0])
 
-        # Void tags do not push onto stack
-        if t not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+        if t not in {
+            "area", "base", "br", "col", "embed", "hr", "img", "input",
+            "link", "meta", "param", "source", "track", "wbr",
+        }:
             self._stack.append((t, classes))
 
     def handle_endtag(self, tag: str) -> None:
@@ -701,7 +803,10 @@ class SpecimenHTMLInspector(HTMLParser):
                 break
 
 
-def check_stage1_scope_and_content(design_dir: Path) -> tuple[bool, list[str]]:
+def check_stage1_scope_and_divergence(
+    design_dir: Path,
+    css_meta: dict[str, Any],
+) -> tuple[bool, list[str]]:
     errors: list[str] = []
 
     # 1. Forbidden Stage 2 token file must NOT exist
@@ -724,15 +829,44 @@ def check_stage1_scope_and_content(design_dir: Path) -> tuple[bool, list[str]]:
         if not (design_dir / rel).is_file():
             errors.append(f"Missing required Stage 1 deliverable: design/{rel}")
 
-    # 4. Option HTML specimen checks
+    # 4. Base CSS font-synthesis: none check
+    base_css = design_dir / "assets" / "base.css"
+    if base_css.is_file():
+        if "font-synthesis: none" not in base_css.read_text(encoding="utf-8", errors="replace"):
+            errors.append("assets/base.css missing global 'font-synthesis: none;' hygiene rule")
+
+    # 5. Option HTML specimen & Observatory v2 checks
+    brand_svgs: dict[str, str] = {}
+    html_texts: dict[str, str] = {}
+
     for html_name in REQUIRED_OPTION_HTML:
         html_path = design_dir / html_name
         if not html_path.is_file():
             continue
         text = html_path.read_text(encoding="utf-8", errors="replace")
-        inspector = SpecimenHTMLInspector()
+        html_texts[html_name] = text
+        inspector = ObservatoryHTMLInspector()
         inspector.feed(text)
         inspector.close()
+
+        if inspector.brand_mark_count == 0:
+            errors.append(f"{html_name}: missing liberated inline <svg class=\"sami-brand-mark\">")
+
+        if "samilab-logo-" in text:
+            errors.append(f"{html_name}: forbidden legacy raster PNG wordmark ('samilab-logo-') found")
+
+        if inspector.data_svg_count < 3:
+            errors.append(
+                f"{html_name}: expected >= 3 inline <svg role=\"img\"> data charts, found {inspector.data_svg_count}"
+            )
+
+        m_brand = re.search(
+            r"<svg\b[^>]*class=\"[^\"]*sami-brand-mark[^\"]*\"[^>]*>.*?</svg>",
+            text,
+            re.IGNORECASE | re.DOTALL,
+        )
+        if m_brand:
+            brand_svgs[html_name] = re.sub(r"\s+", " ", m_brand.group(0)).strip()
 
         for action in REQUIRED_EDITOR_ACTIONS:
             if action not in inspector.editor_actions:
@@ -750,14 +884,47 @@ def check_stage1_scope_and_content(design_dir: Path) -> tuple[bool, list[str]]:
             lines = ", ".join(str(ln) for ln in inspector.unwrapped_tables)
             errors.append(f"{html_name}: <table> not wrapped in .table-scroll at line(s) {lines}")
 
-        for num in REQUIRED_ATTRITION_NUMBERS:
-            if num not in text:
-                errors.append(f"{html_name}: missing attrition figure '{num}'")
+        for fig in REQUIRED_MACRO_FIGURES:
+            if fig not in text:
+                errors.append(f"{html_name}: missing verified macro figure '{fig}'")
 
-        if REQUIRED_PMID not in text:
-            errors.append(f"{html_name}: missing '{REQUIRED_PMID}'")
+        for slug in REQUIRED_DOSSIER_SLUGS:
+            if slug not in text:
+                errors.append(f"{html_name}: missing Living Dossier portal slug '{slug}'")
 
-    # 5. Comparator index.html embed & hook checks
+    # 6. Structural Divergence Checks across Options A, B, and C
+    opt_names = ("Option A", "Option B", "Option C")
+    if all(n in css_meta for n in opt_names):
+        light_bgs = {css_meta[n]["light"].get("--bg", "").lower() for n in opt_names}
+        dark_bgs = {css_meta[n]["dark"].get("--bg", "").lower() for n in opt_names}
+        body_fonts = {css_meta[n]["light"].get("--font-body", "").lower() for n in opt_names}
+        display_fonts = {css_meta[n]["light"].get("--font-display", "").lower() for n in opt_names}
+
+        if len(light_bgs) < 3:
+            errors.append(f"Divergence failure: Options A/B/C do not have 3 distinct Light --bg palettes ({light_bgs})")
+        if len(dark_bgs) < 3:
+            errors.append(f"Divergence failure: Options A/B/C do not have 3 distinct Dark --bg palettes ({dark_bgs})")
+        if len(body_fonts) < 3:
+            errors.append(f"Divergence failure: Options A/B/C do not have 3 distinct --font-body pairings ({body_fonts})")
+        if len(display_fonts) < 3:
+            errors.append(f"Divergence failure: Options A/B/C do not have 3 distinct --font-display pairings ({display_fonts})")
+
+    if len(brand_svgs) == 3 and len(set(brand_svgs.values())) < 3:
+        errors.append("Divergence failure: Options A/B/C must have 3 distinct liberated inline SVG brand marks")
+
+    # Distinct architectural topology landmarks
+    expected_landmarks = {
+        "option-a.html": ("atlas-header", "atlas-proof-ribbon", "atlas-dossier-index"),
+        "option-b.html": ("cockpit-rail", "cockpit-ledger", "owid-dataset-pills"),
+        "option-c.html": ("sheet-masthead", "sheet-briefing-plate", "sheet-dossier-grid"),
+    }
+    for fname, landmarks in expected_landmarks.items():
+        if fname in html_texts:
+            for lm in landmarks:
+                if lm not in html_texts[fname]:
+                    errors.append(f"Divergence failure: {fname} missing unique architecture landmark '{lm}'")
+
+    # 7. Comparator index.html embed & hook checks
     index_path = design_dir / "index.html"
     if index_path.is_file():
         idx_text = index_path.read_text(encoding="utf-8", errors="replace")
@@ -779,7 +946,7 @@ def check_stage1_scope_and_content(design_dir: Path) -> tuple[bool, list[str]]:
 def main() -> int:
     default_design_dir = Path(__file__).resolve().parent.parent / "design"
     parser = argparse.ArgumentParser(
-        description="Automated Stage 1 QA check for /var/www/samilab/design/"
+        description="Automated Stage 1 v2 QA check for /var/www/samilab/design/"
     )
     parser.add_argument(
         "--design-dir",
@@ -794,7 +961,7 @@ def main() -> int:
         print(f"ERROR: Design directory does not exist: {design_dir}", file=sys.stderr)
         return 2
 
-    print(f"=== Samilab Design Stage 1 Automated QA ({design_dir}) ===\n")
+    print(f"=== Samilab Observatory Stage 1 v2 Automated QA ({design_dir}) ===\n")
 
     overall_ok = True
 
@@ -819,18 +986,18 @@ def main() -> int:
         print(f"  FAIL: {e}")
     overall_ok &= ok3
 
-    # 4. WCAG AA Contrast
-    ok4, err4, contrast_lines = check_wcag_contrast(design_dir)
-    print(f"[4/5] WCAG 2.1 AA Contrast Check: {'PASS' if ok4 else 'FAIL'}")
+    # 4. Tightened Luminance & WCAG AAA/AA Contrast
+    ok4, err4, contrast_lines, css_meta = check_wcag_and_luminance(design_dir)
+    print(f"[4/5] Tightened Luminance Envelope & WCAG AAA/AA Contrast Check: {'PASS' if ok4 else 'FAIL'}")
     for line in contrast_lines:
         print(line)
     for e in err4:
         print(f"  FAIL: {e}")
     overall_ok &= ok4
 
-    # 5. Stage 1 Scope & Content
-    ok5, err5 = check_stage1_scope_and_content(design_dir)
-    print(f"[5/5] Stage 1 Scope & Content Check: {'PASS' if ok5 else 'FAIL'}")
+    # 5. Stage 1 v2 Scope, Content & Structural Divergence
+    ok5, err5 = check_stage1_scope_and_divergence(design_dir, css_meta)
+    print(f"[5/5] Observatory v2 Content, Scope & Divergence Check: {'PASS' if ok5 else 'FAIL'}")
     for e in err5:
         print(f"  FAIL: {e}")
     overall_ok &= ok5

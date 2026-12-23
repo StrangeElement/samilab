@@ -1,271 +1,651 @@
 /* ==========================================================================
-   Option B — Swiss Precision Observatory
-   Inspiration: linear.app + worksinprogress.co
-   Warm limestone · 12-column hairline grid · 0-2px architectural corners
+   samilab Observatory — Option B: The Live Telemetry Cockpit
+   Lineage: OWID Grapher x Swiss Lab Instrument x Linear
+   Palette: Warm Limestone (76.5% L) / Lifted Graphite (19.0% L, alt 16.3% L)
+   Typography: IBM Plex Sans + IBM Plex Mono (100% Local OFL · Zero Serif)
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  --bg: #EAE8E1;
-  --surface: #F3F1EB;
-  --surface-alt: #E0DDD4;
-  --border: #C4C0B5;
-  --border-strong: #69665E;
-  --focus-ring: #144F8C;
-  --text: #16181D;
-  --text-secondary: #343740;
-  --muted: #4B4E57;
-  --link: #144F8C;
-  --accent: #105E5B;
-  --accent-alt: #16623F;
-  --warn: #854A0A;
-  --danger: #96222E;
-  --badge-bg: #D9E4E2;
-  --badge-text: #0B4543;
-  --badge-blue-bg: #DAE2EE;
-  --badge-blue-text: #114175;
-  --badge-warn-bg: #EDE2CE;
-  --badge-warn-text: #6E3D08;
-  --badge-danger-bg: #EEDBDF;
-  --badge-danger-text: #7F1C26;
-  --btn-primary-bg: #16181D;
-  --btn-primary-text: #F3F1EB;
+  --bg: #CAC6BC;
+  --surface: #D6D2C9;
+  --surface-alt: #BEB9AE;
+  --border: #A29D91;
+  --border-strong: #514D45;
+  --focus-ring: #0C4E49;
+  --text: #161513;
+  --text-secondary: #2C2A25;
+  --muted: #413E37;
+  --link: #144173;
+  --accent: #0C4E49;
+  --accent-alt: #135032;
+  --warn: #633B04;
+  --danger: #7D1E1A;
+  --chart-1: #0C4E49;
+  --chart-2: #7D1E1A;
+  --chart-3: #144173;
+  --chart-muted: #565249;
+  --badge-bg: #B5C4C0;
+  --badge-text: #0A3A36;
+  --badge-blue-bg: #B5C2D1;
+  --badge-blue-text: #10355E;
+  --badge-warn-bg: #D2C3AB;
+  --badge-warn-text: #543102;
+  --badge-danger-bg: #D3B9B6;
+  --badge-danger-text: #661512;
+  --btn-primary-bg: #1D1C19;
+  --btn-primary-text: #DBD7CE;
 
   --font-display: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --body-size: 15.5px;
+  --body-size: 0.96875rem;
   --body-leading: 1.58;
   --measure: 64ch;
-  --radius-sm: 0px;
-  --radius-md: 2px;
-  --shell-max: 1240px;
+  --radius: 2px;
+  --radius-sm: 1px;
 }
 
 [data-theme="dark"] {
-  --bg: #16181D;
-  --surface: #1E2128;
-  --surface-alt: #262A33;
-  --border: #363B47;
-  --border-strong: #767E8F;
-  --focus-ring: #74B4F2;
-  --text: #EAE8E1;
-  --text-secondary: #C5C3BC;
-  --muted: #A2A19B;
-  --link: #74B4F2;
-  --accent: #5ABFB7;
-  --accent-alt: #68C994;
-  --warn: #DFAC5B;
-  --danger: #EE868E;
-  --badge-bg: #1B3332;
-  --badge-text: #7CD9D1;
-  --badge-blue-bg: #1C2F46;
-  --badge-blue-text: #8EC2F6;
-  --badge-warn-bg: #382C18;
-  --badge-warn-text: #ECC072;
-  --badge-danger-bg: #3B1E23;
-  --badge-danger-text: #F49EA5;
-  --btn-primary-bg: #D7D4CA;
-  --btn-primary-text: #16181D;
+  --bg: #33312E;
+  --surface: #3D3B37;
+  --surface-alt: #2C2A27;
+  --border: #56534C;
+  --border-strong: #9D988D;
+  --focus-ring: #7AD4CB;
+  --text: #DFDCD3;
+  --text-secondary: #C9C4BA;
+  --muted: #B4AFA4;
+  --link: #94C4F7;
+  --accent: #7AD4CB;
+  --accent-alt: #86D6AA;
+  --warn: #EEBC73;
+  --danger: #F5A398;
+  --chart-1: #7AD4CB;
+  --chart-2: #F5A398;
+  --chart-3: #94C4F7;
+  --chart-muted: #A29D92;
+  --badge-bg: #234440;
+  --badge-text: #9CE3DC;
+  --badge-blue-bg: #243D59;
+  --badge-blue-text: #ADD3FA;
+  --badge-warn-bg: #4D3C22;
+  --badge-warn-text: #F2C98A;
+  --badge-danger-bg: #542B27;
+  --badge-danger-text: #F7B5AD;
+  --btn-primary-bg: #D8D3C8;
+  --btn-primary-text: #1A1917;
 }
 
-html[data-scale="large"] {
-  --body-size: 18px;
+/* Swiss Instrument Two-Zone Shell: Persistent 256px Left Rail + Main Stage */
+.cockpit-shell {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100dvh;
 }
 
-/* Sharp Architectural Corners */
-.sami-btn,
-.ctrl-btn,
-.sami-preset-btn,
-.sami-action-btn,
-.sami-badge,
-.sami-verdict-chips li,
-.sami-signal-nav a,
-.sami-nav a,
-.sami-chip-link {
-  border-radius: 2px;
+/* Mobile Top Bar (< 960px only) */
+.cockpit-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border-strong);
+  position: sticky;
+  top: 0;
+  z-index: 45;
 }
 
-.sami-provenance-bar,
-.sami-provenance-strip,
-.sami-verdict-card,
-.sami-figure,
-.sami-depth-3,
-.sami-radar-card,
-.sami-preview-card,
-.sami-card,
-.sami-rail-cell,
-.table-scroll,
-.sami-filter-output,
-.sami-filter-readout,
-.sami-editor-log {
-  border-radius: 2px;
+/* Left Observatory Navigation Rail */
+.cockpit-rail {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  background-color: var(--surface-alt);
+  border-right: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  gap: 20px;
 }
 
-.sami-kicker,
-.sami-layer-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.sami-article-header h1,
-.sami-article-title {
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-
-.sami-analysis-body h2,
-.sami-depth-2 h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-
-/* 1px Compartmentalized Observatory KPI Strip */
-.sami-kpi-strip {
-  background-color: var(--surface);
+.cockpit-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
-.sami-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-left: 1px solid var(--border);
+.cockpit-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.sami-kpi-cell {
-  padding: 0.65rem 0.85rem;
-  border-right: 1px solid var(--border);
-}
-
-.sami-kpi-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-bottom: 0.15rem;
-}
-
-.sami-kpi-value,
-.sami-kpi-val {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
+.cockpit-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--text);
 }
 
-.sami-kpi-sub {
-  display: block;
+.cockpit-chip {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  width: fit-content;
 }
 
-@media (max-width: 900px) {
-  .sami-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sami-kpi-cell {
-    border-top: 1px solid var(--border);
-  }
+.cockpit-rail-group {
+  margin-top: 16px;
 }
 
-@media (max-width: 480px) {
-  .sami-kpi-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.cockpit-rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
 }
 
-/* 12-Column Swiss Observatory Grid (8-col Main + 4-col Telemetry Rail) */
-.sami-grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: start;
-  padding-block: 1.75rem 2.5rem;
-}
-
-.sami-col-main,
-.sami-grid-main {
-  grid-column: span 8;
-  min-width: 0;
-}
-
-.sami-col-rail,
-.sami-grid-rail {
-  grid-column: span 4;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-@media (max-width: 959px) {
-  .sami-grid-12 {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-
-  .sami-col-main,
-  .sami-col-rail,
-  .sami-grid-main,
-  .sami-grid-rail {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Observatory Telemetry Rail Cells */
-.sami-rail-cell {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  padding: 0.95rem 1rem;
-  margin-bottom: 0;
-}
-
-.sami-ledger-list {
-  margin: 0.65rem 0 0;
+.cockpit-rail-list {
+  list-style: none;
+  margin: 0;
   padding: 0;
 }
 
-.sami-ledger-row {
+.cockpit-rail-list li {
+  margin-bottom: 2px;
+}
+
+.cockpit-rail-list a {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.42rem 0;
-  border-top: 1px solid var(--border);
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius);
   font-size: 0.84rem;
-}
-
-.sami-ledger-row dt {
+  font-weight: 500;
   color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 120ms ease-out;
 }
 
-.sami-ledger-row dd {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-weight: 600;
+.cockpit-rail-list a:hover {
+  background-color: var(--surface);
   color: var(--text);
 }
 
-/* Swiss 1px Table Grid */
-.sami-data-table th,
-.sami-data-table td,
-.sami-table th,
-.sami-table td {
-  border: 1px solid var(--border);
+.cockpit-rail-list a[aria-current="page"] {
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  border-left: 2px solid var(--accent);
 }
 
-.sami-verdict-card {
-  border-left: 3px solid var(--accent);
+.cockpit-rail-code {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cockpit-rail-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cockpit-rail-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cockpit-rail-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* Main Cockpit Instrument Canvas */
+.cockpit-main {
+  padding: 20px 24px 40px;
+  min-width: 0;
+  max-width: 1440px;
+  width: 100%;
+}
+
+.cockpit-header-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 16px;
+}
+
+.cockpit-header-band h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 4px 0 6px;
+  max-width: 38ch;
+}
+
+.cockpit-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.cockpit-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+.cockpit-live-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+
+/* Row 1: 4-Cell Hairline Macro Ledger */
+.cockpit-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  margin-bottom: 16px;
+}
+
+.cockpit-ledger-cell {
+  padding: 14px 16px;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+
+.cockpit-ledger-cell:last-child {
+  border-right: 0;
+}
+
+.cockpit-cell-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.cockpit-cell-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.cockpit-cell-val--danger {
+  color: var(--danger);
+}
+
+.cockpit-cell-val--accent {
+  color: var(--accent);
+}
+
+.cockpit-cell-desc {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Row 2: 8+4 Interactive Bento Cockpit */
+.cockpit-bento-8-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+
+.cockpit-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.cockpit-panel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.cockpit-panel-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cockpit-panel-body {
+  padding: 16px;
+}
+
+/* OWID Grapher Dataset Switcher & Bottom Tabs */
+.owid-dataset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.owid-chart-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+
+.owid-chart-sub {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+}
+
+.owid-chart-note {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.owid-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.owid-citations-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.owid-citations-list li {
+  margin-bottom: 8px;
+}
+
+/* Right Column: Live Non-Additive Evidence Gate Simulator */
+.gate-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gate-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.gate-readout {
+  padding: 12px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.gate-readout-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.gate-meter-row {
+  margin-bottom: 10px;
+}
+
+.gate-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.gate-meter-track {
+  height: 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.gate-meter-fill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 160ms ease-out;
+}
+
+.gate-meter-fill--danger {
+  background-color: var(--danger);
+}
+
+.gate-note {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 8px 0 0;
+  line-height: 1.45;
+}
+
+.constraints-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.constraints-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.constraints-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.constraints-list strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Row 3: 6+6 Analytical Matrix & Dispatches Deck */
+.cockpit-grid-6-6 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+
+.cockpit-key-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.cockpit-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.cockpit-radar-strip {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Swiss Footer */
+.cockpit-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.cockpit-footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .cockpit-bento-8-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 959px) {
+  .cockpit-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cockpit-mobile-bar {
+    display: flex;
+  }
+
+  .cockpit-rail {
+    display: none;
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .cockpit-rail.is-open {
+    display: flex;
+  }
+
+  .cockpit-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cockpit-ledger-cell:nth-child(2) {
+    border-right: 0;
+  }
+
+  .cockpit-ledger-cell:nth-child(1),
+  .cockpit-ledger-cell:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cockpit-grid-6-6 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cockpit-main {
+    padding: 16px 12px 32px;
+  }
+
+  .cockpit-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cockpit-ledger-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cockpit-ledger-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .cockpit-panel-body {
+    padding: 12px;
+  }
 }
