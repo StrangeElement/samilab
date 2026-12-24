@@ -63,8 +63,8 @@ Stage 1 v1 locked all three directions to identical static raster PNG wordmarks 
 - **Scale Adaptability:** Every SVG emblem must remain unmistakable at `16px`/`32px` favicon scale as well as `40–56px` Observatory masthead scale, with zero hardcoded hex values and zero `#FFFFFF`.
 - **Legacy `resources/` PNGs:** Retained in `resources/` as historical brand seed references; no longer mandatory in headers.
 
-### 3.3 Webby-Caliber Craft Doctrine (`.agents/skills/sami-art-direction/SKILL.md`)
-All design and implementation agents must read and follow `.agents/skills/sami-art-direction/SKILL.md`, distilling best practices from **Our World in Data**, **The Pudding**, **NYT Graphics / Rest of World**, **Distill.pub**, and structured design specs (`DESIGN.md` / `getdesign.md`, `designprompts.dev`, `userinterface.wiki`, `dontmakeitugly.com`).
+### 3.3 Webby-Caliber Craft Doctrine (`.agents/skills/sami-art-direction/SKILL.md` + `demolab`)
+All design and implementation agents must read and follow `.agents/skills/sami-art-direction/SKILL.md`, distilling best practices from **Our World in Data**, **The Pudding**, **NYT Graphics / Rest of World**, **Distill.pub**, and structured design specs (`DESIGN.md` / `getdesign.md`, `designprompts.dev`, `userinterface.wiki`, `dontmakeitugly.com`). Pair it with the `demolab` plugin skills **`gemini-frontend-design`** (for Gemini 4 frontend polish) and **`research-visuals`** (HTML/SVG subtractive chart/diagram mode; zero generative images on quantitative plots), with `sami-art-direction` always taking strict precedence on ME/CFS luminance bounds, zero `#FFFFFF`, and zero-build constraints (`nano-banana-parallax` excluded).
 
 ---
 

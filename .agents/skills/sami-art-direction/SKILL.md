@@ -24,6 +24,13 @@ Distilling the core engineering principles verified live across **`DESIGN.md` (`
 3. **Zero Build Step, Zero External Calls:** All production and prototype UIs compile to pure semantic HTML5, CSS custom properties (`var(--*)`), CSS Grid/Flexbox, inline `<svg>`, and lightweight progressive-enhancement vanilla JS. **100% self-hosted OFL `.woff2` fonts** (`design/assets/fonts/`), strictly relative asset paths, zero external font CDNs, zero trackers, zero Gravatars.
 4. **Truth Over Decoration:** Every number, chart bar, ratio, and annotation must trace directly to a verified primary source (`DOI`, `PMID`, `PMCID`, `NCT` registry, live official API, or reproducible Python script against `data/solvingmecfs.org/`). Never invent placeholder KPIs or compute statistics mentally.
 
+### 1.1 Companion Plugin Skills & Precedence (`google-gemini/demolab`)
+When the `demolab` Antigravity plugin is installed on the NAS (`sami-dev`), combine its skills intentionally under strict precedence:
+- **Use `gemini-frontend-design`** alongside this skill during Stage 2 prototypes, WordPress theme crafting, MediaWiki skinning, and Library UI work to maximize Gemini 4 layout, typographic, and visual polish.
+- **Use `research-visuals`** (paired with `deep-research`) for subtractive HTML/SVG charts and editorial scientific illustrations (`impact-media`, dossiers) — keeping quantitative charts 100% data-driven SVG/HTML (never generative raster images for data plots or code-driven videos).
+- **Precedence Rule:** `sami-art-direction` ALWAYS overrides generic `demolab` defaults on ME/CFS luminance bounds (`74–82%` / `<=85%` Light, `16–25%` Dark, strictly zero `#FFFFFF`), WCAG AAA prose / AA UI, zero build step (`npm`/Tailwind forbidden), and zero external font/asset CDNs.
+- **Do NOT use `nano-banana-parallax` on `samilab`:** heavy scroll-driven 2.5D parallax and Node.js/sharp pipelines violate ME/CFS vestibular/photophobia ergonomics and our zero-build stack.
+
 ---
 
 ## 2. Narrative Composition & Fractal Information Architecture
