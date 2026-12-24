@@ -177,9 +177,15 @@
 5. **Chantier 1.4 — Stratégie Média & Recherche élargie :** Déploiement progressif de la production d'infographies, d'articles de synthèse et de vidéos.
 
 ## **D. Standards des modèles & outils spécialisés (Phase 1)**
+- **Skills Antigravity (`google-gemini/demolab` + skills projet) :**
+  - `deep-research` : recherche multi-agents parallèle avec vérification de sources primaires et rapports cités (revues d'études, synthèses Wiki, connexions manquées).
+  - `research-visuals` : infographies et schémas scientifiques HTML/SVG soustractifs (compagnon de `deep-research` ; zéro image générative sur les données quantitatives ou nos vidéos 100 % code).
+  - `gemini-frontend-design` : utilisé dès maintenant pour `/design/` et les frontends en appoint de `.agents/skills/sami-art-direction/SKILL.md` (qui garde la priorité absolue sur l'accessibilité EM/SFC, l'enveloppe de luminance, zéro `#FFFFFF` et zéro étape de build `npm`).
+  - `nano-banana-parallax` : **exclu** pour `samilab` (incompatible avec les contraintes vestibulaires/photophobie EM/SFC et la pile sans build).
+- **Audit critique externe & patron Étape 2 (`research.google/deepreview/`) :** utiliser **Google Deep Review** en Phase 1 pour pré-auditer les revues critiques ou dossiers Voie 2 avant validation humaine, et réutiliser son patron d'architecture (*segmentation logique + revue parallèle avec contexte global + gravité `Critical`/`Major`/`Minor`*) dans le pipeline d'évaluation Étape 2 de la Librairie.
 - **Biologie / biochimie & articles complets :** Gemini Pro (contexte long) + Claude Opus (critique méthodologique).
 - **Argumentation, rhétorique & logique :** modèles de raisonnement (série `o` / DeepSeek R1).
 - **Analyse statistique :** génération et exécution obligatoire de scripts Python (`scipy`, `statsmodels`) — jamais de calcul statistique « de tête » par un LLM.
-- **Infographies scientifiques :** générées par code (SVG / HTML-CSS / Matplotlib / D3), palette Édition Pâle (`#EAEEF3`).
+- **Infographies scientifiques :** générées par code (SVG / HTML-CSS / Matplotlib / D3) dans l'enveloppe de luminance basse photophobie (`sami-art-direction`), appuyées par `research-visuals`.
 - **Vidéos (Mois 2+) :** 100 % par code (zéro B-roll génératif) ; choisir le meilleur outil sur la courbe des rendements marginaux selon la scène (Manim, Remotion, SVG/D3 animé, ou shaders/ray-tracing GPU 60 fps proche du « métal » quand la 3D réaliste apporte un vrai gain).
 - **Veille & vérification API / essais cliniques :** Perplexity Sonar ou recherche web vérifiée.

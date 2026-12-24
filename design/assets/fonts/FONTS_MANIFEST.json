@@ -1,0 +1,136 @@
+{
+  "inter": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "inter-latin-400-normal.woff2",
+        "bytes": 23692
+      },
+      {
+        "file": "inter-latin-500-normal.woff2",
+        "bytes": 24368
+      },
+      {
+        "file": "inter-latin-600-normal.woff2",
+        "bytes": 24304
+      },
+      {
+        "file": "inter-latin-700-normal.woff2",
+        "bytes": 24352
+      }
+    ]
+  },
+  "source-serif-4": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "source-serif-4-latin-400-normal.woff2",
+        "bytes": 20044
+      },
+      {
+        "file": "source-serif-4-latin-600-normal.woff2",
+        "bytes": 21484
+      },
+      {
+        "file": "source-serif-4-latin-700-normal.woff2",
+        "bytes": 21780
+      },
+      {
+        "file": "source-serif-4-latin-400-italic.woff2",
+        "bytes": 20132
+      }
+    ]
+  },
+  "ibm-plex-sans": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "ibm-plex-sans-latin-400-normal.woff2",
+        "bytes": 19156
+      },
+      {
+        "file": "ibm-plex-sans-latin-500-normal.woff2",
+        "bytes": 20064
+      },
+      {
+        "file": "ibm-plex-sans-latin-600-normal.woff2",
+        "bytes": 20356
+      },
+      {
+        "file": "ibm-plex-sans-latin-700-normal.woff2",
+        "bytes": 19440
+      }
+    ]
+  },
+  "ibm-plex-mono": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "ibm-plex-mono-latin-400-normal.woff2",
+        "bytes": 14812
+      },
+      {
+        "file": "ibm-plex-mono-latin-500-normal.woff2",
+        "bytes": 14988
+      },
+      {
+        "file": "ibm-plex-mono-latin-600-normal.woff2",
+        "bytes": 15704
+      }
+    ]
+  },
+  "newsreader": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "newsreader-latin-400-normal.woff2",
+        "bytes": 22488
+      },
+      {
+        "file": "newsreader-latin-500-normal.woff2",
+        "bytes": 23780
+      },
+      {
+        "file": "newsreader-latin-600-normal.woff2",
+        "bytes": 23848
+      },
+      {
+        "file": "newsreader-latin-400-italic.woff2",
+        "bytes": 24412
+      }
+    ]
+  },
+  "atkinson-hyperlegible": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "atkinson-hyperlegible-latin-400-normal.woff2",
+        "bytes": 17184
+      },
+      {
+        "file": "atkinson-hyperlegible-latin-700-normal.woff2",
+        "bytes": 17616
+      }
+    ]
+  },
+  "jetbrains-mono": {
+    "version": "5.1.1",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "file": "jetbrains-mono-latin-400-normal.woff2",
+        "bytes": 21168
+      },
+      {
+        "file": "jetbrains-mono-latin-500-normal.woff2",
+        "bytes": 21832
+      }
+    ]
+  }
+}

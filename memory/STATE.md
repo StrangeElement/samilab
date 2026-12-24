@@ -1,7 +1,14 @@
 # ÉTAT ACTIF DU PROJET SAMI (STATE.md)
-*Dernière mise à jour : 2026-12-15*
+*Dernière mise à jour : 2026-12-23*
 
 ## 1. Focus immédiat (Phase 0 — Mode parallèle & exploratoire, ~10 min/jour)
+- **Pilote #2 — Étape 1 v2 (`/design/`) : TERMINÉE, VÉRIFIÉE & FUSIONNÉE DANS `main` (2026-12-23) — PRÊTE POUR NOUVEAU CHAT `design-stage-2`**
+  - Exécuté sur `feat/design-stage-1` puis fusionné proprement dans `main` (zéro `design/tokens/samilab-tokens.css` encore — réservé Étape 2) :
+    - **Recherche économique primaire additionnelle vérifiée via Europe PMC OA XML (`design/mecfs-macro-brief.md`, 31 sources primaires) :** EUROMENE `Pheby et al. 2020` (`PMID: 32272608`, ~40 Md€/an Europe extrapolé UK), Australie `Close et al. 2020` (`PMID: 32974259`, AUD $14,5 Md/an dont 70 % perte de revenus & AUD $858M dépenses publiques santé) et Allemagne `Gandjour 2024` (`PMID: 39024303`, €2,6 Md valeur sociétale / €676M R&D publique optimale pour 1 médicament = 56× le budget annuel NIH EM/SFC).
+    - **3 architectures d'Observatoire radicalement distinctes sur `http://design.test`** (Options A, B, C dans l'enveloppe de luminance resserrée, `scripts/qa_design_stage1.py` `5/5 PASS`, QA visuelle Chrome 159 headless CDP Pass 2 = `0` défaut sur `16/16` captures & `4/4` suites interactives).
+    - **Intégration `google-gemini/demolab` + Google Deep Review** consignée dans `.agents/skills/sami-art-direction/SKILL.md` (§1.1), `design/BRIEF.md` (§3.3) et `memory/ROADMAP.md` (§6.D).
+    - **Gouvernance & Mémoire agent ajoutées sur `main` :** règle proactive de déblocage à fort levier (`AGENTS.md` §0), tableau de bord structuré inter-agents `memory/BOARD.jsonl` + `scripts/board.py` (incluant l'architecture validée **PostgreSQL + `pgvector` local NAS → pont staging/prod atomique vers WHC Pro MariaDB 10.11 Scope A** + cron de backup chiffré hors-web, et les orientations design pour `design-stage-2` : réduction à 1 design consolidé avec `demolab`, passe DA pure *Brand Book* & visuels Nano Banana, logo image cœur haute résolution, ton sobre anti-hype, glossaire acronymes, retrait emphase « 60 fps »).
+
 - **Pilote #1 — Architecture d'information (IA) & Modèle de données Librairie (`feat/ia-sprint-1`) : VERROUILLÉ APRÈS `/grill-me` (2026-12-15) — COMMITÉ SUR `feat/ia-sprint-1`**
   - Exécuté et commité sur la branche locale isolée `feat/ia-sprint-1` (issue de `main` à `e1b6f61`, prêt pour fusion via le chat de stratégie ; aucun push effectué).
   - **9 livrables produits, enrichis post-`/grill-me` et vérifiés :**
@@ -17,9 +24,10 @@
   - Arbitrages verrouillés dans `memory/ROADMAP.md`, `AGENTS.md`, `README.md` et `design/BRIEF.md` (v2).
   - Durcissement sécurité & correctifs `tools/watch/` appliqués et committés sur `main`.
 
-- **Prochain jalon prêt à ouvrir après commit/merge de `feat/ia-sprint-1` :**
-  - **Pilote #2 — Chantier `/design/` :** 2 étapes, 3 directions visuelles (**Option C laissée libre à l'équipe `/design/`** pour maximiser le contraste créatif tout en respectant zéro `#FFFFFF` et photophobie), vhost local `http://design.test`, guidé par `design/BRIEF.md` (v2), les logos `resources/` et les contrats IA verrouillés dans `docs/ia-*.md`.
-  - **Chantier 0.2 (`wp-plugins/sami-governance/`) & Cron d'ingestion douce (NAS) :** prêts à s'appuyer sur `docs/ia-blog.md` et `library/schema/001_init.sql`.
+- **Prochain jalon immédiat (nouveau chat propre `design-stage-2`) :**
+  - **Pilote #2 — Étape 2 (`design-stage-2` à partir de `main`) :** consolider Options A, B et C en **un seul design unifié** appuyé par `demolab` (`gemini-frontend-design` / `research-visuals`), mener la passe purement DA (*Brand Book*, logo haute définition, infographies multi-dimensionnelles via Nano Banana), verrouiller `design/tokens/samilab-tokens.css` et produire les prototypes statiques **Observatory**, **Librairie** et **Wiki**.
+  - **Chantier Librairie (PostgreSQL + `pgvector` NAS → WHC Pro staging/prod MariaDB 10.11 Scope A) & Cron backup chiffré :** consignés dans `memory/BOARD.jsonl` (`BRD-2026-001`, `BRD-2026-002`).
+  - **Chantier 0.2 (`wp-plugins/sami-governance/`) & Cron d'ingestion douce (NAS) :** prêts à s'appuyer sur `docs/ia-blog.md` (Observatory) et `library/schema/001_init.sql`.
 
 - **Chantier actif (chat dédié) : Veille stratégique quotidienne (`tools/watch/` + automation `Sami Daily Strategic Watch`)**
   - Socle Python 3 + SQLite 3 (WAL + FTS5) + cache 3 couches opérationnel sur `wordpress.test`.
@@ -37,7 +45,8 @@
   - Thème temporaire sur `wordpress.test`. Ne constitue pas une référence pour le chantier `/design/`.
 
 ## 2. Checkpoints en attente d'approbation humaine
-- **Fusion `feat/ia-sprint-1` -> `main` (chat de stratégie) :** les 8 arbitrages `/grill-me` sont verrouillés et commités sur `feat/ia-sprint-1`, prêt pour fusion sur `main` puis ouverture de Pilote #2 (`/design/`).
+- **Pilote #2 — Étape 2 (`design-stage-2`) :** Stage 1 v2 fusionné dans `main` ; prêt à ouvrir un nouveau chat propre pour la fusion A/B/C en un seul design (`demolab`) + Brand Book Nano Banana.
+- **Fusion `feat/ia-sprint-1` -> `main` (chat de stratégie) :** les 8 arbitrages `/grill-me` sont verrouillés et commités sur `feat/ia-sprint-1`, prêt pour fusion sur `main`.
 
 ## 3. Points ouverts (non urgents — au moment opportun)
 - **Vhost `http://ia.test` (NAS `sudo`) :** commande Apache2 prête à exécuter fournie dans `ia/index.html` et le résumé de checkpoint.

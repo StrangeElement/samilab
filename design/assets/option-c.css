@@ -1,0 +1,638 @@
+/* ==========================================================================
+   samilab Observatory — Option C: The Investigative Broadsheet & Dossier Deck
+   Lineage: NYT Graphics x Rest of World x Atkinson Hyperlegible Press
+   Palette: Sage Eucalyptus (78.2% L) / Lifted Spruce (19.4% L, alt 16.5% L)
+   Typography: Newsreader (400/400i/500/600) + Atkinson Hyperlegible (400/700)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #C3CCC6;
+  --surface: #D0D9D3;
+  --surface-alt: #B7C2BB;
+  --border: #97A49C;
+  --border-strong: #47574E;
+  --focus-ring: #0B4F41;
+  --text: #121A16;
+  --text-secondary: #25332C;
+  --muted: #384940;
+  --link: #144272;
+  --accent: #0B4F41;
+  --accent-alt: #16522C;
+  --warn: #643E04;
+  --danger: #7E1D25;
+  --chart-1: #7E1D25;
+  --chart-2: #0B4F41;
+  --chart-3: #144272;
+  --chart-muted: #4C5D54;
+  --badge-bg: #AFC4BC;
+  --badge-text: #08382D;
+  --badge-blue-bg: #AFC0D1;
+  --badge-blue-text: #0E345C;
+  --badge-warn-bg: #CEC3AC;
+  --badge-warn-text: #523202;
+  --badge-danger-bg: #D0B6B8;
+  --badge-danger-text: #66131A;
+  --btn-primary-bg: #143D33;
+  --btn-primary-text: #D7E0DA;
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --body-size: 1.03125rem;
+  --body-leading: 1.66;
+  --measure: 62ch;
+  --radius: 3px;
+  --radius-sm: 2px;
+}
+
+[data-theme="dark"] {
+  --bg: #2B3835;
+  --surface: #344440;
+  --surface-alt: #24302D;
+  --border: #4D625C;
+  --border-strong: #92A8A0;
+  --focus-ring: #7DD9C0;
+  --text: #D6E0DC;
+  --text-secondary: #C1CFC9;
+  --muted: #AABBB4;
+  --link: #91C6F7;
+  --accent: #7DD9C0;
+  --accent-alt: #88DA9F;
+  --warn: #EEBD73;
+  --danger: #F6A29C;
+  --chart-1: #F6A29C;
+  --chart-2: #7DD9C0;
+  --chart-3: #91C6F7;
+  --chart-muted: #99AEA7;
+  --badge-bg: #1D443A;
+  --badge-text: #A0E8D4;
+  --badge-blue-bg: #203D57;
+  --badge-blue-text: #ABD4F8;
+  --badge-warn-bg: #4A3C21;
+  --badge-warn-text: #F2CA88;
+  --badge-danger-bg: #54292B;
+  --badge-danger-text: #F8B3AF;
+  --btn-primary-bg: #7DD9C0;
+  --btn-primary-text: #14211D;
+}
+
+/* Strictly enforce Atkinson Hyperlegible bundled weights (400 / 700 only) */
+.sheet-body button,
+.sheet-body strong,
+.sheet-body summary {
+  font-weight: 700;
+}
+
+.sheet-body .sami-btn,
+.sheet-body .ctrl-btn,
+.sheet-body .sami-tab-btn,
+.sheet-body .sami-action-btn {
+  font-weight: 700;
+}
+
+.sheet-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Double-Rule Broadsheet Masthead */
+.sheet-masthead {
+  background-color: var(--bg);
+}
+
+.sheet-meta-strip {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-alt);
+}
+
+.sheet-meta-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 8px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.sheet-pillar-bracket {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-pillar-bracket a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sheet-pillar-bracket a:hover,
+.sheet-pillar-bracket a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.sheet-masthead-main {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 16px 24px;
+  border-top: 2px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.sheet-edition-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sheet-edition-stamp--right {
+  text-align: right;
+}
+
+.sheet-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.sheet-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.sheet-wordmark-ital {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+.sheet-masthead-rule {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 24px;
+}
+
+.sheet-masthead-rule::after {
+  content: "";
+  display: block;
+  height: 3px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* Main Broadsheet Canvas */
+.sheet-main {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 20px 24px 56px;
+}
+
+/* Above-the-Fold 7 + 5 Asymmetric Broadsheet Front Page */
+.sheet-frontpage {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  padding-bottom: 36px;
+  border-bottom: 2px solid var(--border-strong);
+  align-items: start;
+}
+
+.sheet-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--danger);
+  margin: 0 0 10px;
+}
+
+.sheet-frontpage h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.8vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0 0 16px;
+}
+
+.sheet-frontpage h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--danger);
+}
+
+.sheet-lead {
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  max-width: var(--measure);
+}
+
+/* 3-Column Executive Fact Strip */
+.sheet-fact-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  margin-bottom: 20px;
+}
+
+.sheet-fact-col {
+  padding: 12px 14px;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+
+.sheet-fact-col:last-child {
+  border-right: 0;
+}
+
+.sheet-fact-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--danger);
+  margin-bottom: 4px;
+}
+
+.sheet-fact-val--accent {
+  color: var(--accent);
+}
+
+.sheet-fact-desc {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Front-Page Feature Chart Frame */
+.sheet-plate {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0;
+}
+
+.sheet-plate-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.sheet-plate-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.sheet-plate-sub {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+.sheet-plate-source {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Right Briefing Plate: [IN 30 SECONDS · 5 MYTHS DEMOLISHED] */
+.sheet-briefing-plate {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.sheet-briefing-head {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--danger);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.sheet-myth-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.sheet-myth-item {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-myth-item:first-child {
+  padding-top: 0;
+}
+
+.sheet-myth-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sheet-myth-q {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sheet-bracket {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sheet-myth-q strong {
+  font-size: 0.96875rem;
+  color: var(--text);
+}
+
+.sheet-myth-a {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+.sheet-briefing-cta {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+
+/* Section 2: Six Fractal Dossier Briefing Plates (3x2 Grid) */
+.sheet-section {
+  padding-block: 44px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.sheet-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.sheet-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 6px 0 0;
+}
+
+.sheet-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sheet-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sheet-dossier-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: opacity 150ms ease-out, background-color 150ms ease-out;
+}
+
+.sheet-dossier-card.is-dimmed {
+  opacity: 0.38;
+}
+
+.sheet-dossier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.sheet-dossier-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 4px 0 6px;
+  color: var(--text);
+}
+
+.sheet-dossier-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.sheet-dossier-card h3 a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.sheet-dossier-verdict {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.sheet-mini-svg-wrap {
+  padding: 8px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Deep Broadsheet Spreads */
+.sheet-spread-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.sheet-spread-7-5 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sheet-key-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.sheet-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.sheet-ops-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Broadsheet Colophon Footer */
+.sheet-footer {
+  background-color: var(--surface-alt);
+  border-top: 2px solid var(--border-strong);
+  padding: 28px 24px 40px;
+}
+
+.sheet-footer-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.sheet-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .sheet-frontpage,
+  .sheet-spread-2col,
+  .sheet-spread-7-5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sheet-masthead-main {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .sheet-edition-stamp--right {
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .sheet-meta-inner,
+  .sheet-masthead-main,
+  .sheet-masthead-rule,
+  .sheet-main,
+  .sheet-footer {
+    padding-inline: 14px;
+  }
+
+  .sheet-fact-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet-fact-col {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-fact-col:last-child {
+    border-bottom: 0;
+  }
+
+  .sheet-dossier-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet-plate,
+  .sheet-briefing-plate {
+    padding: 14px;
+  }
+}

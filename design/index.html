@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-scale="normal" data-direction="a" data-viewport="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>samilab Observatory — Stage 1 v2 Architectural &amp; Visual Comparator</title>
+  <meta name="description" content="Stage 1 v2 interactive comparator for three radically distinct samilab Observatory directions: Scrolled Evidence Atlas (Option A), Live Telemetry Cockpit (Option B), and Investigative Broadsheet &amp; Dossier Deck (Option C).">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logos/samilab-favicon-light-32.png" data-favicon="light-32">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/logos/samilab-favicon-light-16.png" data-favicon="light-16">
+  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-dark-32.png" data-favicon="dark-32">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var params = new URLSearchParams(window.location.search);
+      var hashMatch = window.location.hash.match(/dir=(a|b|c|split)/);
+      var storedTheme = null;
+      var storedScale = null;
+      var storedDir = null;
+      try {
+        storedTheme = localStorage.getItem("sami-design-theme");
+        storedScale = localStorage.getItem("sami-design-scale");
+        storedDir = localStorage.getItem("sami-design-dir");
+      } catch (e) {}
+
+      var qTheme = params.get("theme");
+      var theme = (qTheme === "light" || qTheme === "dark")
+        ? qTheme
+        : (storedTheme === "light" || storedTheme === "dark")
+          ? storedTheme
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+      var qScale = params.get("scale");
+      var scale = (qScale === "normal" || qScale === "large")
+        ? qScale
+        : (storedScale === "normal" || storedScale === "large")
+          ? storedScale
+          : "normal";
+
+      var qDir = params.get("dir") || (hashMatch ? hashMatch[1] : null);
+      var dir = (qDir === "a" || qDir === "b" || qDir === "c" || qDir === "split")
+        ? qDir
+        : (storedDir === "a" || storedDir === "b" || storedDir === "c" || storedDir === "split")
+          ? storedDir
+          : "a";
+
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-scale", scale);
+      root.setAttribute("data-direction", dir);
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/comparator.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body class="comparator-body">
+  <a class="skip-link" href="#comparator-stage">Skip to comparison frames</a>
+
+  <header class="comparator-bar" aria-label="Stage 1 v2 Observatory Comparator Workbench">
+    <div class="comparator-bar-inner">
+      <div class="comparator-brand">
+        <svg class="sami-brand-mark" viewBox="0 0 36 36" width="28" height="28" role="img" aria-label="samilab S-helix-graph emblem">
+          <rect x="1.5" y="1.5" width="33" height="33" rx="4" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.25"/>
+          <path d="M24 8.5C18.5 6.5 11.5 9 11.5 13C11.5 17 24.5 18.5 24.5 22.8C24.5 27 17.5 29.5 12 27.5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 10.5C17.5 13 24.5 11.5 24.5 14.2M11.5 21.8C11.5 24.5 18.5 23 24 25.5" fill="none" stroke="var(--link)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="14" y1="18" x2="22" y2="18" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <circle cx="24" cy="8.5" r="2.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+          <circle cx="18" cy="18" r="2" fill="var(--surface)" stroke="var(--text)" stroke-width="1.4"/>
+          <circle cx="12" cy="27.5" r="2.2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.6"/>
+        </svg>
+        <div class="comparator-brand-text">
+          <strong class="comparator-title">samilab Observatory &middot; Stage 1 v2</strong>
+          <span class="comparator-subtitle">3 Architectures &middot; Tightened Luminance &middot; Verified Primary Data</span>
+        </div>
+      </div>
+
+      <nav class="comparator-tabs" aria-label="Observatory direction selector">
+        <button type="button" class="dir-tab is-active" data-dir-tab="a" aria-pressed="true">A &middot; Scrolled Evidence Atlas</button>
+        <button type="button" class="dir-tab" data-dir-tab="b" aria-pressed="false">B &middot; Live Telemetry Cockpit</button>
+        <button type="button" class="dir-tab" data-dir-tab="c" aria-pressed="false">C &middot; Broadsheet Dossier Deck</button>
+        <button type="button" class="dir-tab" data-dir-tab="split" aria-pressed="false">Split Compare (A | B | C)</button>
+      </nav>
+
+      <div class="comparator-controls">
+        <div class="viewport-group" role="group" aria-label="Viewport width preview">
+          <button type="button" class="viewport-btn is-active" data-viewport-btn="desktop" aria-pressed="true">Desktop 1440px</button>
+          <button type="button" class="viewport-btn" data-viewport-btn="reading" aria-pressed="false">Reading 960px</button>
+          <button type="button" class="viewport-btn" data-viewport-btn="mobile" aria-pressed="false">Mobile 390px</button>
+        </div>
+
+        <div class="comfort-group" role="group" aria-label="Global theme and reading comfort">
+          <button type="button" id="toggle-theme" class="ctrl-btn" aria-pressed="false" title="Toggle Light or Dark mode">Theme: Light</button>
+          <button type="button" id="toggle-scale" class="ctrl-btn" aria-pressed="false" title="Toggle standard or large reading text">Text: A</button>
+        </div>
+
+        <div class="standalone-links" aria-label="Open standalone direction pages">
+          <a href="./option-a.html" class="standalone-link">Open A</a>
+          <a href="./option-b.html" class="standalone-link">Open B</a>
+          <a href="./option-c.html" class="standalone-link">Open C</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="comparator-stage" class="comparator-stage">
+    <section class="comparator-pane is-active" data-pane="a" aria-label="Option A preview — The Scrolled Evidence Atlas">
+      <div class="pane-header">
+        <span class="pane-label"><strong>Option A &middot; The Scrolled Evidence Atlas</strong> (Mineral Slate &middot; Source Serif 4 + Inter &middot; The Pudding &times; OWID Essay)</span>
+        <a href="./option-a.html" class="pane-open-link">Open standalone &rarr;</a>
+      </div>
+      <div class="pane-frame-wrap">
+        <iframe
+          class="comparator-frame"
+          data-embed-frame="a"
+          src="./option-a.html?embed=1"
+          title="Option A — The Scrolled Evidence Atlas"
+          loading="eager"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="comparator-pane" data-pane="b" aria-label="Option B preview — The Live Telemetry Cockpit">
+      <div class="pane-header">
+        <span class="pane-label"><strong>Option B &middot; The Live Telemetry Cockpit</strong> (Warm Limestone / Lifted Graphite &middot; IBM Plex Sans/Mono &middot; OWID Grapher + 256px Rail)</span>
+        <a href="./option-b.html" class="pane-open-link">Open standalone &rarr;</a>
+      </div>
+      <div class="pane-frame-wrap">
+        <iframe
+          class="comparator-frame"
+          data-embed-frame="b"
+          src="./option-b.html?embed=1"
+          title="Option B — The Live Telemetry Cockpit"
+          loading="eager"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="comparator-pane" data-pane="c" aria-label="Option C preview — The Investigative Broadsheet and Dossier Deck">
+      <div class="pane-header">
+        <span class="pane-label"><strong>Option C &middot; The Investigative Broadsheet &amp; Dossier Deck</strong> (Sage Eucalyptus / Lifted Spruce &middot; Newsreader + Atkinson Hyperlegible)</span>
+        <a href="./option-c.html" class="pane-open-link">Open standalone &rarr;</a>
+      </div>
+      <div class="pane-frame-wrap">
+        <iframe
+          class="comparator-frame"
+          data-embed-frame="c"
+          src="./option-c.html?embed=1"
+          title="Option C — The Investigative Broadsheet and Dossier Deck"
+          loading="eager"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

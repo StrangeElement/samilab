@@ -1,0 +1,709 @@
+/* ==========================================================================
+   samilab Observatory — Option A: The Scrolled Evidence Atlas
+   Lineage: The Pudding x Our World in Data Narrative Essay
+   Palette: Mineral Slate (Light 80.0% L / Dark 19.2% L) · Zero Pure White
+   Typography: Source Serif 4 + Inter + JetBrains Mono (100% Local OFL)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #C2CCD6;
+  --surface: #CFD8E1;
+  --surface-alt: #B6C1CD;
+  --border: #95A2B0;
+  --border-strong: #465363;
+  --focus-ring: #103F75;
+  --text: #111722;
+  --text-secondary: #222E3E;
+  --muted: #344356;
+  --link: #103F75;
+  --accent: #0A4E51;
+  --accent-alt: #0C5237;
+  --warn: #663E05;
+  --danger: #7D1B24;
+  --chart-1: #0A4E51;
+  --chart-2: #103F75;
+  --chart-3: #7D1B24;
+  --chart-muted: #4B5A6B;
+  --badge-bg: #AFC2C5;
+  --badge-text: #09383A;
+  --badge-blue-bg: #B0C1D6;
+  --badge-blue-text: #0E3460;
+  --badge-warn-bg: #CFC1A8;
+  --badge-warn-text: #543202;
+  --badge-danger-bg: #D1B5B9;
+  --badge-danger-text: #69131B;
+  --btn-primary-bg: #15324C;
+  --btn-primary-text: #D8E0E9;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --body-size: 1rem;
+  --body-leading: 1.65;
+  --measure: 64ch;
+  --radius: 4px;
+  --radius-sm: 2px;
+}
+
+[data-theme="dark"] {
+  --bg: #272F3B;
+  --surface: #313B49;
+  --surface-alt: #212833;
+  --border: #485468;
+  --border-strong: #8A9AB0;
+  --focus-ring: #8AC2FA;
+  --text: #D4DEE9;
+  --text-secondary: #BDC8D6;
+  --muted: #A3B1C2;
+  --link: #8AC2FA;
+  --accent: #76D4CE;
+  --accent-alt: #7AD4AA;
+  --warn: #EBB96B;
+  --danger: #F59C98;
+  --chart-1: #76D4CE;
+  --chart-2: #8AC2FA;
+  --chart-3: #F59C98;
+  --chart-muted: #92A2B7;
+  --badge-bg: #204347;
+  --badge-text: #9CE5E0;
+  --badge-blue-bg: #213B59;
+  --badge-blue-text: #A9D3FC;
+  --badge-warn-bg: #4A3A1E;
+  --badge-warn-text: #F2CA85;
+  --badge-danger-bg: #52282C;
+  --badge-danger-text: #F8B3B0;
+  --btn-primary-bg: #8AC2FA;
+  --btn-primary-text: #161E29;
+}
+
+/* Single Minimalist Floating Top Bar (64px) */
+.atlas-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-header-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 12px 24px;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.atlas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.atlas-brand-lockup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.atlas-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.atlas-submark {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.atlas-pillar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atlas-pillar-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.atlas-pillar-nav a:hover {
+  color: var(--text);
+  border-bottom-color: var(--border-strong);
+}
+
+.atlas-pillar-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.atlas-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-jump-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--link);
+  text-decoration: none;
+  padding: 6px 8px;
+}
+
+.atlas-jump-link:hover {
+  text-decoration: underline;
+}
+
+/* Main Scrolled Essay Canvas */
+.atlas-main {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 24px 24px 64px;
+}
+
+/* Chapter I — Hero Argument Canvas */
+.atlas-hero {
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.atlas-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 3.6vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0 0 12px;
+  max-width: 28ch;
+}
+
+.atlas-hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--danger);
+}
+
+.atlas-deck {
+  font-size: 1rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+  max-width: 72ch;
+}
+
+/* 4-Stat Hairline Proof Ribbon */
+.atlas-proof-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  background-color: var(--surface-alt);
+}
+
+.atlas-stat-cell {
+  padding: 12px 14px;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+
+.atlas-stat-cell:last-child {
+  border-right: 0;
+}
+
+.atlas-stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.atlas-stat-num--focal {
+  color: var(--danger);
+}
+
+.atlas-stat-num--accent {
+  color: var(--accent);
+}
+
+.atlas-stat-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.atlas-stat-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Visual Plate / Chart Stage */
+.atlas-figure {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 0;
+}
+
+.atlas-figure-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-figure-titles {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.atlas-figure-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.atlas-figure-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.atlas-figure-sub {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.atlas-switch-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.atlas-figure-source {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Sequential Narrative Chapters */
+.atlas-chapter {
+  padding-block: 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-chapter-head {
+  margin-bottom: 24px;
+}
+
+.atlas-chapter-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.atlas-chapter h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 12px;
+  max-width: 30ch;
+}
+
+.atlas-chapter h2 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.atlas-split-5-7 {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.atlas-split-7-5 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.atlas-prose p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  max-width: var(--measure);
+}
+
+.atlas-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.atlas-prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.atlas-callout-ledger {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius);
+}
+
+.atlas-callout-ledger--accent {
+  border-left-color: var(--accent);
+}
+
+.atlas-callout-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.atlas-callout-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.atlas-callout-list li {
+  margin-bottom: 6px;
+}
+
+.atlas-callout-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Legend Key for 5-Grade Atlas Chart */
+.atlas-key-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.atlas-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Six Living Dossiers — Typographic Index */
+.atlas-dossier-index {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.atlas-dossier-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1.8fr) auto;
+  align-items: baseline;
+  gap: 8px 20px;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 140ms ease-out;
+}
+
+.atlas-dossier-row:hover {
+  background-color: var(--surface);
+}
+
+.atlas-dossier-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.atlas-dossier-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.atlas-dossier-title:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.atlas-dossier-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.atlas-dossier-metric {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Layer 2 Dispatches & 3-Depth Specimen Band */
+.atlas-dispatches-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.atlas-dispatch-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.atlas-dispatch-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 12px 0 8px;
+  color: var(--text);
+}
+
+.atlas-dispatch-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.atlas-ops-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.atlas-ops-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-alt);
+  color: var(--link);
+  text-decoration: none;
+}
+
+.atlas-ops-link:hover {
+  background-color: var(--bg);
+  text-decoration: underline;
+}
+
+/* Footer Trust Colophon */
+.atlas-footer {
+  background-color: var(--surface-alt);
+  border-top: 1px solid var(--border-strong);
+  padding: 32px 24px 40px;
+}
+
+.atlas-footer-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.atlas-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.atlas-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.atlas-footer-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.atlas-footer-license {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .atlas-proof-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atlas-stat-cell:nth-child(2) {
+    border-right: 0;
+  }
+
+  .atlas-stat-cell:nth-child(1),
+  .atlas-stat-cell:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .atlas-split-5-7,
+  .atlas-split-7-5,
+  .atlas-dispatches-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .atlas-dossier-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+
+  .atlas-dossier-desc,
+  .atlas-dossier-metric {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .atlas-header-inner {
+    padding: 10px 16px;
+  }
+
+  .atlas-main {
+    padding: 24px 16px 48px;
+  }
+
+  .atlas-proof-ribbon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlas-stat-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .atlas-stat-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .atlas-figure {
+    padding: 16px;
+  }
+
+  .atlas-chapter {
+    padding-block: 36px;
+  }
+
+  .atlas-footer {
+    padding: 24px 16px 32px;
+  }
+}

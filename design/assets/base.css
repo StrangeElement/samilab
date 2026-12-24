@@ -1,0 +1,546 @@
+/* ==========================================================================
+   samilab Observatory — Stage 1 v2 Shared Accessibility & Craft Foundation
+   Zero build step · Zero pure white · Tightened Luminance Envelope
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #C2CCD6;
+  --surface: #CFD8E1;
+  --surface-alt: #B6C1CD;
+  --border: #95A2B0;
+  --border-strong: #465363;
+  --focus-ring: #103F75;
+  --text: #111722;
+  --text-secondary: #222E3E;
+  --muted: #344356;
+  --link: #103F75;
+  --accent: #0A4E51;
+  --accent-alt: #0C5237;
+  --warn: #663E05;
+  --danger: #7D1B24;
+  --chart-1: #0A4E51;
+  --chart-2: #103F75;
+  --chart-3: #7D1B24;
+  --chart-muted: #4B5A6B;
+  --badge-bg: #AFC2C5;
+  --badge-text: #09383A;
+  --badge-blue-bg: #B0C1D6;
+  --badge-blue-text: #0E3460;
+  --badge-warn-bg: #CFC1A8;
+  --badge-warn-text: #543202;
+  --badge-danger-bg: #D1B5B9;
+  --badge-danger-text: #69131B;
+  --btn-primary-bg: #15324C;
+  --btn-primary-text: #D8E0E9;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --body-size: 1rem;
+  --body-leading: 1.64;
+  --measure: 64ch;
+  --radius: 4px;
+  --radius-sm: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #272F3B;
+  --surface: #313B49;
+  --surface-alt: #212833;
+  --border: #485468;
+  --border-strong: #8A9AB0;
+  --focus-ring: #8AC2FA;
+  --text: #D4DEE9;
+  --text-secondary: #BDC8D6;
+  --muted: #A3B1C2;
+  --link: #8AC2FA;
+  --accent: #76D4CE;
+  --accent-alt: #7AD4AA;
+  --warn: #EBB96B;
+  --danger: #F59C98;
+  --chart-1: #76D4CE;
+  --chart-2: #8AC2FA;
+  --chart-3: #F59C98;
+  --chart-muted: #92A2B7;
+  --badge-bg: #204347;
+  --badge-text: #9CE5E0;
+  --badge-blue-bg: #213B59;
+  --badge-blue-text: #A9D3FC;
+  --badge-warn-bg: #4A3A1E;
+  --badge-warn-text: #F2CA85;
+  --badge-danger-bg: #52282C;
+  --badge-danger-text: #F8B3B0;
+  --btn-primary-bg: #8AC2FA;
+  --btn-primary-text: #161E29;
+}
+
+/* Global Typography & Anti-Faux-Weight Hygiene */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-scale="large"] {
+  font-size: 18.4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--surface-alt);
+  color: var(--text);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+/* Accessibility Helpers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 12px 16px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Embed Hygiene Inside Comparator Iframes */
+html[data-embed="1"] .sami-standalone-only {
+  display: none !important;
+}
+
+/* Tabular Numbers & Monospace Precision */
+.tabular-nums,
+table,
+th,
+td,
+.sami-mono,
+.sami-badge,
+.sami-chart-svg text,
+.sami-stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-mono {
+  font-family: var(--font-mono);
+}
+
+/* Liberated Inline SVG Brand Marks */
+.sami-brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Core Button Primitives (120-160ms transitions, 36px+ touch target) */
+.sami-btn,
+.ctrl-btn,
+.sami-tab-btn,
+.sami-action-btn,
+.sami-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.sami-btn:hover,
+.ctrl-btn:hover,
+.sami-tab-btn:hover,
+.sami-action-btn:hover,
+.sami-preset-btn:hover {
+  background-color: var(--surface-alt);
+}
+
+.sami-btn[aria-pressed="true"],
+.ctrl-btn[aria-pressed="true"],
+.sami-tab-btn[aria-selected="true"],
+.sami-tab-btn.is-active,
+.sami-preset-btn[aria-pressed="true"],
+.sami-preset-btn.is-active,
+.sami-btn--primary,
+.sami-action-btn--primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+
+.sami-btn--primary:hover,
+.sami-action-btn--primary:hover {
+  background-color: var(--btn-primary-bg);
+  opacity: 0.92;
+}
+
+.sami-action-btn--danger {
+  background-color: var(--badge-danger-bg);
+  color: var(--badge-danger-text);
+  border-color: var(--danger);
+}
+
+/* Semantic Provenance Badges */
+.sami-badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sami-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--border);
+}
+
+.sami-badge--teal {
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+.sami-badge--blue {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.sami-badge--warn {
+  background-color: var(--badge-warn-bg);
+  color: var(--badge-warn-text);
+}
+
+.sami-badge--danger {
+  background-color: var(--badge-danger-bg);
+  color: var(--badge-danger-text);
+}
+
+.sami-badge--neutral {
+  background-color: var(--surface-alt);
+  color: var(--text-secondary);
+}
+
+/* Inline SVG Charts */
+.sami-chart-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sami-switch-panel[hidden] {
+  display: none;
+}
+
+/* Layer 3 Collapsible Deep-Dive (<details class="sami-depth-3">) */
+.sami-depth-3 {
+  min-width: 0;
+  max-width: 100%;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 16px;
+}
+
+.sami-depth-3 > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.sami-depth-3 > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sami-depth-3 > summary::after {
+  content: "+ Data & Sources";
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--link);
+  flex-shrink: 0;
+}
+
+.sami-depth-3[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.sami-depth-3[open] > summary::after {
+  content: "− Hide";
+}
+
+.sami-depth-3-body {
+  padding: 16px;
+  background-color: var(--surface);
+}
+
+/* Responsive Scrollable Tables (Zero Mobile Page Overflow) */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.sami-data-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+  background-color: var(--surface);
+}
+
+.sami-data-table th,
+.sami-data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.sami-data-table th {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sami-data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sami-data-table tr.is-focal td {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sami-data-table .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.sami-table-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+/* Private Editor-Only Governance Dock (6 Locked Actions) */
+.sami-editor-dock {
+  border: 1px dashed var(--border-strong);
+  background-color: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.sami-editor-dock-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.sami-editor-dock-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sami-editor-dock-body[hidden] {
+  display: none;
+}
+
+.sami-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sami-editor-log {
+  margin: 0;
+  padding: 8px 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Verdict Card Primitive (Layer 1 15-Second Signal) */
+.sami-verdict-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.sami-verdict-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.sami-verdict-chips li {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Mobile 390px Safeguards */
+@media (max-width: 600px) {
+  .sami-depth-3 > summary {
+    padding: 12px;
+  }
+
+  .sami-depth-3-body {
+    padding: 12px;
+  }
+}

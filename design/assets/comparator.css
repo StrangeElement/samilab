@@ -1,0 +1,314 @@
+/* ==========================================================================
+   samilab /design/ Stage 1 v2 — Observatory Comparator Workbench Stylesheet
+   Tightened Luminance Envelope · Zero Pure White · WCAG AAA Prose / AA UI
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #C2CCD6;
+  --surface: #CFD8E1;
+  --surface-alt: #B6C1CD;
+  --border: #95A2B0;
+  --border-strong: #465363;
+  --focus-ring: #103F75;
+  --text: #111722;
+  --text-secondary: #222E3E;
+  --muted: #344356;
+  --link: #103F75;
+  --accent: #0A4E51;
+  --accent-alt: #0C5237;
+  --warn: #663E05;
+  --danger: #7D1B24;
+  --chart-1: #0A4E51;
+  --chart-2: #103F75;
+  --chart-3: #7D1B24;
+  --chart-muted: #4B5A6B;
+  --badge-bg: #AFC2C5;
+  --badge-text: #09383A;
+  --badge-blue-bg: #B0C1D6;
+  --badge-blue-text: #0E3460;
+  --badge-warn-bg: #CFC1A8;
+  --badge-warn-text: #543202;
+  --badge-danger-bg: #D1B5B9;
+  --badge-danger-text: #69131B;
+  --btn-primary-bg: #15324C;
+  --btn-primary-text: #D8E0E9;
+}
+
+[data-theme="dark"] {
+  --bg: #272F3B;
+  --surface: #313B49;
+  --surface-alt: #212833;
+  --border: #485468;
+  --border-strong: #8A9AB0;
+  --focus-ring: #8AC2FA;
+  --text: #D4DEE9;
+  --text-secondary: #BDC8D6;
+  --muted: #A3B1C2;
+  --link: #8AC2FA;
+  --accent: #76D4CE;
+  --accent-alt: #7AD4AA;
+  --warn: #EBB96B;
+  --danger: #F59C98;
+  --chart-1: #76D4CE;
+  --chart-2: #8AC2FA;
+  --chart-3: #F59C98;
+  --chart-muted: #92A2B7;
+  --badge-bg: #204347;
+  --badge-text: #9CE5E0;
+  --badge-blue-bg: #213B59;
+  --badge-blue-text: #A9D3FC;
+  --badge-warn-bg: #4A3A1E;
+  --badge-warn-text: #F2CA85;
+  --badge-danger-bg: #52282C;
+  --badge-danger-text: #F8B3B0;
+  --btn-primary-bg: #8AC2FA;
+  --btn-primary-text: #161E29;
+}
+
+body.comparator-body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+/* Sticky Comparator Workbench Bar */
+.comparator-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 8px 16px;
+}
+
+.comparator-bar-inner {
+  max-width: 1760px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.comparator-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comparator-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.comparator-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.comparator-subtitle {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.comparator-tabs,
+.comparator-controls,
+.viewport-group,
+.comfort-group,
+.standalone-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dir-tab,
+.viewport-btn,
+.comparator-bar .ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease-out;
+}
+
+.dir-tab:hover,
+.viewport-btn:hover,
+.comparator-bar .ctrl-btn:hover {
+  background-color: var(--bg);
+}
+
+.dir-tab[aria-pressed="true"],
+.dir-tab[aria-selected="true"],
+.dir-tab.is-active,
+.viewport-btn[aria-pressed="true"],
+.viewport-btn.is-active,
+.comparator-bar .ctrl-btn[aria-pressed="true"],
+.comparator-bar .ctrl-btn.is-active {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+
+.standalone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--link);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.standalone-link:hover {
+  background-color: var(--surface-alt);
+  text-decoration: underline;
+}
+
+/* Comparator Stage & Isolated Iframes */
+.comparator-stage {
+  padding: 12px 16px 20px;
+  max-width: 1760px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comparator-pane {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+html[data-direction="a"] .comparator-pane[data-pane="a"],
+html[data-direction="b"] .comparator-pane[data-pane="b"],
+html[data-direction="c"] .comparator-pane[data-pane="c"] {
+  display: flex;
+}
+
+/* Viewport Sizing in Single Direction View */
+html[data-viewport="desktop"] .comparator-pane {
+  width: 100%;
+}
+
+html[data-viewport="reading"] .comparator-pane {
+  width: min(960px, 100%);
+}
+
+html[data-viewport="mobile"] .comparator-pane {
+  width: min(390px, 100%);
+}
+
+.pane-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.pane-label {
+  color: var(--text);
+}
+
+.pane-open-link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.pane-open-link:hover {
+  text-decoration: underline;
+}
+
+.pane-frame-wrap {
+  width: 100%;
+}
+
+.comparator-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background-color: var(--bg);
+  height: calc(100vh - 112px);
+  min-height: 700px;
+}
+
+html[data-viewport="mobile"] .comparator-frame {
+  height: 844px;
+  min-height: 844px;
+}
+
+/* Split Compare Mode (A | B | C Side-by-Side) */
+html[data-direction="split"] .comparator-stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+html[data-direction="split"] .comparator-pane {
+  display: flex;
+  width: 100%;
+}
+
+html[data-direction="split"] .comparator-frame {
+  height: calc(100vh - 116px);
+  min-height: 700px;
+}
+
+html[data-direction="split"] .viewport-group {
+  opacity: 0.55;
+}
+
+@media (max-width: 1279px) {
+  html[data-direction="split"] .comparator-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .comparator-bar {
+    padding: 8px 12px;
+  }
+
+  .comparator-stage {
+    padding: 8px;
+  }
+}
