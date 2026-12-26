@@ -20,6 +20,8 @@ library/static_cache/*.html
 library/exports/*.csv
 library/exports/*.json
 library/exports/*.sqlite
+design/data/curation-state.json
+design/data/curation-state.json.tmp.*
 
 # OS & Editor Files
 .DS_Store

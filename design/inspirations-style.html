@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-scale="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Inspirations — samilab Design Stage 2</title>
+  <meta name="description" content="Interactive visual style, artistic craft, and catchy data-storytelling inspiration curation board for samilab Stage 2.">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/logos/samilab-favicon-hd-64.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-hd-dark-64.png">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      var t = null, s = null;
+      try { t = localStorage.getItem("sami-design-theme"); s = localStorage.getItem("sami-design-scale"); } catch (e) {}
+      r.setAttribute("data-theme", (t === "light" || t === "dark") ? t : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      r.setAttribute("data-scale", (s === "normal" || s === "large") ? s : "normal");
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/stage2.css">
+  <script src="./assets/stage2-curation.js" defer></script>
+</head>
+<body data-board="style">
+  <a class="skip-link" href="#main-content">Skip to style inspirations</a>
+
+  <header class="s2-header" aria-label="Stage 2 workspace navigation">
+    <div class="s2-header-inner">
+      <a class="s2-brand" href="./index.html">
+        <img class="s2-brand-emblem s2-brand-emblem-light" src="./assets/logos/samilab-emblem-light-128.png" alt="samilab emblem" width="34" height="34">
+        <img class="s2-brand-emblem s2-brand-emblem-dark" src="./assets/logos/samilab-emblem-dark-128.png" alt="samilab emblem" width="34" height="34">
+        <span>sami<span class="s2-brand-accent">lab</span><span class="s2-brand-tag">Stage 2</span></span>
+      </a>
+
+      <nav class="s2-nav" aria-label="Design Stage 2 pages">
+        <a href="./index.html">Main Mockups</a>
+        <a href="./inspirations-style.html" aria-current="page">Style Inspirations</a>
+        <a href="./inspirations-content.html">Content &amp; IA</a>
+        <a href="./brand-book/index.html">Brand Book</a>
+        <a href="./stage-1.html">Stage 1 Archive</a>
+      </nav>
+
+      <div class="s2-controls">
+        <span id="sync-pill" class="sync-pill" aria-live="polite">Connecting...</span>
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-pressed="false">Theme: Light</button>
+        <button type="button" id="scale-toggle" class="ctrl-btn" aria-pressed="false">Text: A</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="s2-main">
+    <section class="s2-hero">
+      <div>
+        <div class="s2-kicker">CURATION BOARD 01 · ARTISTIC STYLE, CRAFT &amp; CATCHY DATA-VIZ</div>
+        <h1 class="s2-title">Pure visual craft and magnetic scientific storytelling</h1>
+        <p class="s2-lead">Best interior pages selected specifically to close the artistic style gap — airy editorial space, typographic drama, tactile restraint, and eye-catching charts that pull in an indifferent reader before a single technical paragraph. Every vote, tag, and note saves directly to the NAS so Sami reads your exact taste automatically.</p>
+      </div>
+      <div class="s2-hero-stats">
+        <div class="stat-cell"><strong data-filter-count="all" class="tabular-nums">10</strong><span>Curated style pages</span></div>
+        <div class="stat-cell"><strong data-filter-count="adopt" class="tabular-nums">0</strong><span>Adopted references</span></div>
+        <div class="stat-cell"><strong data-filter-count="borrow" class="tabular-nums">0</strong><span>Borrow specific element</span></div>
+        <div class="stat-cell"><strong data-filter-count="unreviewed" class="tabular-nums">10</strong><span>Remaining to review</span></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Filter, Shortlist & Export Toolbar -->
+    <section class="curation-bar" aria-label="Filter and export selections">
+      <div class="filter-group" role="group" aria-label="Filter by curation vote">
+        <button type="button" class="filter-btn is-active" data-filter-btn="all" aria-pressed="true">All (<span data-filter-count="all">10</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="adopt" aria-pressed="false">Adopt (<span data-filter-count="adopt">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="borrow" aria-pressed="false">Borrow (<span data-filter-count="borrow">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="reject" aria-pressed="false">Reject (<span data-filter-count="reject">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="unreviewed" aria-pressed="false">Unreviewed (<span data-filter-count="unreviewed">10</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="overlap" aria-pressed="false">Style + Content Overlap (<span data-filter-count="overlap">4</span>)</button>
+      </div>
+      <div class="curation-actions">
+        <button type="button" id="copy-summary-btn" class="ctrl-btn">Copy Picks (MD)</button>
+        <button type="button" id="export-json-btn" class="ctrl-btn">Export JSON</button>
+      </div>
+    </section>
+
+    <!-- Add Custom Reference URL Directly on Page -->
+    <details class="add-drawer">
+      <summary>+ Add a new style inspiration URL directly to this board <span class="mono text-muted">Saves to NAS JSON</span></summary>
+      <form id="add-inspiration-form" class="add-form">
+        <div class="form-field">
+          <label for="add-title">Site / Publication Name</label>
+          <input id="add-title" class="form-input" type="text" required placeholder="e.g., Reuters Graphics">
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="add-url">Best Interior Page URL</label>
+          <input id="add-url" class="form-input" type="url" required placeholder="https://...">
+        </div>
+        <div class="form-field">
+          <label for="add-page-label">Page Type / Angle</label>
+          <input id="add-page-label" class="form-input" type="text" placeholder="e.g., Interactive chart essay">
+        </div>
+        <div class="form-field">
+          <label for="add-board">Board Placement</label>
+          <select id="add-board" class="form-input">
+            <option value="style" selected>Style Inspirations</option>
+            <option value="both">Both Style &amp; Content</option>
+            <option value="content">Content &amp; IA</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="add-note">Why it stands out</label>
+          <input id="add-note" class="form-input" type="text" placeholder="e.g., Effortless rhythm, crisp micro-charts">
+        </div>
+        <div class="form-field form-field-full">
+          <button type="submit" class="ctrl-btn ctrl-btn-primary">Save New Reference to NAS</button>
+        </div>
+      </form>
+    </details>
+
+    <!-- Custom Added Items (Dynamic) -->
+    <section id="custom-insp-section" class="s2-section" hidden>
+      <div class="s2-section-head">
+        <div>
+          <h2 class="s2-section-title">Your added references</h2>
+          <p class="s2-section-sub">Persisted locally on the NAS in <code>design/data/curation-state.json</code>.</p>
+        </div>
+      </div>
+      <div id="custom-insp-grid" class="insp-grid"></div>
+    </section>
+
+    <!-- Curated 10 Style Cards -->
+    <section class="s2-section" aria-label="Curated style examples">
+      <div class="insp-grid">
+
+        <!-- 1. Audit Science — Findings & Scorecard Aesthetic -->
+        <article class="insp-card" data-item-id="audit-science-feed" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/audit-science-feed.webp"
+            data-lb-title="Audit Science — Findings Feed & Editorial Craft"
+            data-lb-meta="https://audit.science/ · Style + Content Overlap"
+            data-lb-caption="Masterclass in editorial air, typographic wit ('[AI] Peer review' strikethrough), monumental serif numbers, razor-thin 1px rules, and above-the-fold visual proof thumbnails with zero box clutter.">
+            <img src="./assets/inspirations/audit-science-feed.webp" alt="Live screenshot of Audit Science findings feed showing airy typography, giant serif counters, and miniature visual proof thumbnails" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Editorial Restraint</span>
+                <span class="pill pill-blue">Also in Content</span>
+              </div>
+              <span class="mono text-muted">audit.science</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Audit Science — Findings &amp; Visual Proof Cards</h2>
+              <p class="insp-page-label">Hero + Featured Findings · audit.science/</p>
+            </div>
+            <p class="insp-why">Shows how scientific auditing can feel like an iconic print magazine rather than an engineering dashboard: huge open whitespace, a single crisp horizontal rule, bold editorial serif scale contrast, and miniature graphic proof thumbnails that hook cold visitors in 2 seconds.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Replace heavy boxed cards on Layer 0 with airy open margins, 1px horizontal rules, and 3 miniature visual proof cards that each prove one undeniable ME/CFS fact without jargon.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://audit.science/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Airy Whitespace">Airy Whitespace</button>
+                <button type="button" class="tag-chip" data-tag-chip="Typography">Typography</button>
+                <button type="button" class="tag-chip" data-tag-chip="Proof Thumbnails">Proof Thumbnails</button>
+                <button type="button" class="tag-chip" data-tag-chip="Color Restraint">Color Restraint</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Audit Science Findings">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Bartosz Ciechanowski — Airfoil -->
+        <article class="insp-card" data-item-id="ciechanowski-airfoil" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/ciechanowski-airfoil.webp"
+            data-lb-title="Bartosz Ciechanowski — Airfoil Interactive Essay"
+            data-lb-meta="https://ciechanow.ski/airfoil/ · Pure Visual Craft"
+            data-lb-caption="Gold standard of tactile, intuitive science storytelling: zero jargon wall, gentle soft-tinted canvas, and interactive visual models that make a complete novice understand physics intuitively in seconds.">
+            <img src="./assets/inspirations/ciechanowski-airfoil.webp" alt="Live screenshot of Bartosz Ciechanowski Airfoil interactive scientific essay" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Interactive Craft</span>
+                <span class="pill">Zero Jargon</span>
+              </div>
+              <span class="mono text-muted">ciechanow.ski</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Bartosz Ciechanowski — Airfoil</h2>
+              <p class="insp-page-label">Interactive Science Essay · ciechanow.ski/airfoil/</p>
+            </div>
+            <p class="insp-why">Proves that complex biology or physics never has to look dry. Tactile inline visual models sit right inside calm single-column prose so an indifferent visitor intuitively <em>sees</em> cause and effect (ideal blueprint for illustrating Day-2 CPET collapse or the PEM energy envelope).</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Build interactive "feel-it-yourself" micro-diagrams (e.g., a 2-day exertion battery/recovery model) inside Mineral-Eucalyptus prose instead of static bar charts alone.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://ciechanow.ski/airfoil/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Interactive Diagrams">Interactive Diagrams</button>
+                <button type="button" class="tag-chip" data-tag-chip="Intuitive Flow">Intuitive Flow</button>
+                <button type="button" class="tag-chip" data-tag-chip="Visual Polish">Visual Polish</button>
+                <button type="button" class="tag-chip" data-tag-chip="Cold-Reader Hook">Cold-Reader Hook</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Ciechanowski Airfoil">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Asimov Press — Cystic Fibrosis Illustrated Essay -->
+        <article class="insp-card" data-item-id="asimov-cystic-fibrosis" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/asimov-cystic-fibrosis.webp"
+            data-lb-title="Asimov Press — Trying to Cure My Cystic Fibrosis"
+            data-lb-meta="https://press.asimov.com/articles/cystic-fibrosis · Biomedical Art Direction"
+            data-lb-caption="Modern biomedical longform publishing at its finest: bespoke editorial artwork paired with serene typography, generous vertical rhythm, and deeply human yet rigorous scientific authority.">
+            <img src="./assets/inspirations/asimov-cystic-fibrosis.webp" alt="Live screenshot of Asimov Press illustrated biomedical feature article" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Biomedical Magazine</span>
+                <span class="pill">Custom Art</span>
+              </div>
+              <span class="mono text-muted">press.asimov.com</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Asimov Press — Biomedical Longform</h2>
+              <p class="insp-page-label">Illustrated Feature Essay · /articles/cystic-fibrosis</p>
+            </div>
+            <p class="insp-why">Bridges hard molecular biology with genuine artistic prestige. Instead of clinical coldness or generic stock graphics, bespoke editorial artwork and clean serif pacing make a reader <em>want</em> to stay and read a serious medical story.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Pair our Mineral-Eucalyptus reading sheets with curated Nano Banana / bespoke editorial header illustrations for Layer 1 Living Dossiers (never stock DNA clipart).</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://press.asimov.com/articles/cystic-fibrosis" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Editorial Illustration">Editorial Illustration</button>
+                <button type="button" class="tag-chip" data-tag-chip="Typography">Typography</button>
+                <button type="button" class="tag-chip" data-tag-chip="Emotional Warmth">Emotional Warmth</button>
+                <button type="button" class="tag-chip" data-tag-chip="Longform Pacing">Longform Pacing</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Asimov Cystic Fibrosis">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. The Pudding — Women's Pockets Visual Essay -->
+        <article class="insp-card" data-item-id="pudding-pockets" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/pudding-pockets.webp"
+            data-lb-title="The Pudding — Visual Data Essay"
+            data-lb-meta="https://pudding.cool/2018/08/pockets/ · Catchy Visual Data Storytelling"
+            data-lb-caption="Iconic visual essay showing how playful, instantly readable physical scale comparisons hook an indifferent general audience and turn statistical disparities into unforgettable visual metaphors.">
+            <img src="./assets/inspirations/pudding-pockets.webp" alt="Live screenshot of The Pudding interactive visual essay" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Catchy Data-Viz</span>
+                <span class="pill">Indifferent Reader Hook</span>
+              </div>
+              <span class="mono text-muted">pudding.cool</span>
+            </div>
+            <div>
+              <h2 class="insp-title">The Pudding — Visual Data Journalism</h2>
+              <p class="insp-page-label">Interactive Essay · pudding.cool/2018/08/pockets/</p>
+            </div>
+            <p class="insp-why">Nobody wakes up caring about pocket dimensions — yet millions read and shared this essay because the visual metaphor makes an unfair disparity <em>felt</em> instantly without spreadsheets. Exactly the craft needed to break through indifference on ME/CFS funding (<span class="tabular-nums">$12M</span> vs. <span class="tabular-nums">$149B+</span>).</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Build one unforgettable visual metaphor per Observatory essay (e.g., true-area square grid showing <span class="tabular-nums">$12M</span> NIH as a single pixel inside <span class="tabular-nums">$149B</span> loss) before revealing technical tables.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://pudding.cool/2018/08/pockets/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Visual Metaphors">Visual Metaphors</button>
+                <button type="button" class="tag-chip" data-tag-chip="Catchy Data-Viz">Catchy Data-Viz</button>
+                <button type="button" class="tag-chip" data-tag-chip="Cold-Reader Hook">Cold-Reader Hook</button>
+                <button type="button" class="tag-chip" data-tag-chip="Playful Clarity">Playful Clarity</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for The Pudding">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Our World in Data — Interactive Grapher -->
+        <article class="insp-card" data-item-id="owid-grapher-dalys" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/owid-grapher-dalys.webp"
+            data-lb-title="Our World in Data — Interactive DALY Grapher"
+            data-lb-meta="https://ourworldindata.org/grapher/dalys-rate-from-all-causes · Style + Content Overlap"
+            data-lb-caption="The iconic OWID Grapher canvas: clean declarative title, effortless Map/Chart/Table/Sources tabs, crisp color scale, and zero clutter around a high-trust public health graphic.">
+            <img src="./assets/inspirations/owid-grapher-dalys.webp" alt="Live screenshot of Our World in Data interactive DALY Grapher chart" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Data Instrument</span>
+                <span class="pill pill-blue">Also in Content</span>
+              </div>
+              <span class="mono text-muted">ourworldindata.org</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Our World in Data — Interactive Grapher</h2>
+              <p class="insp-page-label">Live Chart Explorer · /grapher/dalys-rate-from-all-causes</p>
+            </div>
+            <p class="insp-why">Gold standard of calm, authoritative interactive graphics. Notice how effortless the visual frame feels: generous breathing room around the chart, understated bottom action bar (<code>Chart | Table | Sources | Download</code>), and crisp visual polish via Observable/D3-class geometry.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Power our Phase B charts with self-hosted Observable Plot / D3 wrapped in an airy OWID-style frame (strictly inside Mineral-Eucalyptus luminance bounds).</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://ourworldindata.org/grapher/dalys-rate-from-all-causes" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Catchy Data-Viz">Catchy Data-Viz</button>
+                <button type="button" class="tag-chip" data-tag-chip="Chart Chrome">Chart Chrome</button>
+                <button type="button" class="tag-chip" data-tag-chip="Color Restraint">Color Restraint</button>
+                <button type="button" class="tag-chip" data-tag-chip="Interactive Tabs">Interactive Tabs</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for OWID Grapher">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Distill.pub — Zoom In -->
+        <article class="insp-card" data-item-id="distill-circuits" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/distill-circuits.webp"
+            data-lb-title="Distill.pub — Zoom In: An Introduction to Circuits"
+            data-lb-meta="https://distill.pub/2020/circuits/zoom-in/ · Style + Content Overlap"
+            data-lb-caption="Celebrated scientific publishing layout featuring wide visual margin figures, clean metadata header, subtle inline citation hover/expands, and seamless blending of prose with bespoke diagrams.">
+            <img src="./assets/inspirations/distill-circuits.webp" alt="Live screenshot of Distill.pub Zoom In scientific visual essay" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Research Publication</span>
+                <span class="pill pill-blue">Also in Content</span>
+              </div>
+              <span class="mono text-muted">distill.pub</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Distill.pub — Interactive Research Article</h2>
+              <p class="insp-page-label">Scientific Essay · /2020/circuits/zoom-in/</p>
+            </div>
+            <p class="insp-why">Shows how deep technical layers (Layer 2 &amp; Layer 3 dossiers and Wiki entries) can stay visually breathtaking: full-bleed diagram strips breaking cleanly out of the narrow 62ch text column, plus quiet margin notes for acronyms and citations right where the reader needs them.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Move acronym explanations out of Layer 0 and into Distill-style quiet inline margin notes inside Layer 2 technical dossiers!</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://distill.pub/2020/circuits/zoom-in/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Margin Notes">Margin Notes</button>
+                <button type="button" class="tag-chip" data-tag-chip="Breakout Figures">Breakout Figures</button>
+                <button type="button" class="tag-chip" data-tag-chip="Typography">Typography</button>
+                <button type="button" class="tag-chip" data-tag-chip="Academic Prestige">Academic Prestige</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Distill.pub">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Quanta Magazine — Network Science Health Feature -->
+        <article class="insp-card" data-item-id="quanta-network-health" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/quanta-network-health.webp"
+            data-lb-title="Quanta Magazine — Biology & Health Visual Feature"
+            data-lb-meta="https://www.quantamagazine.org/can-network-science-transform-health-and-nutrition-20261112/ · Pure Style"
+            data-lb-caption="Pulitzer-caliber science magazine art direction: bold full-bleed bespoke hero art, dramatic serif display type, and effortless journalistic magnetism that pulls non-specialists into deep biology.">
+            <img src="./assets/inspirations/quanta-network-health.webp" alt="Live screenshot of Quanta Magazine illustrated health and biology article" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Science Journalism</span>
+                <span class="pill">Bespoke Art</span>
+              </div>
+              <span class="mono text-muted">quantamagazine.org</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Quanta Magazine — Biology Feature</h2>
+              <p class="insp-page-label">Illustrated Science Story · /can-network-science-transform-health...</p>
+            </div>
+            <p class="insp-why">Unmatched at making intimidating research feel intriguing and urgent to curious outsiders. Bold hero art, ultra-clean drop-cap / serif rhythm, and high editorial polish erase any hint of "niche advocacy blog."</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Borrow Quanta's visual poise and headline pacing for Observatory deep-dives and future impact-media essays.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://www.quantamagazine.org/can-network-science-transform-health-and-nutrition-20261112/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Hero Artwork">Hero Artwork</button>
+                <button type="button" class="tag-chip" data-tag-chip="Editorial Prestige">Editorial Prestige</button>
+                <button type="button" class="tag-chip" data-tag-chip="Typography">Typography</button>
+                <button type="button" class="tag-chip" data-tag-chip="Cold-Reader Hook">Cold-Reader Hook</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Quanta Magazine">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Works in Progress Magazine -->
+        <article class="insp-card" data-item-id="worksinprogress-home" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/worksinprogress-home.webp"
+            data-lb-title="Works in Progress — Illustrated Science & Progress Journal"
+            data-lb-meta="https://worksinprogress.co/ · Editorial Print Craft"
+            data-lb-caption="Print-inspired digital journal pairing warm editorial illustrations, disciplined grid columns, and calm classical typography with zero UI noise.">
+            <img src="./assets/inspirations/worksinprogress-home.webp" alt="Live screenshot of Works in Progress magazine editorial grid and illustrations" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Print-Class Web</span>
+                <span class="pill">Calm Cadence</span>
+              </div>
+              <span class="mono text-muted">worksinprogress.co</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Works in Progress — Editorial Grid</h2>
+              <p class="insp-page-label">Illustrated Journal Front · worksinprogress.co</p>
+            </div>
+            <p class="insp-why">Demonstrates how an intellectual publication can showcase 6+ major thematic dossiers (just like samilab's 6 Living Dossiers) with genuine print-magazine beauty rather than sterile SaaS rectangles.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Upgrade our 3x2 Dossier Doors from flat boxes into curated editorial plates with bespoke visual signatures and generous breathing space.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://worksinprogress.co/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Dossier Grid">Dossier Grid</button>
+                <button type="button" class="tag-chip" data-tag-chip="Editorial Illustration">Editorial Illustration</button>
+                <button type="button" class="tag-chip" data-tag-chip="Airy Whitespace">Airy Whitespace</button>
+                <button type="button" class="tag-chip" data-tag-chip="Print Feel">Print Feel</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Works in Progress">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Epoch AI — Data Insights -->
+        <article class="insp-card" data-item-id="epoch-data-insights" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/epoch-data-insights.webp"
+            data-lb-title="Epoch AI — Data Insights Observatory"
+            data-lb-meta="https://epoch.ai/data-insights · Style + Content Overlap"
+            data-lb-caption="Modern independent research observatory aesthetic: ultra-crisp visual chart previews, calm teal/slate tonal discipline, and punchy bite-sized quantitative findings.">
+            <img src="./assets/inspirations/epoch-data-insights.webp" alt="Live screenshot of Epoch AI Data Insights visual gallery" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Research Observatory</span>
+                <span class="pill pill-blue">Also in Content</span>
+              </div>
+              <span class="mono text-muted">epoch.ai</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Epoch AI — Data Insights</h2>
+              <p class="insp-page-label">Visual Research Briefs · epoch.ai/data-insights</p>
+            </div>
+            <p class="insp-why">Closest modern cousin to samilab's Observatory aesthetic: crisp chart-first insight cards with cool mineral-teal polish that feel unmistakably institutional, contemporary, and shareable on social/press channels.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Adopt Epoch's clean chart-card rhythm for Observatory <code>/media/</code> and bite-sized shareable data insights.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://epoch.ai/data-insights" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Catchy Data-Viz">Catchy Data-Viz</button>
+                <button type="button" class="tag-chip" data-tag-chip="Card Rhythm">Card Rhythm</button>
+                <button type="button" class="tag-chip" data-tag-chip="Color Restraint">Color Restraint</button>
+                <button type="button" class="tag-chip" data-tag-chip="Modern Authority">Modern Authority</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Epoch Data Insights">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Stripe Press & Rest of World -->
+        <article class="insp-card" data-item-id="stripe-press" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/stripe-press.webp"
+            data-lb-title="Stripe Press — Tactile Editorial Craft"
+            data-lb-meta="https://press.stripe.com/ · Pure Visual Craft"
+            data-lb-caption="Celebrated example of tactile physical polish, effortless micro-spacing, refined muted color tones, and museum-grade visual confidence.">
+            <img src="./assets/inspirations/stripe-press.webp" alt="Live screenshot of Stripe Press editorial showcase" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Tactile Polish</span>
+                <span class="pill">Visual Confidence</span>
+              </div>
+              <span class="mono text-muted">press.stripe.com</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Stripe Press — Tactile Editorial Craft</h2>
+              <p class="insp-page-label">Book &amp; Essay Showcase · press.stripe.com</p>
+            </div>
+            <p class="insp-why">Shows how pure craft details — generous negative space, crisp proportion, subtle tonal layering, and calm pacing — elevate serious ideas into iconic artifacts people trust on sight.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Use Stripe Press's spatial restraint and calm confidence as our antidote to cluttered dashboards.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://press.stripe.com/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Airy Whitespace">Airy Whitespace</button>
+                <button type="button" class="tag-chip" data-tag-chip="Tactile Polish">Tactile Polish</button>
+                <button type="button" class="tag-chip" data-tag-chip="Color Restraint">Color Restraint</button>
+                <button type="button" class="tag-chip" data-tag-chip="Visual Confidence">Visual Confidence</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this style..." aria-label="Note for Stripe Press">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="s2-footer">
+    <div class="s2-footer-inner">
+      <span>samilab Design Stage 2 &middot; Live Curation persists to <code>design/data/curation-state.json</code> on NAS</span>
+      <span><a href="./inspirations-content.html">Next: Content &amp; IA Inspirations &rarr;</a></span>
+    </div>
+  </footer>
+
+  <dialog id="s2-lightbox" class="s2-lightbox" aria-labelledby="lb-title">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <div>
+          <h2 id="lb-title" class="lb-title">Preview</h2>
+          <p id="lb-meta" class="mono text-muted" style="margin:2px 0 0;"></p>
+        </div>
+        <button type="button" id="lb-close" class="ctrl-btn">Close</button>
+      </div>
+      <div class="lb-stage"><img id="lb-img" src="./assets/inspirations/audit-science-feed.webp" alt=""></div>
+      <p id="lb-caption" class="text-secondary" style="margin:0;"></p>
+    </div>
+  </dialog>
+
+  <div id="s2-toast" class="s2-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,155 +1,467 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-scale="normal" data-direction="a" data-viewport="desktop">
+<html lang="en" data-theme="light" data-scale="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>samilab Observatory — Stage 1 v2 Architectural &amp; Visual Comparator</title>
-  <meta name="description" content="Stage 1 v2 interactive comparator for three radically distinct samilab Observatory directions: Scrolled Evidence Atlas (Option A), Live Telemetry Cockpit (Option B), and Investigative Broadsheet &amp; Dossier Deck (Option C).">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logos/samilab-favicon-light-32.png" data-favicon="light-32">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/logos/samilab-favicon-light-16.png" data-favicon="light-16">
-  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-dark-32.png" data-favicon="dark-32">
+  <title>samilab Design Stage 2 — Living Workspace, Main Mockups &amp; Inspirations</title>
+  <meta name="description" content="Stage 2 living design workspace for samilab (Observatory, Library, Wiki): main page mockups, multidimensional cold-reader atlas, and interactive NAS-backed inspiration curation boards.">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/logos/samilab-favicon-hd-64.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-hd-dark-64.png">
   <script>
     (function () {
-      var root = document.documentElement;
-      var params = new URLSearchParams(window.location.search);
-      var hashMatch = window.location.hash.match(/dir=(a|b|c|split)/);
-      var storedTheme = null;
-      var storedScale = null;
-      var storedDir = null;
-      try {
-        storedTheme = localStorage.getItem("sami-design-theme");
-        storedScale = localStorage.getItem("sami-design-scale");
-        storedDir = localStorage.getItem("sami-design-dir");
-      } catch (e) {}
-
-      var qTheme = params.get("theme");
-      var theme = (qTheme === "light" || qTheme === "dark")
-        ? qTheme
-        : (storedTheme === "light" || storedTheme === "dark")
-          ? storedTheme
-          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
-      var qScale = params.get("scale");
-      var scale = (qScale === "normal" || qScale === "large")
-        ? qScale
-        : (storedScale === "normal" || storedScale === "large")
-          ? storedScale
-          : "normal";
-
-      var qDir = params.get("dir") || (hashMatch ? hashMatch[1] : null);
-      var dir = (qDir === "a" || qDir === "b" || qDir === "c" || qDir === "split")
-        ? qDir
-        : (storedDir === "a" || storedDir === "b" || storedDir === "c" || storedDir === "split")
-          ? storedDir
-          : "a";
-
-      root.setAttribute("data-theme", theme);
-      root.setAttribute("data-scale", scale);
-      root.setAttribute("data-direction", dir);
+      var r = document.documentElement;
+      var t = null, s = null;
+      try { t = localStorage.getItem("sami-design-theme"); s = localStorage.getItem("sami-design-scale"); } catch (e) {}
+      r.setAttribute("data-theme", (t === "light" || t === "dark") ? t : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      r.setAttribute("data-scale", (s === "normal" || s === "large") ? s : "normal");
     })();
   </script>
   <link rel="stylesheet" href="./assets/fonts.css">
-  <link rel="stylesheet" href="./assets/base.css">
-  <link rel="stylesheet" href="./assets/comparator.css">
-  <script src="./assets/app.js" defer></script>
+  <link rel="stylesheet" href="./assets/stage2.css">
+  <script src="./assets/stage2-curation.js" defer></script>
 </head>
-<body class="comparator-body">
-  <a class="skip-link" href="#comparator-stage">Skip to comparison frames</a>
+<body data-board="hub">
+  <a class="skip-link" href="#main-content">Skip to Stage 2 workspace</a>
 
-  <header class="comparator-bar" aria-label="Stage 1 v2 Observatory Comparator Workbench">
-    <div class="comparator-bar-inner">
-      <div class="comparator-brand">
-        <svg class="sami-brand-mark" viewBox="0 0 36 36" width="28" height="28" role="img" aria-label="samilab S-helix-graph emblem">
-          <rect x="1.5" y="1.5" width="33" height="33" rx="4" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.25"/>
-          <path d="M24 8.5C18.5 6.5 11.5 9 11.5 13C11.5 17 24.5 18.5 24.5 22.8C24.5 27 17.5 29.5 12 27.5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M12 10.5C17.5 13 24.5 11.5 24.5 14.2M11.5 21.8C11.5 24.5 18.5 23 24 25.5" fill="none" stroke="var(--link)" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="14" y1="18" x2="22" y2="18" stroke="var(--border-strong)" stroke-width="1.2"/>
-          <circle cx="24" cy="8.5" r="2.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
-          <circle cx="18" cy="18" r="2" fill="var(--surface)" stroke="var(--text)" stroke-width="1.4"/>
-          <circle cx="12" cy="27.5" r="2.2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.6"/>
-        </svg>
-        <div class="comparator-brand-text">
-          <strong class="comparator-title">samilab Observatory &middot; Stage 1 v2</strong>
-          <span class="comparator-subtitle">3 Architectures &middot; Tightened Luminance &middot; Verified Primary Data</span>
-        </div>
-      </div>
+  <header class="s2-header" aria-label="Stage 2 workspace navigation">
+    <div class="s2-header-inner">
+      <a class="s2-brand" href="./index.html">
+        <img class="s2-brand-emblem s2-brand-emblem-light" src="./assets/logos/samilab-emblem-light-128.png" alt="samilab emblem" width="34" height="34">
+        <img class="s2-brand-emblem s2-brand-emblem-dark" src="./assets/logos/samilab-emblem-dark-128.png" alt="samilab emblem" width="34" height="34">
+        <span>sami<span class="s2-brand-accent">lab</span><span class="s2-brand-tag">Stage 2</span></span>
+      </a>
 
-      <nav class="comparator-tabs" aria-label="Observatory direction selector">
-        <button type="button" class="dir-tab is-active" data-dir-tab="a" aria-pressed="true">A &middot; Scrolled Evidence Atlas</button>
-        <button type="button" class="dir-tab" data-dir-tab="b" aria-pressed="false">B &middot; Live Telemetry Cockpit</button>
-        <button type="button" class="dir-tab" data-dir-tab="c" aria-pressed="false">C &middot; Broadsheet Dossier Deck</button>
-        <button type="button" class="dir-tab" data-dir-tab="split" aria-pressed="false">Split Compare (A | B | C)</button>
+      <nav class="s2-nav" aria-label="Design Stage 2 pages">
+        <a href="./index.html" aria-current="page">Main Mockups</a>
+        <a href="./inspirations-style.html">Style Inspirations</a>
+        <a href="./inspirations-content.html">Content &amp; IA</a>
+        <a href="./brand-book/index.html">Brand Book</a>
+        <a href="./stage-1.html">Stage 1 Archive</a>
       </nav>
 
-      <div class="comparator-controls">
-        <div class="viewport-group" role="group" aria-label="Viewport width preview">
-          <button type="button" class="viewport-btn is-active" data-viewport-btn="desktop" aria-pressed="true">Desktop 1440px</button>
-          <button type="button" class="viewport-btn" data-viewport-btn="reading" aria-pressed="false">Reading 960px</button>
-          <button type="button" class="viewport-btn" data-viewport-btn="mobile" aria-pressed="false">Mobile 390px</button>
-        </div>
-
-        <div class="comfort-group" role="group" aria-label="Global theme and reading comfort">
-          <button type="button" id="toggle-theme" class="ctrl-btn" aria-pressed="false" title="Toggle Light or Dark mode">Theme: Light</button>
-          <button type="button" id="toggle-scale" class="ctrl-btn" aria-pressed="false" title="Toggle standard or large reading text">Text: A</button>
-        </div>
-
-        <div class="standalone-links" aria-label="Open standalone direction pages">
-          <a href="./option-a.html" class="standalone-link">Open A</a>
-          <a href="./option-b.html" class="standalone-link">Open B</a>
-          <a href="./option-c.html" class="standalone-link">Open C</a>
-        </div>
+      <div class="s2-controls">
+        <span id="sync-pill" class="sync-pill" aria-live="polite">Connecting...</span>
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-pressed="false">Theme: Light</button>
+        <button type="button" id="scale-toggle" class="ctrl-btn" aria-pressed="false">Text: A</button>
       </div>
     </div>
   </header>
 
-  <main id="comparator-stage" class="comparator-stage">
-    <section class="comparator-pane is-active" data-pane="a" aria-label="Option A preview — The Scrolled Evidence Atlas">
-      <div class="pane-header">
-        <span class="pane-label"><strong>Option A &middot; The Scrolled Evidence Atlas</strong> (Mineral Slate &middot; Source Serif 4 + Inter &middot; The Pudding &times; OWID Essay)</span>
-        <a href="./option-a.html" class="pane-open-link">Open standalone &rarr;</a>
+  <main id="main-content" class="s2-main">
+    <!-- Hero & Live NAS Curation Dashboard -->
+    <section class="s2-hero">
+      <div>
+        <div class="s2-kicker">STAGE 2 LIVING WORKSPACE · OBSERVATORY · LIBRARY · WIKI</div>
+        <h1 class="s2-title">Main page mockups and interactive design direction hub</h1>
+        <p class="s2-lead">Built on our approved low-glare Mineral-Eucalyptus palette, local OFL typography, and HD emblem. Review each main page mockup here, rate what needs another artistic pass, and curate live style &amp; architecture benchmarks on the two boards — every click persists straight to the NAS.</p>
+        <div class="curation-actions" style="margin-top:20px;">
+          <a href="./inspirations-style.html" class="ctrl-btn ctrl-btn-primary" style="text-decoration:none;">Curate Style Inspirations &rarr;</a>
+          <a href="./inspirations-content.html" class="ctrl-btn" style="text-decoration:none;">Curate Content &amp; IA &rarr;</a>
+          <a href="./brand-book/index.html" class="ctrl-btn" style="text-decoration:none;">Open Brand Book</a>
+        </div>
       </div>
-      <div class="pane-frame-wrap">
-        <iframe
-          class="comparator-frame"
-          data-embed-frame="a"
-          src="./option-a.html?embed=1"
-          title="Option A — The Scrolled Evidence Atlas"
-          loading="eager"
-        ></iframe>
-      </div>
-    </section>
-
-    <section class="comparator-pane" data-pane="b" aria-label="Option B preview — The Live Telemetry Cockpit">
-      <div class="pane-header">
-        <span class="pane-label"><strong>Option B &middot; The Live Telemetry Cockpit</strong> (Warm Limestone / Lifted Graphite &middot; IBM Plex Sans/Mono &middot; OWID Grapher + 256px Rail)</span>
-        <a href="./option-b.html" class="pane-open-link">Open standalone &rarr;</a>
-      </div>
-      <div class="pane-frame-wrap">
-        <iframe
-          class="comparator-frame"
-          data-embed-frame="b"
-          src="./option-b.html?embed=1"
-          title="Option B — The Live Telemetry Cockpit"
-          loading="eager"
-        ></iframe>
+      <div class="s2-hero-stats" aria-label="Live curation summary">
+        <div class="stat-cell"><strong id="hub-adopt-count" class="tabular-nums">0</strong><span>Adopted references</span></div>
+        <div class="stat-cell"><strong id="hub-borrow-count" class="tabular-nums">0</strong><span>Borrow elements</span></div>
+        <div class="stat-cell"><strong id="hub-custom-count" class="tabular-nums">0</strong><span>Custom URLs added</span></div>
+        <div class="stat-cell"><strong class="tabular-nums">4 + 4</strong><span>Pillar mockups &amp; charts</span></div>
       </div>
     </section>
 
-    <section class="comparator-pane" data-pane="c" aria-label="Option C preview — The Investigative Broadsheet and Dossier Deck">
-      <div class="pane-header">
-        <span class="pane-label"><strong>Option C &middot; The Investigative Broadsheet &amp; Dossier Deck</strong> (Sage Eucalyptus / Lifted Spruce &middot; Newsreader + Atkinson Hyperlegible)</span>
-        <a href="./option-c.html" class="pane-open-link">Open standalone &rarr;</a>
+    <!-- Section 1: Main Page Mockups (All 4 Pillars) -->
+    <section class="s2-section" aria-labelledby="heading-mockups">
+      <div class="s2-section-head">
+        <div>
+          <h2 id="heading-mockups" class="s2-section-title">Main page mockups across the 3 pillars</h2>
+          <p class="s2-section-sub">Click any plate to inspect full screen. Status votes and notes save directly to <code>design/data/curation-state.json</code>.</p>
+        </div>
+        <span class="pill pill-teal">Living Guide · Iterative Stage 2</span>
       </div>
-      <div class="pane-frame-wrap">
-        <iframe
-          class="comparator-frame"
-          data-embed-frame="c"
-          src="./option-c.html?embed=1"
-          title="Option C — The Investigative Broadsheet and Dossier Deck"
-          loading="eager"
-        ></iframe>
+
+      <!-- Featured Mockup 1: Observatory / (Light / Dark Switcher) -->
+      <article class="mockup-wide" data-mockup-id="mockup-observatory">
+        <div class="mockup-head-row">
+          <div>
+            <div class="insp-pills" style="margin-bottom:6px;">
+              <span class="pill pill-teal">Pillar 01 · Observatory /</span>
+              <span class="pill pill-warn">Next Focus: Simpler Layer 0 + Artistic Polish</span>
+            </div>
+            <h3 class="insp-title">Observatory Landing Page (Layer 0 — Cold-Reader Entry)</h3>
+            <p class="insp-page-label">samilab.io/ · Low-Glare Light &amp; Anti-Halation Dark previews</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Observatory mockup theme preview">
+            <button type="button" class="seg-btn is-active" data-obs-switch="light" aria-pressed="true">Light Mode</button>
+            <button type="button" class="seg-btn" data-obs-switch="dark" aria-pressed="false">Dark Mode</button>
+          </div>
+        </div>
+
+        <button type="button" id="hub-obs-zoom" class="insp-shot-btn"
+          data-lb-src="./brand-book/assets/mockup-observatory-light.png"
+          data-lb-title="Observatory / Layer 0 (Low-Glare Light)"
+          data-lb-meta="samilab.io/ · Stage 2 Baseline Mockup"
+          data-lb-caption="Baseline Observatory landing concept. Next artistic pass: strip remaining jargon off Screen 1, open airy whitespace, and add intuitive visual hooks inspired by selected Style board picks.">
+          <img id="hub-obs-light" src="./brand-book/assets/mockup-observatory-light.png" alt="samilab Observatory landing page mockup in low-glare Light mode" width="1440" height="900">
+          <img id="hub-obs-dark" src="./brand-book/assets/mockup-observatory-dark.png" alt="samilab Observatory landing page mockup in anti-halation Dark mode" width="1440" height="900" hidden>
+          <span class="insp-shot-badge">Click to Zoom Full Screen</span>
+        </button>
+
+        <p class="insp-why"><strong>Review note:</strong> Eye comfort, palette, and editorial seriousness are locked in. The next Stage 2 artistic pass will make this first viewport noticeably less technical for a cold visitor — pushing acronyms (<code>EQ-5D</code>, <code>PEM</code>) into deeper layers and bringing stronger visual magnetism from your curated Style board picks.</p>
+
+        <div class="curation-controls" style="margin-top:0;">
+          <div class="vote-row">
+            <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve Direction</button>
+            <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Needs Style Pass</button>
+            <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink Layout</button>
+          </div>
+          <div class="note-row">
+            <input type="text" class="note-input" data-mockup-note placeholder="Direct note for next Observatory / pass..." aria-label="Feedback note for Observatory landing mockup">
+            <button type="button" class="ctrl-btn" data-mockup-save>Save Note</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mockups 2, 3, 4 + Master Identity Board (Balanced 2x2 Grid) -->
+      <div class="insp-grid">
+        <!-- Mockup 2: 3-Depth Dossier -->
+        <article class="insp-card" data-mockup-id="mockup-dossier">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/mockup-dossier-3depth.png"
+            data-lb-title="3-Depth Dossier & Study Review"
+            data-lb-meta="samilab.io/dossiers/ · Progressive Disclosure Architecture"
+            data-lb-caption="Three-depth reading flow: plain-English verdict first, contextualized analysis second, collapsed researcher provenance tables third.">
+            <img src="./brand-book/assets/mockup-dossier-3depth.png" alt="Mockup of a 3-depth samilab thematic dossier and study review" width="1440" height="900" loading="lazy">
+            <span class="insp-shot-badge">Zoom Full Screen</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Pillar 01 · Dossier</span>
+                <span class="pill">3 Depths</span>
+              </div>
+              <span class="mono text-muted">samilab.io/dossiers/</span>
+            </div>
+            <div>
+              <h3 class="insp-title">Thematic Dossier &amp; Study Review</h3>
+              <p class="insp-page-label">Verdict Card &rarr; Plain Analysis &rarr; In-Context Acronyms &amp; Tables</p>
+            </div>
+            <p class="insp-why">Where technical terms and acronym explanations properly live: right in context inside Depth 2 and Depth 3, keeping Depth 1 immediate and scannable for any reader.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Needs Style Pass</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Note for Dossier mockup..." aria-label="Feedback note for Dossier mockup">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mockup 3: Scientific Library Cockpit -->
+        <article class="insp-card" data-mockup-id="mockup-library">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/mockup-library-cockpit.png"
+            data-lb-title="Scientific Library — Analytical Cockpit"
+            data-lb-meta="library.samilab.io · Conjunctive AND Evidence Gate"
+            data-lb-caption="Public read-only Library cockpit combining visual summary charts with strict non-additive AND filtering (1,034 to 69 trials) and downloadable CC0 metadata.">
+            <img src="./brand-book/assets/mockup-library-cockpit.png" alt="Mockup of the samilab Scientific Library analytical cockpit with conjunctive filters" width="1440" height="900" loading="lazy">
+            <span class="insp-shot-badge">Zoom Full Screen</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-blue">Pillar 02 · Library</span>
+                <span class="pill">Conjunctive AND Gate</span>
+              </div>
+              <span class="mono text-muted">library.samilab.io</span>
+            </div>
+            <div>
+              <h3 class="insp-title">Scientific Library Analytical Cockpit</h3>
+              <p class="insp-page-label">Multi-Criteria Filtering · Strict Trial &amp; Study Ledger</p>
+            </div>
+            <p class="insp-why">Strong candidate to borrow <strong>Audit Science</strong>'s quiet expandable rows (<code>&gt;</code>) and <strong>Epoch AI</strong>'s visual-chart-above-ledger flow so the interface feels light and crisp instead of heavy.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Needs Style Pass</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Note for Library mockup..." aria-label="Feedback note for Library mockup">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mockup 4: Research Memory Wiki Entry -->
+        <article class="insp-card" data-mockup-id="mockup-wiki">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/mockup-wiki-constraint.png"
+            data-lb-title="Research Memory Wiki — Theory Constraint Entry"
+            data-lb-meta="wiki.samilab.io · Constraint C-02 & Closed Avenue Record"
+            data-lb-caption="Structured MediaWiki entry presenting a Theory Constraint (PEM 12-72h), Closed Avenue (GET under NICE NG206), reopening criteria, and AI Talk deliberation record.">
+            <img src="./brand-book/assets/mockup-wiki-constraint.png" alt="Mockup of a samilab Research Memory Wiki Theory Constraint record" width="1440" height="900" loading="lazy">
+            <span class="insp-shot-badge">Zoom Full Screen</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Pillar 03 · Wiki</span>
+                <span class="pill">Closed Avenue &amp; Constraints</span>
+              </div>
+              <span class="mono text-muted">wiki.samilab.io</span>
+            </div>
+            <div>
+              <h3 class="insp-title">Research Memory Wiki — Constraint Record</h3>
+              <p class="insp-page-label">Status Banner &middot; Evidence Ledger &middot; Reopening Criteria</p>
+            </div>
+            <p class="insp-why">Turns accumulated scientific consensus and dead ends into an unmistakable structured memory record — unified visually with Observatory and Library.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Needs Style Pass</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Note for Wiki mockup..." aria-label="Feedback note for Wiki mockup">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Master Brand Board & Approved HD Logo Reference -->
+        <article class="insp-card" data-mockup-id="mockup-brand-board">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/brand-board-master.png"
+            data-lb-title="Consolidated Identity Board — Palette, Type & HD Logo"
+            data-lb-meta="./brand-book/ · Approved Mineral-Eucalyptus Foundation"
+            data-lb-caption="Approved eye-comfort palette, Newsreader + Atkinson Hyperlegible + IBM Plex Mono typography, and HD raster logo lockup (replacing crude hand-coded SVG marks).">
+            <img src="./brand-book/assets/brand-board-master.png" alt="samilab master brand identity board showing Mineral-Eucalyptus palette, approved typography, and HD logo" width="1440" height="900" loading="lazy">
+            <span class="insp-shot-badge">Zoom Full Screen</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Approved Foundation</span>
+                <span class="pill">HD Logo + OFL Fonts</span>
+              </div>
+              <span class="mono text-muted">brand-book/</span>
+            </div>
+            <div>
+              <h3 class="insp-title">Approved Visual Foundation &amp; HD Logo</h3>
+              <p class="insp-page-label">Mineral-Eucalyptus &middot; Newsreader &middot; Atkinson Hyperlegible</p>
+            </div>
+            <p class="insp-why">Full technical reference remains archived cleanly in the <a href="./brand-book/index.html">Brand Book subdirectory</a>. Header emblem now renders cleanly from our HD raster logo instead of the rejected hand-coded SVG.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Needs Style Pass</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Note for Identity foundation..." aria-label="Feedback note for Brand Identity board">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Cold-Reader Multidimensional Atlas -->
+    <section class="s2-section" aria-labelledby="heading-atlas">
+      <div class="s2-section-head">
+        <div>
+          <h2 id="heading-atlas" class="s2-section-title">Multidimensional Cold-Reader Atlas (Retina Plates)</h2>
+          <p class="s2-section-sub">Strong factual foundation (50 verified primary sources). Next artistic pass will elevate visual hooks and address indifferent-visitor skepticism.</p>
+        </div>
+        <a href="./inspirations-style.html" class="ctrl-btn" style="text-decoration:none;">Pick Visual Chart Styles &rarr;</a>
+      </div>
+
+      <div class="insp-grid">
+        <article class="insp-card" data-mockup-id="plate-cold-reader-60s">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/infographic-cold-reader-60s.png"
+            data-lb-title="The 60-Second Cold-Reader Briefing"
+            data-lb-meta="Verified 1920x1280 Plate · Epidemiological + Clinical + Fiscal Synthesis"
+            data-lb-caption="Combines prevalence, quality-of-life collapse (EQ-5D -0.29), employment loss (89% to 35%), and fiscal leverage (>3,000:1) in a single scannable canvas.">
+            <img src="./brand-book/assets/infographic-cold-reader-60s.png" alt="60-second cold-reader multidimensional briefing infographic on ME/CFS severity and economic leverage" width="1920" height="1280" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1920px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills"><span class="pill pill-teal">Plate 01 · Macro Entry</span></div>
+              <span class="mono text-muted">cold-reader-60s</span>
+            </div>
+            <h3 class="insp-title">The 60-Second Cold-Reader Briefing</h3>
+            <p class="insp-why">Core visual anchor for Layer 0: unites disability severity, lost workforce, and institutional funding mismatch into one indisputable overview.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Elevate Style</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for 60-second briefing plate">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="insp-card" data-mockup-id="plate-three-scenarios">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/infographic-three-scenarios.png"
+            data-lb-title="Three Policy Scenarios: Why the Current Model Scores Worse Than Doing Nothing"
+            data-lb-meta="Verified 1920x1280 Plate · Active Denial vs. Passive Inaction vs. Biomedical Investment"
+            data-lb-caption="Directly contrasts today's negative-return active model (spending public money on harmful/dead-end pathways and denial bureaucracy) against passive inaction and high-yield biomedical R&D.">
+            <img src="./brand-book/assets/infographic-three-scenarios.png" alt="Three policy scenarios chart showing current active spending yields negative returns compared to passive inaction and biomedical investment" width="1920" height="1280" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1920px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills"><span class="pill pill-danger">Plate 02 · Negative-Return Proof</span></div>
+              <span class="mono text-muted">three-scenarios</span>
+            </div>
+            <h3 class="insp-title">Three Policy Scenarios (Negative-Return Model)</h3>
+            <p class="insp-why">Makes explicit why today's status quo is the worst possible equilibrium: spending taxpayer money for negative return, literally worse than doing nothing.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Elevate Style</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for three scenarios plate">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="insp-card" data-mockup-id="plate-negative-return-loop">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/infographic-negative-return-loop.png"
+            data-lb-title="The Negative-Return Spending Loop"
+            data-lb-meta="Verified 1920x1280 Plate · Diagnostic Delay, Iatrogenic Harm & Benefit Friction"
+            data-lb-caption="Maps how active institutional denial burns public budgets across years of misdiagnosis, counterproductive graded exercise pathways, and disability adjudication friction.">
+            <img src="./brand-book/assets/infographic-negative-return-loop.png" alt="Diagram of the negative-return public spending loop caused by diagnostic delay and outdated medical pathways" width="1920" height="1280" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1920px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills"><span class="pill pill-warn">Plate 03 · Systems Mechanism</span></div>
+              <span class="mono text-muted">negative-return-loop</span>
+            </div>
+            <h3 class="insp-title">The Negative-Return Spending Loop</h3>
+            <p class="insp-why">Explains the exact mechanism behind wasted expenditure — turning an abstract budget number into a clear causal cycle anyone recognizes immediately.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Elevate Style</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for negative return loop plate">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="insp-card" data-mockup-id="plate-funding-quadrant">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./brand-book/assets/infographic-funding-disability-quadrant.png"
+            data-lb-title="Disease Burden vs. Federal Research Funding Quadrant"
+            data-lb-meta="Verified 1920x1280 Plate · Mirin 2020 + NIH RCDC Commensurate Funding"
+            data-lb-caption="Log-scale comparative quadrant placing ME/CFS as the most extreme funding-to-burden outlier across major chronic illnesses.">
+            <img src="./brand-book/assets/infographic-funding-disability-quadrant.png" alt="Scatter quadrant comparing federal research funding per patient against disability burden across chronic diseases" width="1920" height="1280" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1920px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills"><span class="pill pill-blue">Plate 04 · Outlier Proof</span></div>
+              <span class="mono text-muted">funding-quadrant</span>
+            </div>
+            <h3 class="insp-title">Disability Burden vs. Research Funding Quadrant</h3>
+            <p class="insp-why">Visualizes institutional neglect as an unmistakable outlier on a single coordinate plane — ideal candidate to upgrade into a sleek interactive Observable/D3 chart.</p>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-mockup-action="approved" data-vote-action="adopt">Approve</button>
+                <button type="button" class="vote-btn" data-mockup-action="iterate" data-vote-action="borrow">Elevate Style</button>
+                <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for funding quadrant plate">
+                <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Active Stage 2 Evolution Tracks -->
+    <section class="s2-section" aria-labelledby="heading-tracks">
+      <div class="s2-section-head">
+        <div>
+          <h2 id="heading-tracks" class="s2-section-title">Living Stage 2 evolution tracks</h2>
+          <p class="s2-section-sub">Continuous guides informed by your review — no rigid dogma, every layer evolves as research and visual craft deepen.</p>
+        </div>
+      </div>
+
+      <div class="panel-grid-3">
+        <div class="panel">
+          <div class="insp-pills" style="margin-bottom:10px;"><span class="pill pill-teal">Track A · Artistic Style</span></div>
+          <h3 class="insp-title" style="font-size:1.2rem; margin-bottom:8px;">Bridging technical precision &amp; artistic craft</h3>
+          <p class="insp-why">Pair our rigorous HTML/CSS engineering with dedicated style-first tools: curate visual DNA on <a href="./inspirations-style.html">Style Inspirations</a>, use self-hosted <strong>Observable Plot / D3</strong> for expressive charts, and evaluate vector-first <strong>Recraft</strong> (for SVG logos) plus visual UI tools like <strong>Stitch</strong> or <strong>Figma</strong>.</p>
+        </div>
+
+        <div class="panel">
+          <div class="insp-pills" style="margin-bottom:10px;"><span class="pill pill-blue">Track B · Fractal UX</span></div>
+          <h3 class="insp-title" style="font-size:1.2rem; margin-bottom:8px;">Plain-English Layer 0, deep science on demand</h3>
+          <p class="insp-why">Strip jargon and standalone acronym tables off screen 1. Let context do the explaining at first glance, then use quiet, effortless drill-downs (the <em>spirit</em> of "would you like to know more?", like Audit Science's <code>&gt;</code> rows) to reveal deeper layers with in-context definitions.</p>
+        </div>
+
+        <div class="panel">
+          <div class="insp-pills" style="margin-bottom:10px;"><span class="pill pill-warn">Track C · Indifferent Readers</span></div>
+          <h3 class="insp-title" style="font-size:1.2rem; margin-bottom:8px;">Countering non-rational skepticism</h3>
+          <p class="insp-why">Facts alone rarely move an indifferent visitor. Alongside rigorous primary citations, we are cataloging emotional/heuristic objections ("just tired", "too rare", "experts would already have fixed it") and designing visual metaphors that disarm them implicitly and explicitly.</p>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer class="s2-footer">
+    <div class="s2-footer-inner">
+      <span>samilab Design Stage 2 &middot; Live Curation saves to <code>design/data/curation-state.json</code> on NAS &middot; MIT / CC BY 4.0 / CC0</span>
+      <span>
+        <a href="./inspirations-style.html">Style Board</a> &middot;
+        <a href="./inspirations-content.html">Content Board</a> &middot;
+        <a href="./brand-book/index.html">Brand Book</a> &middot;
+        <a href="./stage-1.html">Stage 1 Archive</a>
+      </span>
+    </div>
+  </footer>
+
+  <dialog id="s2-lightbox" class="s2-lightbox" aria-labelledby="lb-title">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <div>
+          <h2 id="lb-title" class="lb-title">Preview</h2>
+          <p id="lb-meta" class="mono text-muted" style="margin:2px 0 0;"></p>
+        </div>
+        <button type="button" id="lb-close" class="ctrl-btn">Close</button>
+      </div>
+      <div class="lb-stage"><img id="lb-img" src="./brand-book/assets/mockup-observatory-light.png" alt=""></div>
+      <p id="lb-caption" class="text-secondary" style="margin:0;"></p>
+    </div>
+  </dialog>
+
+  <div id="s2-toast" class="s2-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

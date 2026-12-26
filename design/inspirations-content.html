@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-scale="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content &amp; Architecture Inspirations — samilab Design Stage 2</title>
+  <meta name="description" content="Interactive scientific literature auditing, evidence grading, and fractal information architecture curation board for samilab Stage 2.">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/logos/samilab-favicon-hd-64.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-favicon-hd-dark-64.png">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      var t = null, s = null;
+      try { t = localStorage.getItem("sami-design-theme"); s = localStorage.getItem("sami-design-scale"); } catch (e) {}
+      r.setAttribute("data-theme", (t === "light" || t === "dark") ? t : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      r.setAttribute("data-scale", (s === "normal" || s === "large") ? s : "normal");
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/stage2.css">
+  <script src="./assets/stage2-curation.js" defer></script>
+</head>
+<body data-board="content">
+  <a class="skip-link" href="#main-content">Skip to content and architecture inspirations</a>
+
+  <header class="s2-header" aria-label="Stage 2 workspace navigation">
+    <div class="s2-header-inner">
+      <a class="s2-brand" href="./index.html">
+        <img class="s2-brand-emblem s2-brand-emblem-light" src="./assets/logos/samilab-emblem-light-128.png" alt="samilab emblem" width="34" height="34">
+        <img class="s2-brand-emblem s2-brand-emblem-dark" src="./assets/logos/samilab-emblem-dark-128.png" alt="samilab emblem" width="34" height="34">
+        <span>sami<span class="s2-brand-accent">lab</span><span class="s2-brand-tag">Stage 2</span></span>
+      </a>
+
+      <nav class="s2-nav" aria-label="Design Stage 2 pages">
+        <a href="./index.html">Main Mockups</a>
+        <a href="./inspirations-style.html">Style Inspirations</a>
+        <a href="./inspirations-content.html" aria-current="page">Content &amp; IA</a>
+        <a href="./brand-book/index.html">Brand Book</a>
+        <a href="./stage-1.html">Stage 1 Archive</a>
+      </nav>
+
+      <div class="s2-controls">
+        <span id="sync-pill" class="sync-pill" aria-live="polite">Connecting...</span>
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-pressed="false">Theme: Light</button>
+        <button type="button" id="scale-toggle" class="ctrl-btn" aria-pressed="false">Text: A</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="s2-main">
+    <section class="s2-hero">
+      <div>
+        <div class="s2-kicker">CURATION BOARD 02 · SCIENTIFIC AUDITING, FRACTAL UX &amp; PERSUASION ARCHITECTURE</div>
+        <h1 class="s2-title">How top scientific observatories audit evidence and move indifferent readers</h1>
+        <p class="s2-lead">Best interior pages from scientific literature auditors, evidence registries, and high-trust problem observatories — starting with <strong>Audit Science</strong> and <strong>Our World in Data</strong>. Vote, tag specific mechanics to borrow, and drop notes directly into the NAS.</p>
+      </div>
+      <div class="s2-hero-stats">
+        <div class="stat-cell"><strong data-filter-count="all" class="tabular-nums">10</strong><span>Curated architecture pages</span></div>
+        <div class="stat-cell"><strong data-filter-count="adopt" class="tabular-nums">0</strong><span>Adopted references</span></div>
+        <div class="stat-cell"><strong data-filter-count="borrow" class="tabular-nums">0</strong><span>Borrow specific element</span></div>
+        <div class="stat-cell"><strong data-filter-count="unreviewed" class="tabular-nums">10</strong><span>Remaining to review</span></div>
+      </div>
+    </section>
+
+    <section class="curation-bar" aria-label="Filter and export selections">
+      <div class="filter-group" role="group" aria-label="Filter by curation vote">
+        <button type="button" class="filter-btn is-active" data-filter-btn="all" aria-pressed="true">All (<span data-filter-count="all">10</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="adopt" aria-pressed="false">Adopt (<span data-filter-count="adopt">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="borrow" aria-pressed="false">Borrow (<span data-filter-count="borrow">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="reject" aria-pressed="false">Reject (<span data-filter-count="reject">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="unreviewed" aria-pressed="false">Unreviewed (<span data-filter-count="unreviewed">10</span>)</button>
+        <button type="button" class="filter-btn" data-filter-btn="overlap" aria-pressed="false">Style + Content Overlap (<span data-filter-count="overlap">4</span>)</button>
+      </div>
+      <div class="curation-actions">
+        <button type="button" id="copy-summary-btn" class="ctrl-btn">Copy Picks (MD)</button>
+        <button type="button" id="export-json-btn" class="ctrl-btn">Export JSON</button>
+      </div>
+    </section>
+
+    <details class="add-drawer">
+      <summary>+ Add a new content or architecture reference URL directly to this board <span class="mono text-muted">Saves to NAS JSON</span></summary>
+      <form id="add-inspiration-form" class="add-form">
+        <div class="form-field">
+          <label for="add-title">Site / Initiative Name</label>
+          <input id="add-title" class="form-input" type="text" required placeholder="e.g., FDAAA TrialsTracker">
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="add-url">Best Interior Page URL</label>
+          <input id="add-url" class="form-input" type="url" required placeholder="https://...">
+        </div>
+        <div class="form-field">
+          <label for="add-page-label">Page Type / Angle</label>
+          <input id="add-page-label" class="form-input" type="text" placeholder="e.g., Sponsor compliance scorecard">
+        </div>
+        <div class="form-field">
+          <label for="add-board">Board Placement</label>
+          <select id="add-board" class="form-input">
+            <option value="content" selected>Content &amp; IA</option>
+            <option value="both">Both Style &amp; Content</option>
+            <option value="style">Style Inspirations</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="add-note">What mechanic should Sami borrow?</label>
+          <input id="add-note" class="form-input" type="text" placeholder="e.g., Expandable rows + O/E score">
+        </div>
+        <div class="form-field form-field-full">
+          <button type="submit" class="ctrl-btn ctrl-btn-primary">Save New Reference to NAS</button>
+        </div>
+      </form>
+    </details>
+
+    <section id="custom-insp-section" class="s2-section" hidden>
+      <div class="s2-section-head">
+        <div>
+          <h2 class="s2-section-title">Your added references</h2>
+          <p class="s2-section-sub">Persisted locally on the NAS in <code>design/data/curation-state.json</code>.</p>
+        </div>
+      </div>
+      <div id="custom-insp-grid" class="insp-grid"></div>
+    </section>
+
+    <!-- Curated 10 Content & Architecture Cards -->
+    <section class="s2-section" aria-label="Curated content and architecture examples">
+      <div class="insp-grid">
+
+        <!-- 1. Audit Science — Journal Scorecard (Richard's Gem!) -->
+        <article class="insp-card" data-item-id="audit-science-scorecard" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/audit-science-scorecard.webp"
+            data-lb-title="Audit Science — Journal Scorecard (Richard's Benchmark)"
+            data-lb-meta="https://audit.science/scorecard · Scientific Auditing + Fractal Drill-Down"
+            data-lb-caption="Observed-vs-Expected (O/E) standardized scorecard with 95% Poisson CI whiskers around a 1.0x centerline, instant live filter input, and effortless chevron drill-down into modality breakdowns and verification scripts.">
+            <img src="./assets/inspirations/audit-science-scorecard.webp" alt="Live screenshot of Audit Science Journal Scorecard showing dot-and-whisker O/E ratios and expandable journal rows" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Richard's Pick</span>
+                <span class="pill pill-blue">Also in Style</span>
+              </div>
+              <span class="mono text-muted">audit.science/scorecard</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Audit Science — Journal Scorecard</h2>
+              <p class="insp-page-label">Standardized O/E Scorecard · /scorecard</p>
+            </div>
+            <p class="insp-why">Peak architecture for automated scientific auditing: fair per-rule normalization (<code>Observed / Expected</code>), clean dot-and-whisker confidence intervals right inside each table row, and quiet <code>&gt;</code> expandable rows (the <em>exact spirit</em> of "would you like to know more?" without shouting it).</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Build a <em>Trial &amp; Funder Accountability Scorecard</em> (observed vs. expected NIH funding per DALY, and trial result-reporting compliance by sponsor) using this exact expandable dot-and-whisker table pattern!</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://audit.science/scorecard" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Evidence Scorecard">Evidence Scorecard</button>
+                <button type="button" class="tag-chip" data-tag-chip="Fractal Drill-Down">Fractal Drill-Down</button>
+                <button type="button" class="tag-chip" data-tag-chip="Inline Micro-Plots">Inline Micro-Plots</button>
+                <button type="button" class="tag-chip" data-tag-chip="Two-Stage AI Audit">Two-Stage AI Audit</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow from Audit Science?" aria-label="Note for Audit Science Scorecard">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Our World in Data — Burden of Disease Topic Page -->
+        <article class="insp-card" data-item-id="owid-burden-disease" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/owid-burden-disease.webp"
+            data-lb-title="Our World in Data — Burden of Disease Topic Architecture"
+            data-lb-meta="https://ourworldindata.org/burden-of-disease · Fractal Plain-English Topic Page"
+            data-lb-caption="Plain-language opening that introduces concepts like DALYs gently in everyday prose (zero jargon wall), sticky left section outline, and embedded Grapher charts with Cite/Reuse buttons.">
+            <img src="./assets/inspirations/owid-burden-disease.webp" alt="Live screenshot of Our World in Data Burden of Disease topic article with sticky left outline and plain-English prose" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Fractal Narrative</span>
+                <span class="pill pill-blue">Also in Style</span>
+              </div>
+              <span class="mono text-muted">ourworldindata.org</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Our World in Data — Burden of Disease</h2>
+              <p class="insp-page-label">Topic Explainer + Grapher · /burden-of-disease</p>
+            </div>
+            <p class="insp-why">Notice how OWID handles technical concepts (<code>DALYs</code>) for cold visitors: instead of a technical glossary table on screen 1, one gentle plain-English sentence explains what a concept means right where it appears — and lets curious readers click deeper via sticky left navigation and chart tabs.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Teach <code>EQ-5D</code>, <code>PEM</code>, and <code>DALYs</code> naturally inside calm prose or subtle hover/click context notes in deeper layers — never as a dense jargon block on Layer 0.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://ourworldindata.org/burden-of-disease" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Cold-Reader Onboarding">Cold-Reader Onboarding</button>
+                <button type="button" class="tag-chip" data-tag-chip="In-Context Definitions">In-Context Definitions</button>
+                <button type="button" class="tag-chip" data-tag-chip="Fractal Drill-Down">Fractal Drill-Down</button>
+                <button type="button" class="tag-chip" data-tag-chip="Cite & Reuse">Cite &amp; Reuse</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow from OWID?" aria-label="Note for OWID Burden of Disease">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Epoch AI — Notable Models Database Explorer -->
+        <article class="insp-card" data-item-id="epoch-notable-models" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/epoch-notable-models.webp"
+            data-lb-title="Epoch AI — Notable Models Filterable Database"
+            data-lb-meta="https://epoch.ai/data/notable-ai-models · Library Cockpit Inspiration"
+            data-lb-caption="Direct inspiration for library.samilab.io: pairs a clean interactive overview plot directly with a searchable, filterable, downloadable research registry and transparent methodology link.">
+            <img src="./assets/inspirations/epoch-notable-models.webp" alt="Live screenshot of Epoch AI interactive models database and filter explorer" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Registry UX</span>
+                <span class="pill pill-blue">Also in Style</span>
+              </div>
+              <span class="mono text-muted">epoch.ai/data</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Epoch AI — Research Database Explorer</h2>
+              <p class="insp-page-label">Interactive Registry · /data/notable-ai-models</p>
+            </div>
+            <p class="insp-why">Shows how an open research database (<code>library.samilab.io</code>) can feel sleek and effortless instead of intimidating: visual chart summary above, crisp filterable ledger below, and one-click CSV/methodology downloads.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Model <code>library.samilab.io</code>'s public entry view on Epoch's progressive flow — clean visual overview first, conjunctive <code>AND</code> strict filters and full ledger right beneath.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://epoch.ai/data/notable-ai-models" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Filter & Table UX">Filter &amp; Table UX</button>
+                <button type="button" class="tag-chip" data-tag-chip="Open Provenance">Open Provenance</button>
+                <button type="button" class="tag-chip" data-tag-chip="Chart + Ledger Pairing">Chart + Ledger Pairing</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow from Epoch Data?" aria-label="Note for Epoch Database">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 80,000 Hours — Problem Profiles -->
+        <article class="insp-card" data-item-id="80k-problem-profiles" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/80k-problem-profiles.webp"
+            data-lb-title="80,000 Hours — Problem Profile Architecture"
+            data-lb-meta="https://80000hours.org/problem-profiles/climate-change/ · Cold-Reader Persuasion Architecture"
+            data-lb-caption="Engineered specifically to move indifferent high-agency readers using Scale, Neglectedness, and Solvability cards, explicit counter-arguments/objections, and progressive links into deeper reports.">
+            <img src="./assets/inspirations/80k-problem-profiles.webp" alt="Live screenshot of 80,000 Hours Problem Profile layout showing Scale, Neglectedness, and Solvability summary" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Persuading the Indifferent</span>
+                <span class="pill">Objections &amp; Stakes</span>
+              </div>
+              <span class="mono text-muted">80000hours.org</span>
+            </div>
+            <div>
+              <h2 class="insp-title">80,000 Hours — Problem Profiles</h2>
+              <p class="insp-page-label">Scale / Neglectedness / Solvability · /problem-profiles/...</p>
+            </div>
+            <p class="insp-why">The best living blueprint for winning over an indifferent, skeptical visitor. Structures every problem around <strong>Scale</strong>, <strong>Neglectedness</strong>, and <strong>Solvability</strong> — and explicitly surfaces &amp; dismantles emotional/skeptical objections (<em>"Why isn't someone already solving this?"</em>).</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Frame Observatory Layer 0 around that exact 3-part mental model + add a calm <em>"Why haven't you heard about this?"</em> narrative beat addressing non-rational skepticism directly.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://80000hours.org/problem-profiles/climate-change/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Cold-Reader Hook">Cold-Reader Hook</button>
+                <button type="button" class="tag-chip" data-tag-chip="Non-Rational Objections">Non-Rational Objections</button>
+                <button type="button" class="tag-chip" data-tag-chip="Scale/Neglect Frame">Scale/Neglect Frame</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow from 80,000 Hours?" aria-label="Note for 80,000 Hours">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. OpenSAFELY — Federated Long COVID Report -->
+        <article class="insp-card" data-item-id="opensafely-longcovid-report" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/opensafely-longcovid-report.webp"
+            data-lb-title="OpenSAFELY — 58M Patient Long COVID Coding Report"
+            data-lb-meta="https://reports.opensafely.org/reports/clinical-coding-of-long-covid-in-english-primary-care-updated/ · Open Clinical Provenance"
+            data-lb-caption="Public health report directly linking every chart to open GitHub analysis code, clinical codelists, and live reproducible methodology — radical transparency from the Bennett Institute (Oxford).">
+            <img src="./assets/inspirations/opensafely-longcovid-report.webp" alt="Live screenshot of OpenSAFELY Long COVID federated primary care report" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Radical Provenance</span>
+                <span class="pill">Oxford Bennett Inst.</span>
+              </div>
+              <span class="mono text-muted">reports.opensafely.org</span>
+            </div>
+            <div>
+              <h2 class="insp-title">OpenSAFELY — Live Clinical Report</h2>
+              <p class="insp-page-label">Long COVID 58M Records · /reports/clinical-coding-of-long-covid...</p>
+            </div>
+            <p class="insp-why">Gold standard for reproducible medical data journalism: every single report embeds its exact data cut date, open analysis repository link, and plain-English caveats right beside the figures so skeptical clinicians trust it immediately.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Add an OpenSAFELY-style provenance strip (<code>Data cut date &middot; Python verification script &middot; Primary PMIDs</code>) on Layer 2/3 Observatory reports and Library snapshots.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://reports.opensafely.org/reports/clinical-coding-of-long-covid-in-english-primary-care-updated/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Open Provenance">Open Provenance</button>
+                <button type="button" class="tag-chip" data-tag-chip="Reproducible Code">Reproducible Code</button>
+                <button type="button" class="tag-chip" data-tag-chip="Clinical Trust">Clinical Trust</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow from OpenSAFELY?" aria-label="Note for OpenSAFELY">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. ERROR — Estimating Reliability & Robustness of Research -->
+        <article class="insp-card" data-item-id="error-reviews" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/error-reviews.webp"
+            data-lb-title="ERROR — Bug Bounty Program for Science"
+            data-lb-meta="https://error.reviews/ · Forensic Peer Review Architecture"
+            data-lb-caption="Structured post-publication error-auditing model grading errors by severity (minor vs major impact on conclusions) with transparent reviewer/author dialogue — directly paralleling samilab's Tier A/B/C and Errata workflow.">
+            <img src="./assets/inspirations/error-reviews.webp" alt="Live screenshot of ERROR scientific bug bounty review platform" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Forensic Audit</span>
+                <span class="pill">Error Severity</span>
+              </div>
+              <span class="mono text-muted">error.reviews</span>
+            </div>
+            <div>
+              <h2 class="insp-title">ERROR — Scientific Error Auditing</h2>
+              <p class="insp-page-label">Bug-Bounty Peer Review · error.reviews</p>
+            </div>
+            <p class="insp-why">Pioneered structured severity grading for scientific errors (separating typos from conclusion-breaking flaws like PACE's outcome switching) with fair, non-hostile transparency — exact tone match for samilab's study reviews &amp; <code>/corrections/</code>.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Borrow ERROR's calm severity badges (<em>"Undermines conclusion"</em> vs. <em>"Minor limitation"</em>) on study-review verdict cards and Wiki Closed Avenues.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://error.reviews/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Evidence Scorecard">Evidence Scorecard</button>
+                <button type="button" class="tag-chip" data-tag-chip="Error Severity">Error Severity</button>
+                <button type="button" class="tag-chip" data-tag-chip="Epistemic Humility">Epistemic Humility</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow from ERROR?" aria-label="Note for ERROR">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Solving ME/CFS — Treatment Trials Baseline -->
+        <article class="insp-card" data-item-id="solvingmecfs-trials" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/solvingmecfs-trials.webp"
+            data-lb-title="Solving ME/CFS — Clinical Trials Explorer (Domain Baseline)"
+            data-lb-meta="https://solvingmecfs.org/trials/ · Domain-Native Baseline"
+            data-lb-caption="Direct ME/CFS & Long COVID trial browser from the community open-data project — shows existing filter patterns and where samilab adds strict non-additive AND gates, cold-reader framing, and studio polish.">
+            <img src="./assets/inspirations/solvingmecfs-trials.webp" alt="Live screenshot of Solving ME/CFS treatment trials explorer" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-warn">Domain Baseline</span>
+                <span class="pill">ME/CFS Corpus</span>
+              </div>
+              <span class="mono text-muted">solvingmecfs.org/trials</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Solving ME/CFS — Trials Explorer</h2>
+              <p class="insp-page-label">Domain Baseline · solvingmecfs.org/trials/</p>
+            </div>
+            <p class="insp-why">Important domain-native benchmark: shows what ME/CFS researchers already find useful (clean trial status &amp; category pills) while revealing where samilab must leap ahead — strict non-additive <code>AND</code> filtering (<span class="tabular-nums">1,034 &rarr; 69</span>), overlap-safe cohorts, and persuasive visual storytelling.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Keep the speed and scannability of trial pills, but elevate visual craft, enforce strict evidence gating by default, and separate public Layer 0 persuasion from researcher filters.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://solvingmecfs.org/trials/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Filter & Table UX">Filter &amp; Table UX</button>
+                <button type="button" class="tag-chip" data-tag-chip="Trial Watchdog">Trial Watchdog</button>
+                <button type="button" class="tag-chip" data-tag-chip="Domain Baseline">Domain Baseline</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow or improve vs Solving ME/CFS?" aria-label="Note for Solving ME/CFS Trials">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Solving ME/CFS — Evidence Atlas -->
+        <article class="insp-card" data-item-id="solvingmecfs-atlas" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/solvingmecfs-atlas.webp"
+            data-lb-title="Solving ME/CFS — Biological Evidence Atlas"
+            data-lb-meta="https://solvingmecfs.org/atlas/ · Domain Knowledge Graph Baseline"
+            data-lb-caption="10-domain ME/CFS biological evidence map grading findings from Replicated to Refuted — direct inspiration for samilab's Research Memory Wiki constraints and Library entity graph.">
+            <img src="./assets/inspirations/solvingmecfs-atlas.webp" alt="Live screenshot of Solving ME/CFS Evidence Atlas" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-warn">Domain Baseline</span>
+                <span class="pill">Wiki &amp; Graph</span>
+              </div>
+              <span class="mono text-muted">solvingmecfs.org/atlas</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Solving ME/CFS — Evidence Atlas</h2>
+              <p class="insp-page-label">10-Domain Biology Map · solvingmecfs.org/atlas/</p>
+            </div>
+            <p class="insp-why">Cleanly grades biomedical claims (<code>Replicated</code>, <code>Several</code>, <code>Early</code>, <code>Contested</code>, <code>Refuted</code>) across biological systems. Great reference for how our Research Memory Wiki can visually communicate consensus vs. dead ends at a glance.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Pair graded evidence status pills with formal <em>Theory Constraints</em>, explicit reopening criteria, and AI <code>Talk:</code> deliberation badges on <code>wiki.samilab.io</code>.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://solvingmecfs.org/atlas/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Evidence Grading">Evidence Grading</button>
+                <button type="button" class="tag-chip" data-tag-chip="Wiki Structure">Wiki Structure</button>
+                <button type="button" class="tag-chip" data-tag-chip="Domain Baseline">Domain Baseline</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="What should Sami borrow or improve vs Atlas?" aria-label="Note for Solving ME/CFS Atlas">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Asimov Press — AI for Science Essay -->
+        <article class="insp-card" data-item-id="asimov-ai-science" data-overlap="1">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/asimov-ai-science.webp"
+            data-lb-title="Asimov Press — AI & Scientific Discovery Architecture"
+            data-lb-meta="https://press.asimov.com/articles/ai-science · Content + Style Overlap"
+            data-lb-caption="Clear, hype-free essay structure examining how AI actually accelerates scientific workflows — strong tonal model for samilab's AI & Methods transparency pages.">
+            <img src="./assets/inspirations/asimov-ai-science.webp" alt="Live screenshot of Asimov Press AI Science feature article" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Anti-Hype AI Tone</span>
+                <span class="pill pill-blue">Also in Style</span>
+              </div>
+              <span class="mono text-muted">press.asimov.com</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Asimov Press — AI in Science Essay</h2>
+              <p class="insp-page-label">Editorial Synthesis · /articles/ai-science</p>
+            </div>
+            <p class="insp-why">Demonstrates how to write about AI-assisted scientific research with zero Silicon Valley hype — deeply grounded in real bottlenecks, readable by scientists and outsiders alike.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Model our <code>/methodology/</code> and <code>/ai-methods/</code> explanations on this calm, concrete, non-promotional voice.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://press.asimov.com/articles/ai-science" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Anti-Hype AI Tone">Anti-Hype AI Tone</button>
+                <button type="button" class="tag-chip" data-tag-chip="Narrative Arc">Narrative Arc</button>
+                <button type="button" class="tag-chip" data-tag-chip="Methodology UX">Methodology UX</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on this example..." aria-label="Note for Asimov AI Science">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Rest of World — Global Investigative Visual Feature -->
+        <article class="insp-card" data-item-id="restofworld-feature" data-overlap="0">
+          <button type="button" class="insp-shot-btn"
+            data-lb-src="./assets/inspirations/restofworld-feature.webp"
+            data-lb-title="Rest of World — Global Context Feature Architecture"
+            data-lb-meta="https://restofworld.org/2025/global-ai-regulation-big-tech/ · WordPress Classic Editorial Benchmark"
+            data-lb-caption="Built on Classic WordPress (just like samilab.io): crisp 54px masthead, clean global scope framing, fast lightweight HTML/CSS, and strong visual hierarchy for international policy stories.">
+            <img src="./assets/inspirations/restofworld-feature.webp" alt="Live screenshot of Rest of World international investigative feature" width="1200" height="750" loading="lazy">
+            <span class="insp-shot-badge">Zoom 1440px</span>
+          </button>
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills">
+                <span class="pill pill-teal">Classic WP Proof</span>
+                <span class="pill">Global Scope</span>
+              </div>
+              <span class="mono text-muted">restofworld.org</span>
+            </div>
+            <div>
+              <h2 class="insp-title">Rest of World — Policy Feature</h2>
+              <p class="insp-page-label">Classic WordPress Feature · /2025/global-ai-regulation...</p>
+            </div>
+            <p class="insp-why">Live proof that a framework-free Classic WordPress site (our exact <code>samilab.io</code> stack!) can achieve Webby-level journalism craft, crisp international scope tags (US / EU / UK / Canada / Australia), and instant readability.</p>
+            <div class="insp-extract"><strong>Adapt for samilab:</strong> Reference its compact masthead, clear regional scoping, and fast progressive-enhancement WordPress structure during Phase B theme build.</div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
+                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+                <a class="live-ext-link" href="https://restofworld.org/2025/global-ai-regulation-big-tech/" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>
+              </div>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag-chip="Classic WP Craft">Classic WP Craft</button>
+                <button type="button" class="tag-chip" data-tag-chip="Global Scope">Global Scope</button>
+                <button type="button" class="tag-chip" data-tag-chip="Header & Chrome">Header &amp; Chrome</button>
+              </div>
+              <div class="note-row">
+                <input type="text" class="note-input" data-note-input placeholder="Your quick take on Rest of World..." aria-label="Note for Rest of World">
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Honorable Mentions (Blocked from automated headless capture by 403/429, linked directly for human inspection) -->
+    <section class="panel" aria-label="Additional high-value references for direct browser inspection">
+      <h2 class="s2-section-title" style="font-size:1.3rem; margin-bottom:8px;">Two additional references worth opening directly</h2>
+      <p class="text-secondary">Automated headless capture respected HTTP 403/429 blocks on these two sites (zero bypass), so they are linked cleanly here for direct inspection:</p>
+      <ul class="clean-list">
+        <li><strong>FDAAA TrialsTracker (Bennett Institute, Oxford):</strong> <a href="https://fdaaa.trialstracker.net/" target="_blank" rel="noopener noreferrer">fdaaa.trialstracker.net &nearr;</a> — Real-time public scorecard tracking unreported clinical trials by university and pharma sponsor (direct architectural twin for our <span class="tabular-nums">24.85%</span> unreported ME/CFS trials watchdog).</li>
+        <li><strong>Examine.com (Conditions &amp; Evidence Grading Matrix):</strong> <a href="https://examine.com/conditions/" target="_blank" rel="noopener noreferrer">examine.com/conditions/ &nearr;</a> — Gold standard of fractal clinical synthesis: plain-English summary at top &rarr; A/B/C/D evidence consistency matrix &rarr; deep study-by-study breakdown underneath.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="s2-footer">
+    <div class="s2-footer-inner">
+      <span>samilab Design Stage 2 &middot; Live Curation persists to <code>design/data/curation-state.json</code> on NAS</span>
+      <span><a href="./index.html">&larr; Back to Stage 2 Main Mockups Hub</a></span>
+    </div>
+  </footer>
+
+  <dialog id="s2-lightbox" class="s2-lightbox" aria-labelledby="lb-title">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <div>
+          <h2 id="lb-title" class="lb-title">Preview</h2>
+          <p id="lb-meta" class="mono text-muted" style="margin:2px 0 0;"></p>
+        </div>
+        <button type="button" id="lb-close" class="ctrl-btn">Close</button>
+      </div>
+      <div class="lb-stage"><img id="lb-img" src="./assets/inspirations/audit-science-scorecard.webp" alt=""></div>
+      <p id="lb-caption" class="text-secondary" style="margin:0;"></p>
+    </div>
+  </dialog>
+
+  <div id="s2-toast" class="s2-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

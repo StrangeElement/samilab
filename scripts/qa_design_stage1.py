@@ -924,16 +924,18 @@ def check_stage1_scope_and_divergence(
                 if lm not in html_texts[fname]:
                     errors.append(f"Divergence failure: {fname} missing unique architecture landmark '{lm}'")
 
-    # 7. Comparator index.html embed & hook checks
-    index_path = design_dir / "index.html"
+    # 7. Comparator (stage-1.html archive when Stage 2 root is active, else index.html) embed & hook checks
+    index_path = design_dir / "stage-1.html"
+    if not index_path.is_file():
+        index_path = design_dir / "index.html"
     if index_path.is_file():
         idx_text = index_path.read_text(encoding="utf-8", errors="replace")
         for opt in ("option-a.html?embed=1", "option-b.html?embed=1", "option-c.html?embed=1"):
             if opt not in idx_text:
-                errors.append(f"index.html: missing iframe embed '{opt}'")
+                errors.append(f"{index_path.name}: missing iframe embed '{opt}'")
         for hook in ("toggle-theme", "toggle-scale", "data-dir-tab", "data-viewport-btn"):
             if hook not in idx_text:
-                errors.append(f"index.html: missing comparator hook '{hook}'")
+                errors.append(f"{index_path.name}: missing comparator hook '{hook}'")
 
     return len(errors) == 0, errors
 
