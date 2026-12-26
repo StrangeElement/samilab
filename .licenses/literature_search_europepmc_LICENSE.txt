@@ -1,0 +1,5 @@
+Europe PMC Open Access API License Notice
+Recorded: 2026-12-25T02:30:00Z
+Users must review Europe PMC terms of use at:
+- https://europepmc.org/
+Always verify the individual license of each retrieved paper before reusing full text. Only CC0 factual bibliographic metadata and verified numeric findings are stored in this public Open Source repository.

@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-scale="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>samilab Brand Book: Consolidated Visual Identity &amp; Art Direction</title>
+  <meta name="description" content="Stage 2 Phase A consolidated brand system, low-glare Mineral-Eucalyptus palette, OFL typography, brand marks, editorial infographic plates, and pillar mockups for samilab.">
+  <link rel="icon" type="image/svg+xml" href="./assets/samilab-favicon.svg">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var storedTheme = null;
+      var storedScale = null;
+      try {
+        storedTheme = localStorage.getItem("sami-design-theme");
+        storedScale = localStorage.getItem("sami-design-scale");
+      } catch (e) {}
+
+      var theme = (storedTheme === "light" || storedTheme === "dark")
+        ? storedTheme
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var scale = (storedScale === "normal" || storedScale === "large")
+        ? storedScale
+        : "normal";
+
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-scale", scale);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="./assets/portal.css">
+  <script src="./assets/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Brand Book content</a>
+
+  <header class="site-header" aria-label="Brand Book navigation and display controls">
+    <div class="site-header-inner">
+      <a class="brand-lockup" href="#identity">
+        <svg class="sami-brand-mark" viewBox="0 0 32 32" width="28" height="28" role="img" aria-label="samilab S-helix and AI data graph mark">
+          <line x1="22" y1="6" x2="27" y2="10" stroke="var(--accent-alt)" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="5" y1="14" x2="9" y2="11" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="5" y1="14" x2="9" y2="19" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="11" y1="11" x2="21" y2="11" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="12" y1="16" x2="20" y2="16" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="11" y1="21" x2="21" y2="21" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M10 7.5C15 10 23 9 23 12.5M9 19.5C9 23 17 22 22 24.5" fill="none" stroke="var(--link)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22 6C15 4 9 6.5 9 11.5C9 16 23 16 23 20.5C23 25.5 17 28 10 26" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="22" cy="6" r="2.3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.7"/>
+          <circle cx="27" cy="10" r="1.9" fill="var(--surface)" stroke="var(--accent-alt)" stroke-width="1.5"/>
+          <circle cx="5" cy="14" r="2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2.1" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+          <circle cx="10" cy="26" r="2.3" fill="var(--surface)" stroke="var(--link)" stroke-width="1.7"/>
+        </svg>
+        <span class="brand-title">sami<span class="brand-accent">lab</span> Brand Book</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Brand Book sections">
+        <a href="#identity">Identity</a>
+        <a href="#palette">Palette</a>
+        <a href="#typography">Typography</a>
+        <a href="#logos">Logos</a>
+        <a href="#infographics">Infographics</a>
+        <a href="#mockups">Mockups</a>
+        <a href="#checkpoint">Checkpoint</a>
+        <a href="../index.html" class="nav-stage1">Stage 1 A/B/C</a>
+      </nav>
+
+      <div class="header-controls" role="group" aria-label="Theme and reading scale">
+        <button type="button" id="theme-toggle" data-theme-toggle class="ctrl-btn" aria-pressed="false" title="Toggle Light or Dark mode">Theme: Light</button>
+        <button type="button" id="scale-toggle" data-scale-toggle class="ctrl-btn" aria-pressed="false" title="Toggle standard or large reading scale">Text: A</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main">
+    <!-- Section 1: Brand Thesis & Consolidated Identity -->
+    <section id="identity" class="portal-section" aria-labelledby="heading-identity">
+      <div class="section-intro">
+        <h1 id="heading-identity" class="hero-title">One mineral-eucalyptus evidence system across Observatory, Wiki, and Library.</h1>
+        <p class="hero-lead">Consolidated Stage 2 Phase A visual contract built for decision-maker clarity, photophobia relief, and traceable primary provenance.</p>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Three canonical role densities under one master identity</h2>
+        <p>Stage 1 tested three divergent directions (Scrolled Evidence Atlas, Live Telemetry Cockpit, and Investigative Broadsheet). Phase A binds them into a single chromatic system, typographic voice, and <span class="mono-inline">S + double helix + AI graph</span> emblem tailored to each pillar's cognitive task.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pillar / Page Role</th>
+                <th scope="col">Stage 1 Lineage</th>
+                <th scope="col">Layout, Navigation &amp; Evidence Contract</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Observatory <code>/</code></strong><br><span class="text-secondary">Layer 0 Macro Persuasion</span></td>
+                <td>Option C + Option A</td>
+                <td>Single-row masthead, sober assertion headline pairing clinical severity with recoverable economic dividend, 4 macro denominators (<span class="tabular-nums">3.3M</span>, <span class="tabular-nums">-0.29</span>, <span class="tabular-nums">&gt;3,000:1</span>, <span class="tabular-nums">5%</span>), <span class="tabular-nums">7+5</span> broadsheet chart, and 6 Layer 1 Living Dossier doors.</td>
+              </tr>
+              <tr>
+                <td><strong>Telemetry Cockpit</strong><br><span class="text-secondary"><code>library.samilab.io</code> &amp; <code>/trials/</code></span></td>
+                <td>Option B</td>
+                <td>Persistent <span class="tabular-nums">256px</span> left Observatory rail (toggleable drawer below <span class="tabular-nums">960px</span>), hairline ledger strips, OWID-style <span class="mono-inline">Chart | Table | Citations</span> tabs, Preset A vs. B comparison, and conjunctive <span class="mono-inline">AND</span> Gate (<span class="tabular-nums">1,034 &rarr; 69</span> trials; <span class="tabular-nums">7,653 &rarr; 320</span> studies).</td>
+              </tr>
+              <tr>
+                <td><strong>Living Dossier &amp; Wiki</strong><br><span class="text-secondary"><code>samilab.io</code> L1/L2 &amp; <code>wiki.samilab.io</code></span></td>
+                <td>Option A + Option C</td>
+                <td>Layer 1 blunt Verdict Card, Layer 2 <span class="tabular-nums">60-65ch</span> Hyperlegible sheet with inline SVG and acronym glosses, and Layer 3 collapsed <code>&lt;details class="sami-depth-3"&gt;</code> raw tables. Wiki pages add a Status Banner, Evidence Ledger, and <code>Talk:</code> deliberation record.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="panel-title">Editorial tone and denominator rules</h2>
+          <ul class="clean-list">
+            <li><strong>Sober policymaker register:</strong> Calm empirical precision built to survive a 30-second audit by an NIH director, Treasury analyst, or senior science editor. Zero exclamation marks, zero advocacy cliches, zero AI hype.</li>
+            <li><strong>Co-pillar persuasion:</strong> Pair objective biological disability with the macro fiscal opportunity cost (<span class="tabular-nums">$36-$51B/yr</span> pre-COVID and <span class="tabular-nums">$149-$362B/yr</span> post-COVID US toll vs. <span class="tabular-nums">$12M/yr</span> FY2025 NIH RCDC; <span class="tabular-nums">89% &rarr; 35%</span> employment collapse).</li>
+            <li><strong>Layer 0 denominator rule:</strong> Large corpus totals (<span class="tabular-nums">7,653</span> studies, <span class="tabular-nums">1,034</span> trials) appear strictly as denominators or filter baselines (<span class="tabular-nums">320 / 7,653 = 4.18%</span>, <span class="tabular-nums">69 / 1,034 = 6.67%</span>, <span class="tabular-nums">11 / 1,034 = 1.06%</span>), never as uncontextualized vanity counts.</li>
+            <li><strong>Internal standards stay internal:</strong> Code-driven video rendering standards (such as 60 fps production targets) remain internal engineering rules and never appear as public marketing badges on Observatory pages.</li>
+            <li><strong>Zero-context cold-reader clarity:</strong> Layer 0 assumes zero prior knowledge and answers in seconds what ME/CFS is, why today's model yields an <em>active negative return</em> (worse than passive inaction), and why any bold biomedical investment pays back.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Mandatory first-occurrence acronym glossary</h2>
+          <p>Every technical acronym on public pages and visual plates is glossed inline on first appearance or linked directly to its canonical anchor.</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Acronym</th>
+                  <th scope="col">First-Occurrence Gloss &amp; Primary Anchor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>EQ-5D</code></td>
+                  <td>EuroQol 5-Dimension health utility index (<span class="tabular-nums">0.469</span> mean / <span class="tabular-nums">-0.29</span> disutility; <code>PMID: 26147503</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>PEM</code></td>
+                  <td>Post-exertional malaise: hallmark delayed (<span class="tabular-nums">12-72 h</span>) multisystem collapse after exertion.</td>
+                </tr>
+                <tr>
+                  <td><code>CPET</code></td>
+                  <td>2-day cardiopulmonary exercise testing showing Day-2 VO2 and workload failure (<code>PMID: 38965566</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>DALY</code></td>
+                  <td>Disability-adjusted life year used for NIH burden-to-funding regressions (<code>PMID: 32568148</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>RCDC</code></td>
+                  <td>NIH Research, Condition, and Disease Categorization spending taxonomy (<span class="tabular-nums">$12M</span> FY2025).</td>
+                </tr>
+                <tr>
+                  <td><code>GWAS</code></td>
+                  <td>Genome-wide association study (DecodeME: 8 neural/immune loci across <span class="tabular-nums">15,579</span> cases).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Verified Palette & Contrast Matrix -->
+    <section id="palette" class="portal-section" aria-labelledby="heading-palette">
+      <div class="section-intro">
+        <h2 id="heading-palette" class="section-title">Verified low-glare palette and contrast matrix</h2>
+        <p class="section-lead">Every surface sits inside the ME/CFS photophobia and anti-halation envelope: Light canvases stay within <span class="tabular-nums">73.3% to 82.9% L</span>, Dark surfaces stay within <span class="tabular-nums">16.5% to 22.7% L</span>, and pure white (100% L) is forbidden everywhere.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel specimen-light">
+          <h3 class="panel-title">Light mode (Mineral-Eucalyptus Pale)</h3>
+          <div class="swatch-grid">
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #C2CBC8; color: #111817;">Canvas</div>
+              <div class="swatch-meta">
+                <strong><code>--bg</code></strong>
+                <span class="tabular-nums"><code>#C2CBC8</code> &middot; 77.8% L</span>
+                <span class="tabular-nums"><code>--text</code> CR 10.86:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #CFD8D5; color: #111817;">Surface</div>
+              <div class="swatch-meta">
+                <strong><code>--surface</code></strong>
+                <span class="tabular-nums"><code>#CFD8D5</code> &middot; 82.9% L</span>
+                <span class="tabular-nums"><code>--text</code> CR 12.37:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #B6C0BC; color: #111817;">Recessed</div>
+              <div class="swatch-meta">
+                <strong><code>--surface-alt</code></strong>
+                <span class="tabular-nums"><code>#B6C0BC</code> &middot; 73.3% L</span>
+                <span class="tabular-nums"><code>--text</code> CR 9.65:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #111817; color: #CFD8D5;">Primary Ink</div>
+              <div class="swatch-meta">
+                <strong><code>--text</code></strong>
+                <span class="tabular-nums"><code>#111817</code> &middot; 8.0% L</span>
+                <span class="tabular-nums">AAA min 9.65:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #0A4E4B; color: #CFD8D5;">Brand Teal</div>
+              <div class="swatch-meta">
+                <strong><code>--accent</code></strong>
+                <span class="tabular-nums"><code>#0A4E4B</code> &middot; 17.3% L</span>
+                <span class="tabular-nums">AA min 5.11:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #103F75; color: #CFD8D5;">Science Blue</div>
+              <div class="swatch-meta">
+                <strong><code>--link</code></strong>
+                <span class="tabular-nums"><code>#103F75</code> &middot; 26.1% L</span>
+                <span class="tabular-nums">AA min 5.66:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #0C5237; color: #CFD8D5;">Emerald</div>
+              <div class="swatch-meta">
+                <strong><code>--accent-alt</code></strong>
+                <span class="tabular-nums"><code>#0C5237</code> &middot; 18.4% L</span>
+                <span class="tabular-nums">AA min 4.94:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #7D1B24; color: #CFD8D5;">Alert Crimson</div>
+              <div class="swatch-meta">
+                <strong><code>--danger</code></strong>
+                <span class="tabular-nums"><code>#7D1B24</code> &middot; 29.8% L</span>
+                <span class="tabular-nums">AA min 5.48:1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel specimen-dark">
+          <h3 class="panel-title">Dark mode (Anti-Halation Lifted Slate)</h3>
+          <div class="swatch-grid">
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #273136; color: #D4E0DE;">Canvas</div>
+              <div class="swatch-meta">
+                <strong><code>--bg</code></strong>
+                <span class="tabular-nums"><code>#273136</code> &middot; 18.2% L</span>
+                <span class="tabular-nums"><code>--text</code> CR 9.83:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #313D43; color: #D4E0DE;">Surface</div>
+              <div class="swatch-meta">
+                <strong><code>--surface</code></strong>
+                <span class="tabular-nums"><code>#313D43</code> &middot; 22.7% L</span>
+                <span class="tabular-nums"><code>--text</code> CR 8.26:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #232D31; color: #D4E0DE;">Recessed</div>
+              <div class="swatch-meta">
+                <strong><code>--surface-alt</code></strong>
+                <span class="tabular-nums"><code>#232D31</code> &middot; 16.5% L</span>
+                <span class="tabular-nums"><code>--text</code> CR 10.41:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #D4E0DE; color: #273136;">Chalk Ink</div>
+              <div class="swatch-meta">
+                <strong><code>--text</code></strong>
+                <span class="tabular-nums"><code>#D4E0DE</code> &middot; 85.5% L</span>
+                <span class="tabular-nums">AAA min 8.26:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #76D4CE; color: #273136;">Brand Teal</div>
+              <div class="swatch-meta">
+                <strong><code>--accent</code></strong>
+                <span class="tabular-nums"><code>#76D4CE</code> &middot; 64.7% L</span>
+                <span class="tabular-nums">AA min 6.43:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #8AC2FA; color: #273136;">Science Blue</div>
+              <div class="swatch-meta">
+                <strong><code>--link</code></strong>
+                <span class="tabular-nums"><code>#8AC2FA</code> &middot; 76.1% L</span>
+                <span class="tabular-nums">AA min 5.95:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #7AD4AA; color: #273136;">Emerald</div>
+              <div class="swatch-meta">
+                <strong><code>--accent-alt</code></strong>
+                <span class="tabular-nums"><code>#7AD4AA</code> &middot; 65.5% L</span>
+                <span class="tabular-nums">AA min 6.29:1</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background-color: #F59C98; color: #273136;">Alert Coral</div>
+              <div class="swatch-meta">
+                <strong><code>--danger</code></strong>
+                <span class="tabular-nums"><code>#F59C98</code> &middot; 77.8% L</span>
+                <span class="tabular-nums">AA min 5.37:1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Python-verified WCAG 2.1 contrast matrix across all 3 surfaces</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Role</th>
+                <th scope="col">Light Hex</th>
+                <th scope="col">Light L%</th>
+                <th scope="col">Light min CR</th>
+                <th scope="col">Dark Hex</th>
+                <th scope="col">Dark L%</th>
+                <th scope="col">Dark min CR</th>
+                <th scope="col">Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--bg</code></td><td>Primary canvas</td><td><code>#C2CBC8</code></td><td>77.8%</td><td>Envelope</td><td><code>#273136</code></td><td>18.2%</td><td>Envelope</td><td>Light 74-82% / Dark 16-22%</td></tr>
+              <tr><td><code>--surface</code></td><td>Elevated reading &amp; chart frame</td><td><code>#CFD8D5</code></td><td>82.9%</td><td>Envelope</td><td><code>#313D43</code></td><td>22.7%</td><td>Envelope</td><td>Light &lt;=85% / Dark 20.5-25%</td></tr>
+              <tr><td><code>--surface-alt</code></td><td>Recessed rail &amp; table strip</td><td><code>#B6C0BC</code></td><td>73.3%</td><td>Envelope</td><td><code>#232D31</code></td><td>16.5%</td><td>Envelope</td><td>Light 70-77.5% / Dark 16-20%</td></tr>
+              <tr><td><code>--border</code></td><td>Subtle 1px structural hairline</td><td><code>#94A19C</code></td><td>60.6%</td><td>1.44:1</td><td><code>#485860</code></td><td>32.9%</td><td>1.51:1</td><td>Hairline</td></tr>
+              <tr><td><code>--border-strong</code></td><td>Input &amp; high-clarity divider</td><td><code>#465550</code></td><td>30.4%</td><td>4.21:1</td><td><code>#8A9EA6</code></td><td>59.6%</td><td>4.00:1</td><td>&gt;= 3.0:1 UI</td></tr>
+              <tr><td><code>--focus-ring</code></td><td>2px keyboard focus outline</td><td><code>#103F75</code></td><td>26.1%</td><td>5.66:1</td><td><code>#8AC2FA</code></td><td>76.1%</td><td>5.95:1</td><td>&gt;= 3.0:1 UI</td></tr>
+              <tr><td><code>--text</code></td><td>Primary body &amp; heading ink</td><td><code>#111817</code></td><td>8.0%</td><td><strong>9.65:1</strong></td><td><code>#D4E0DE</code></td><td>85.5%</td><td><strong>8.26:1</strong></td><td>&gt;= 7.0:1 AAA</td></tr>
+              <tr><td><code>--text-secondary</code></td><td>Supporting copy &amp; captions</td><td><code>#222F2C</code></td><td>15.9%</td><td>7.45:1</td><td><code>#BDCCC9</code></td><td>77.1%</td><td>6.73:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--muted</code></td><td>Metadata, axis ticks, timestamps</td><td><code>#344440</code></td><td>23.5%</td><td>5.50:1</td><td><code>#A3B5B2</code></td><td>67.5%</td><td>5.22:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--link</code></td><td>Hyperlinks &amp; citations</td><td><code>#103F75</code></td><td>26.1%</td><td>5.66:1</td><td><code>#8AC2FA</code></td><td>76.1%</td><td>5.95:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--accent</code></td><td>Primary brand teal</td><td><code>#0A4E4B</code></td><td>17.3%</td><td>5.11:1</td><td><code>#76D4CE</code></td><td>64.7%</td><td>6.43:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--accent-alt</code></td><td>Positive / replicated signal</td><td><code>#0C5237</code></td><td>18.4%</td><td>4.94:1</td><td><code>#7AD4AA</code></td><td>65.5%</td><td>6.29:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--warn</code></td><td>Provisional / contested warning</td><td><code>#663E05</code></td><td>21.0%</td><td>4.99:1</td><td><code>#EBB96B</code></td><td>67.1%</td><td>6.22:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--danger</code></td><td>Focal severity / deficit alert</td><td><code>#7D1B24</code></td><td>29.8%</td><td>5.48:1</td><td><code>#F59C98</code></td><td>77.8%</td><td>5.37:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--chart-1..3</code></td><td>Primary, secondary, focal series</td><td><code>#0A4E4B</code> / <code>#103F75</code> / <code>#7D1B24</code></td><td>17-30%</td><td>5.11:1+</td><td><code>#76D4CE</code> / <code>#8AC2FA</code> / <code>#F59C98</code></td><td>65-78%</td><td>5.37:1+</td><td>&gt;= 3.0:1 Chart</td></tr>
+              <tr><td><code>--chart-muted</code></td><td>Peer-disease comparator baseline</td><td><code>#4B5A56</code></td><td>32.4%</td><td>3.89:1</td><td><code>#92A6A2</code></td><td>61.2%</td><td>4.36:1</td><td>&gt;= 3.0:1 Chart</td></tr>
+              <tr><td><code>--badge-text / -bg</code></td><td>Teal status surface pair</td><td><code>#093836</code> / <code>#AFC3C0</code></td><td>Pair</td><td>6.99:1</td><td><code>#9CE5E0</code> / <code>#204347</code></td><td>Pair</td><td>7.52:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--badge-blue-text / -bg</code></td><td>Blue citation surface pair</td><td><code>#0E3460</code> / <code>#B0C1D6</code></td><td>Pair</td><td>6.82:1</td><td><code>#A9D3FC</code> / <code>#213B59</code></td><td>Pair</td><td>7.31:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--badge-warn-text / -bg</code></td><td>Warning status surface pair</td><td><code>#543202</code> / <code>#CFC1A8</code></td><td>Pair</td><td>6.46:1</td><td><code>#F2CA85</code> / <code>#4A3A1E</code></td><td>Pair</td><td>7.08:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--badge-danger-text / -bg</code></td><td>Hard constraint surface pair</td><td><code>#69131B</code> / <code>#D1B5B9</code></td><td>Pair</td><td>6.45:1</td><td><code>#F8B3B0</code> / <code>#52282C</code></td><td>Pair</td><td>7.10:1</td><td>&gt;= 4.5:1 AA</td></tr>
+              <tr><td><code>--btn-primary-text / -bg</code></td><td>Primary action button pair</td><td><code>#D8E0E9</code> / <code>#15324C</code></td><td>Pair</td><td>9.90:1</td><td><code>#161E29</code> / <code>#8AC2FA</code></td><td>Pair</td><td>8.93:1</td><td>&gt;= 4.5:1 AA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Typography, Grid & Hairline Specimen -->
+    <section id="typography" class="portal-section" aria-labelledby="heading-typography">
+      <div class="section-intro">
+        <h2 id="heading-typography" class="section-title">Typography, 4px/8px grid, and hairline specimen</h2>
+        <p class="section-lead">100% self-hosted OFL <code>.woff2</code> fonts with <code>font-synthesis: none</code>, strictly bundled weights, tabular numerals, and a capped <span class="tabular-nums">62ch</span> reading measure.</p>
+      </div>
+
+      <div class="three-col-grid">
+        <article class="panel">
+          <h3 class="panel-title">Newsreader (Display)</h3>
+          <p class="specimen-display">ME/CFS disables worse than stroke while receiving $3.64 per patient from NIH.</p>
+          <p class="specimen-display-italic">Italic emphasis at 400 weight for editorial attribution.</p>
+          <p class="text-secondary">Bundled weights only: <code>400</code>, <code>400 italic</code>, <code>500</code>, <code>600</code>. Never use <code>700</code>.</p>
+        </article>
+
+        <article class="panel">
+          <h3 class="panel-title">Atkinson Hyperlegible (Body &amp; UI)</h3>
+          <p>Designed for impaired vision and cognitive fatigue: unambiguous letterforms, generous <span class="tabular-nums">1.64</span> leading, and crisp <strong>700 bold</strong> anchors.</p>
+          <p class="tabular-nums"><strong>Tabular KPIs:</strong> 3.3M &middot; -0.29 &middot; 69 / 1,034 (6.67%) &middot; $12M</p>
+          <p class="text-secondary">Bundled weights only: <code>400</code> and <code>700</code> normal. Never use <code>500</code>, <code>600</code>, or italic.</p>
+        </article>
+
+        <article class="panel">
+          <h3 class="panel-title">IBM Plex Mono (Provenance)</h3>
+          <p class="mono-specimen">PMID: 38965566<br>DOI: 10.1101/2025.08.06.25333109<br>NCT02229942 &middot; --surface: #CFD8D5</p>
+          <p class="text-secondary">Scoped strictly to literal identifiers, CSS tokens, URL slugs, and code tags. Bundled: <code>400</code>, <code>500</code>, <code>600</code> normal.</p>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-head-row">
+            <h3 class="panel-title">Interactive 62ch reading sheet and A / A+ preview</h3>
+            <button type="button" data-scale-mirror class="ctrl-btn" aria-pressed="false">Preview: A (16px) / A+ (18.4px)</button>
+          </div>
+          <div class="reading-measure">
+            <p>Two-day cardiopulmonary exercise testing (CPET) measures objective metabolic and workload collapse on Day 2 that sedentary control cohorts do not reproduce (<code>PMID: 38965566</code>, <span class="tabular-nums">N = 155</span>). Pairing clinical disutility (<span class="tabular-nums">-0.29</span> EuroQol 5-Dimension index, <code>EQ-5D</code>) with the <span class="tabular-nums">$36-$51B/yr</span> pre-COVID economic burden makes institutional underfunding immediately legible to policymakers.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Grid, hairline, radius, and motion contract</h3>
+          <ul class="clean-list">
+            <li><strong>Spacing grid:</strong> Multiples of <span class="tabular-nums">4px</span> and <span class="tabular-nums">8px</span> only (<code>4, 8, 12, 16, 24, 32, 48, 64px</code>).</li>
+            <li><strong>Depth via hairlines:</strong> <code>1px solid var(--border)</code> and surface luminance steps only; zero blurred <code>box-shadow</code>, zero glassmorphism.</li>
+            <li><strong>Concentric radii:</strong> <code>4px</code> on outer frames and dialogs; <code>2px</code> on nested buttons, inputs, and code tags.</li>
+            <li><strong>Vestibular motion discipline:</strong> Explicit-property transitions at <span class="tabular-nums">160ms</span> ease-out, <span class="tabular-nums">0ms</span> on Light/Dark and A/A+ toggles, and <span class="tabular-nums">0ms</span> under <code>prefers-reduced-motion: reduce</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Brand Board, HD Core Logos & SVG Micro-Icons -->
+    <section id="logos" class="portal-section" aria-labelledby="heading-logos">
+      <div class="section-intro">
+        <h2 id="heading-logos" class="section-title">Brand board, HD core logos, and dual-scale SVG marks</h2>
+        <p class="section-lead">HD raster plates serve brand boards, OpenGraph cards, and print covers, while CSS-token inline SVGs and dual-mode micro-icons drive web mastheads and browser favicons.</p>
+      </div>
+
+      <div class="plate-grid plate-grid-3">
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/brand-board-master.png"
+            data-plate-title="Consolidated Master Brand Board"
+            data-plate-caption="Unified Mineral-Eucalyptus Pale specification board combining Light and Dark tokens, typography hierarchy, logo lockups, and 1px hairline grammar."
+            data-plate-meta="Aspect 16:9 | Ground #C2CBC8 | Stage 2 Phase A">
+            <img src="./assets/brand-board-master.png" alt="samilab consolidated master brand board showing Light and Dark swatches, typography, and S-helix logo lockups on #C2CBC8 ground" width="1408" height="792">
+          </button>
+          <div class="plate-body">
+            <h3>Master brand board</h3>
+            <p class="plate-meta"><code>brand-board-master.png</code> &middot; <span class="tabular-nums">16:9</span> &middot; Ground <code>#C2CBC8</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/logo-core-light.png"
+            data-plate-title="HD Core Horizontal Logo (Light Pale Edition)"
+            data-plate-caption="Refined S + DNA double helix + AI data graph emblem paired with the samilab wordmark (sami #111817, lab #0A4E4B) and ME/CFS RESEARCH AI &amp; DATA subtitle."
+            data-plate-meta="Aspect 16:9 | Ground #CFD8D5 | Minimum width 240px with subtitle">
+            <img src="./assets/logo-core-light.png" alt="samilab HD horizontal logo on low-glare Light #CFD8D5 ground" width="1408" height="792">
+          </button>
+          <div class="plate-body">
+            <h3>HD core logo (Light Pale)</h3>
+            <p class="plate-meta"><code>logo-core-light.png</code> &middot; <span class="tabular-nums">16:9</span> &middot; Ground <code>#CFD8D5</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/logo-core-dark.png"
+            data-plate-title="HD Core Horizontal Logo (Anti-Halation Dark)"
+            data-plate-caption="Anti-halation Dark lockup rendered on lifted slate #273136 with soft chalk #D4E0DE and matte mineral teal #76D4CE, zero neon bloom."
+            data-plate-meta="Aspect 16:9 | Ground #273136 | Anti-halation chalk ink">
+            <img src="./assets/logo-core-dark.png" alt="samilab HD horizontal logo on anti-halation Dark #273136 ground" width="1408" height="792">
+          </button>
+          <div class="plate-body">
+            <h3>HD core logo (Dark)</h3>
+            <p class="plate-meta"><code>logo-core-dark.png</code> &middot; <span class="tabular-nums">16:9</span> &middot; Ground <code>#273136</code></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel specimen-light">
+          <h3 class="panel-title">Inline SVG micro-marks on Light surface (<code>#CFD8D5</code>)</h3>
+          <div class="svg-specimen-row">
+            <div class="svg-tile">
+              <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="16px Light micro-mark">
+                <line x1="5.5" y1="5.5" x2="10.5" y2="5.5" stroke="var(--border-strong)" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="5.5" y1="10.5" x2="10.5" y2="10.5" stroke="var(--border-strong)" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M4.5 4C7.5 5 11.5 4.5 11.5 6.5M4.5 9.5C4.5 11.5 8.5 11 11.5 12" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M11.5 2.5C8 1.5 4 3 4 5.5C4 8 12 8 12 10.5C12 13 8 14.5 4.5 13.5" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round"/>
+                <circle cx="11.5" cy="2.5" r="1.75" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+                <circle cx="4.5" cy="13.5" r="1.75" fill="var(--surface)" stroke="var(--link)" stroke-width="1.4"/>
+              </svg>
+              <span class="tabular-nums">16px</span>
+            </div>
+            <div class="svg-tile">
+              <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="32px Light micro-mark">
+                <line x1="22" y1="6" x2="27" y2="10" stroke="var(--accent-alt)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="11" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="19" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="11" y1="11" x2="21" y2="11" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="12" y1="16" x2="20" y2="16" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="11" y1="21" x2="21" y2="21" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M10 7.5C15 10 23 9 23 12.5M9 19.5C9 23 17 22 22 24.5" fill="none" stroke="var(--link)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M22 6C15 4 9 6.5 9 11.5C9 16 23 16 23 20.5C23 25.5 17 28 10 26" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="22" cy="6" r="2.3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.7"/>
+                <circle cx="27" cy="10" r="1.9" fill="var(--surface)" stroke="var(--accent-alt)" stroke-width="1.5"/>
+                <circle cx="5" cy="14" r="2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="2.1" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+                <circle cx="10" cy="26" r="2.3" fill="var(--surface)" stroke="var(--link)" stroke-width="1.7"/>
+              </svg>
+              <span class="tabular-nums">32px</span>
+            </div>
+            <div class="svg-tile">
+              <svg viewBox="0 0 32 32" width="64" height="64" role="img" aria-label="64px Light inspection mark">
+                <line x1="22" y1="6" x2="27" y2="10" stroke="var(--accent-alt)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="11" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="19" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="11" y1="11" x2="21" y2="11" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="12" y1="16" x2="20" y2="16" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="11" y1="21" x2="21" y2="21" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M10 7.5C15 10 23 9 23 12.5M9 19.5C9 23 17 22 22 24.5" fill="none" stroke="var(--link)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M22 6C15 4 9 6.5 9 11.5C9 16 23 16 23 20.5C23 25.5 17 28 10 26" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="22" cy="6" r="2.3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.7"/>
+                <circle cx="27" cy="10" r="1.9" fill="var(--surface)" stroke="var(--accent-alt)" stroke-width="1.5"/>
+                <circle cx="5" cy="14" r="2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="2.1" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+                <circle cx="10" cy="26" r="2.3" fill="var(--surface)" stroke="var(--link)" stroke-width="1.7"/>
+              </svg>
+              <span class="tabular-nums">64px</span>
+            </div>
+            <div class="svg-tile">
+              <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="32px Light favicon geometry">
+                <rect x="1" y="1" width="30" height="30" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+                <line x1="6.5" y1="14.5" x2="10" y2="12" stroke="var(--link)" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="6.5" y1="14.5" x2="10" y2="18.5" stroke="var(--link)" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="11.5" y1="11.5" x2="20.5" y2="11.5" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="12.5" y1="16" x2="19.5" y2="16" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="11.5" y1="20.5" x2="20.5" y2="20.5" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M11 8.5C15.5 10.5 22 9.5 22 13M10 19C10 22.5 16.5 21.5 21 23.5" fill="none" stroke="var(--link)" stroke-width="1.65" stroke-linecap="round"/>
+                <path d="M21.5 7C15.5 5 10 7.5 10 12C10 16 22 16 22 20C22 24.5 16.5 27 10.5 25" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="21.5" cy="7" r="2.1" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+                <circle cx="6.5" cy="14.5" r="1.8" fill="var(--surface)" stroke="var(--link)" stroke-width="1.4"/>
+                <circle cx="16" cy="16" r="1.9" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/>
+                <circle cx="10.5" cy="25" r="2.1" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+              </svg>
+              <span>Favicon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel specimen-dark">
+          <h3 class="panel-title">Inline SVG micro-marks on Dark surface (<code>#273136</code>)</h3>
+          <div class="svg-specimen-row">
+            <div class="svg-tile">
+              <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="16px Dark micro-mark">
+                <line x1="5.5" y1="5.5" x2="10.5" y2="5.5" stroke="var(--border-strong)" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="5.5" y1="10.5" x2="10.5" y2="10.5" stroke="var(--border-strong)" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M4.5 4C7.5 5 11.5 4.5 11.5 6.5M4.5 9.5C4.5 11.5 8.5 11 11.5 12" fill="none" stroke="var(--link)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M11.5 2.5C8 1.5 4 3 4 5.5C4 8 12 8 12 10.5C12 13 8 14.5 4.5 13.5" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round"/>
+                <circle cx="11.5" cy="2.5" r="1.75" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+                <circle cx="4.5" cy="13.5" r="1.75" fill="var(--surface)" stroke="var(--link)" stroke-width="1.4"/>
+              </svg>
+              <span class="tabular-nums">16px</span>
+            </div>
+            <div class="svg-tile">
+              <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="32px Dark micro-mark">
+                <line x1="22" y1="6" x2="27" y2="10" stroke="var(--accent-alt)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="11" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="19" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="11" y1="11" x2="21" y2="11" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="12" y1="16" x2="20" y2="16" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="11" y1="21" x2="21" y2="21" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M10 7.5C15 10 23 9 23 12.5M9 19.5C9 23 17 22 22 24.5" fill="none" stroke="var(--link)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M22 6C15 4 9 6.5 9 11.5C9 16 23 16 23 20.5C23 25.5 17 28 10 26" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="22" cy="6" r="2.3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.7"/>
+                <circle cx="27" cy="10" r="1.9" fill="var(--surface)" stroke="var(--accent-alt)" stroke-width="1.5"/>
+                <circle cx="5" cy="14" r="2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="2.1" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+                <circle cx="10" cy="26" r="2.3" fill="var(--surface)" stroke="var(--link)" stroke-width="1.7"/>
+              </svg>
+              <span class="tabular-nums">32px</span>
+            </div>
+            <div class="svg-tile">
+              <svg viewBox="0 0 32 32" width="64" height="64" role="img" aria-label="64px Dark inspection mark">
+                <line x1="22" y1="6" x2="27" y2="10" stroke="var(--accent-alt)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="11" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="5" y1="14" x2="9" y2="19" stroke="var(--link)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="11" y1="11" x2="21" y2="11" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="12" y1="16" x2="20" y2="16" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="11" y1="21" x2="21" y2="21" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M10 7.5C15 10 23 9 23 12.5M9 19.5C9 23 17 22 22 24.5" fill="none" stroke="var(--link)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M22 6C15 4 9 6.5 9 11.5C9 16 23 16 23 20.5C23 25.5 17 28 10 26" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="22" cy="6" r="2.3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.7"/>
+                <circle cx="27" cy="10" r="1.9" fill="var(--surface)" stroke="var(--accent-alt)" stroke-width="1.5"/>
+                <circle cx="5" cy="14" r="2" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="2.1" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+                <circle cx="10" cy="26" r="2.3" fill="var(--surface)" stroke="var(--link)" stroke-width="1.7"/>
+              </svg>
+              <span class="tabular-nums">64px</span>
+            </div>
+            <div class="svg-tile">
+              <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="32px Dark favicon geometry">
+                <rect x="1" y="1" width="30" height="30" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+                <line x1="6.5" y1="14.5" x2="10" y2="12" stroke="var(--link)" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="6.5" y1="14.5" x2="10" y2="18.5" stroke="var(--link)" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="11.5" y1="11.5" x2="20.5" y2="11.5" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="12.5" y1="16" x2="19.5" y2="16" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="11.5" y1="20.5" x2="20.5" y2="20.5" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M11 8.5C15.5 10.5 22 9.5 22 13M10 19C10 22.5 16.5 21.5 21 23.5" fill="none" stroke="var(--link)" stroke-width="1.65" stroke-linecap="round"/>
+                <path d="M21.5 7C15.5 5 10 7.5 10 12C10 16 22 16 22 20C22 24.5 16.5 27 10.5 25" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="21.5" cy="7" r="2.1" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+                <circle cx="6.5" cy="14.5" r="1.8" fill="var(--surface)" stroke="var(--link)" stroke-width="1.4"/>
+                <circle cx="16" cy="16" r="1.9" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/>
+                <circle cx="10.5" cy="25" r="2.1" fill="var(--surface)" stroke="var(--link)" stroke-width="1.5"/>
+              </svg>
+              <span>Favicon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Standalone SVG files, minimum sizes, and clearspace rules</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Asset / Lockup</th>
+                <th scope="col">Minimum Size</th>
+                <th scope="col">Clearspace Rule</th>
+                <th scope="col">Canonical Usage &amp; Standalone Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Favicon / Micro-Mark (<code>16x16</code>)</td>
+                <td><span class="tabular-nums">16x16 px</span></td>
+                <td><span class="tabular-nums">2px</span> pad inside browser chrome</td>
+                <td>Browser tab icons, dense table anchors &middot; <a href="./assets/samilab-mark-16.svg">samilab-mark-16.svg</a></td>
+              </tr>
+              <tr>
+                <td>Compact Header Emblem (<code>32x32</code>)</td>
+                <td><span class="tabular-nums">24x24 px</span> (<span class="tabular-nums">32px</span> desktop)</td>
+                <td><span class="tabular-nums">0.5x</span> emblem width (<span class="tabular-nums">&gt;=16px</span>)</td>
+                <td>Web mastheads (CSS-token inline SVG) &middot; <a href="./assets/samilab-mark-32.svg">samilab-mark-32.svg</a></td>
+              </tr>
+              <tr>
+                <td>Browser SVG Favicon</td>
+                <td><span class="tabular-nums">16px</span> to <span class="tabular-nums">32px</span></td>
+                <td>Rounded <span class="tabular-nums">6px</span> backing plate</td>
+                <td><code>&lt;link rel="icon" type="image/svg+xml"&gt;</code> &middot; <a href="./assets/samilab-favicon.svg">samilab-favicon.svg</a></td>
+              </tr>
+              <tr>
+                <td>Horizontal Wordmark Lockup</td>
+                <td><span class="tabular-nums">140px</span> (<span class="tabular-nums">240px</span> w/ subtitle)</td>
+                <td><span class="tabular-nums">0.5x</span> emblem height all sides</td>
+                <td>Press kits, OpenGraph cards, print/PDF covers. Never place on pure white (100% L) or add neon glow.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Multidimensional Infographic Atlas (7 Plates) -->
+    <section id="infographics" class="portal-section" aria-labelledby="heading-infographics">
+      <div class="section-intro">
+        <h2 id="heading-infographics" class="section-title">Multidimensional infographic atlas (7 flagship plates)</h2>
+        <p class="section-lead">Engineered for an indifferent first-time visitor with zero prior context: four Python-verified, data-driven multidimensional briefs making the active negative-return failure and guaranteed biomedical ROI unmistakable in seconds, paired with three Nano Banana editorial concept compass plates.</p>
+      </div>
+
+      <div class="cold-reader-banner">
+        <h3 class="panel-title">Cold-reader core thesis: Active Negative Return &lt; Passive Inaction &lt;&lt; Bold Biomedical Investment</h3>
+        <p>Current spending is not passive neglect. Health systems spend billions on uncurative visits (<span class="tabular-nums">12.1</span> GP + <span class="tabular-nums">10.6</span> specialist visits/yr), <span class="tabular-nums">6.7-year</span> diagnostic delays (<span class="tabular-nums">90.5%</span> dismissed as psychosomatic), harmful Graded Exercise Therapy (<span class="tabular-nums">54%–74%</span> worsened across <span class="tabular-nums">n = 18,093</span>), and rehab trials (<span class="tabular-nums">30.8%</span> ME/CFS; #1 2026 Long COVID class) — pushing patients into severe disability where indirect costs multiply <span class="tabular-nums">2.27x</span>. Meanwhile, even a <span class="tabular-nums">$1B/yr</span> biomedical moonshot (<span class="tabular-nums">83x</span> current <span class="tabular-nums">$12M</span> NIH) is <span class="tabular-nums">&lt;0.7%</span> of annual post-COVID US losses and breaks even at <span class="tabular-nums">&lt;1%</span> disability reduction.</p>
+      </div>
+
+      <div class="subsection-header">
+        <h3 class="subsection-title">Cold-reader &amp; negative-return multidimensional briefs (4 Python-verified data plates)</h3>
+        <p class="text-secondary">Rendered directly from verified primary data in <a href="./RESEARCH-SOURCES.json">RESEARCH-SOURCES.json</a> (<span class="tabular-nums">50</span> CC0 sources) and <a href="../mecfs-macro-brief.md">mecfs-macro-brief.md</a> via <code>scripts/render_cold_reader_plates.py</code>. Click any plate for full-resolution lightbox inspection.</p>
+      </div>
+
+      <div class="plate-grid plate-grid-2">
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-cold-reader-60s.png"
+            data-plate-title="Multidimensional Brief 7: ME/CFS in 30 Seconds (Cold-Reader Synthesis)"
+            data-plate-caption="Zero-jargon four-step visual brief for first-time visitors: (1) Proven biology (DecodeME 8 neural/immune loci, 2-day CPET collapse, muscle tissue damage), (2) Worse than stroke (EQ-5D -0.29, 89% to 35% employment), (3) Active negative return (<1% YLD funding, 54-74% GET harm, 2.27x severity cost jump), and (4) Why any biomedical budget pays back (<0.7% of annual loss), anchored by a plain-English 6-term micro-glossary."
+            data-plate-meta="Aspect 3:2 | 1920x1280 Retina | Ground #CFD8D5 | Python-Verified Primary Data">
+            <img src="./assets/infographic-cold-reader-60s.png" alt="Zero-jargon 30-second multidimensional ME/CFS briefing covering biology, severity, negative-return spending, and biomedical ROI with inline 6-term glossary" width="1920" height="1280">
+          </button>
+          <div class="plate-body">
+            <h3>ME/CFS in 30 seconds (zero-jargon cold reader)</h3>
+            <p>Four-column zero-context synthesis answering what it is, how severe it is, why today's model actively worsens outcomes, and why bold biomedical funding always wins, plus a 6-term plain-English glossary.</p>
+            <p class="plate-meta"><code>DecodeME 2025</code> &middot; <code>PMID: 26147503</code> &middot; <code>41917225</code> &middot; <code>39024303</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-three-scenarios.png"
+            data-plate-title="Multidimensional Brief 4: Three-Scenario Economic Reality"
+            data-plate-caption="Compares Scenario 1 (Today's Active Denial &amp; Negative Return — worse than passive inaction), Scenario 2 (Passive Inaction — permanent $149-$362B/yr post-COVID drain), and Scenario 3 (Bold Biomedical Investment), paired with an exact undistorted linear scale ($0 to $149B/yr floor) proving even an HIV-scale $3.2B/yr effort costs <2.2% of annual losses and a $1B/yr moonshot breaks even below 0.7% disability reduction."
+            data-plate-meta="Aspect 3:2 | 1920x1280 Retina | Ground #CFD8D5 | Exact Linear Scale + Gandjour 2024">
+            <img src="./assets/infographic-three-scenarios.png" alt="Three-scenario economic chart comparing active negative-return spending, passive inaction, and bold biomedical investment on an exact linear $0 to $149B scale" width="1920" height="1280">
+          </button>
+          <div class="plate-body">
+            <h3>Three-scenario economic proof (negative return vs. moonshot)</h3>
+            <p>Explicitly separates today's <strong>active negative-return model</strong> from passive inaction and proves on an exact linear scale that a <span class="tabular-nums">$1B/yr</span> moonshot (<span class="tabular-nums">0.67%</span> of loss) or <span class="tabular-nums">$3.2B/yr</span> HIV-scale effort (<span class="tabular-nums">2.15%</span>) sits far below inaction.</p>
+            <p class="plate-meta"><code>Mirin 2022</code> &middot; <code>PMID: 39024303</code> &middot; <code>38011828</code> &middot; <code>28847166</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-negative-return-loop.png"
+            data-plate-title="Multidimensional Brief 5: Anatomy of Active Negative Return"
+            data-plate-caption="Five empirically linked failure stages showing how current spending worsens outcomes: (1) 90.5% told psychosomatic / 6.7-yr delay / 11.1 visits (Tschopp 2023), (2) Delay lowers recovery odds OR=0.98 (Ghali 2022) &amp; invalidation trauma across N=11,307 (Bontempo 2025), (3) Paid direct spend (AUD $23k/pt) + GET worsening 54-74% (Geraghty 2019), (4) Severe disability multiplying indirect cost 2.27x (Zhao 2023), and (5) Family spillover across 1,418 pairs (Vyas 2022) + 30.8% rehab trials &amp; #1 2026 Long COVID exercise class (Shan 2026)."
+            data-plate-meta="Aspect 3:2 | 1920x1280 Retina | Ground #CFD8D5 | 5-Stage Verified Causal Chain">
+            <img src="./assets/infographic-negative-return-loop.png" alt="Five-stage causal chain detailing how diagnostic dismissal, harmful graded exercise therapy, 2.27x severe disability cost escalation, and rehab trial waste produce a net negative return" width="1920" height="1280">
+          </button>
+          <div class="plate-body">
+            <h3>How current healthcare spends billions for negative return</h3>
+            <p>Five verified causal links tracing dismissal (<span class="tabular-nums">90.5%</span>), delay (<span class="tabular-nums">6.7 yr</span>, <span class="tabular-nums">OR 0.98</span>), paid GET harm (<span class="tabular-nums">54–74%</span>), the <span class="tabular-nums">2.27x</span> severe-disability cost jump, family spillover, and <span class="tabular-nums">30.8%</span> rehab trial waste.</p>
+            <p class="plate-meta"><code>PMID: 36852237</code> &middot; <code>36292229</code> &middot; <code>40310228</code> &middot; <code>38011828</code> &middot; <code>43214507</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-funding-disability-quadrant.png"
+            data-plate-title="Multidimensional Brief 6: Four-Dimensional Neglect Map (69 NIH Conditions)"
+            data-plate-caption="Left: 4D bubble plot pairing FY2025 NIH RCDC spending (log scale), recruiting Phase 2/3 trials, total ClinicalTrials.gov v2 trials (bubble area), and FDA-approved drugs — isolating ME/CFS alone in the neglect dead-zone ($12M, 9 Ph2/3, 0 drugs) vs. MS ($112M, 2,819 trials, >20 FDA DMTs). Right: Bonuck et al. 2026 (Nature Communications Medicine) showing ME/CFS #1 worst of 69 NIH conditions (<1% YLD-proportionate funding) and a 5.2x male-vs-female funding disparity (p=0.007)."
+            data-plate-meta="Aspect 3:2 | 1920x1280 Retina | Ground #CFD8D5 | Bonuck 2026 + NIH FY25 + CT.gov v2">
+            <img src="./assets/infographic-funding-disability-quadrant.png" alt="Four-dimensional bubble map and 69-condition YLD equity chart isolating ME/CFS at under 1% fair disability funding and zero approved drugs versus Multiple Sclerosis, Lupus, and RA" width="1920" height="1280">
+          </button>
+          <div class="plate-body">
+            <h3>Four-dimensional neglect map (69 NIH conditions)</h3>
+            <p>Plots FY2025 NIH spending, Phase 2/3 trials, total trials (bubble area), and FDA drugs beside <strong>Bonuck et al. 2026</strong> showing ME/CFS #1 last (<span class="tabular-nums">&lt;1%</span> YLD fair share) and a <span class="tabular-nums">5.2x</span> sex-funding disparity.</p>
+            <p class="plate-meta"><code>PMID: 41917225</code> &middot; <code>NIH RePORT FY25</code> &middot; <code>CT.gov v2</code> &middot; <code>PMID: 41080911</code></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="subsection-header">
+        <h3 class="subsection-title">Stage 2A editorial concept compass plates (3 Nano Banana boards)</h3>
+        <p class="text-secondary">Macro art-direction prototypes establishing layout cadence and direct labeling before Phase B live interactive SVG translation.</p>
+      </div>
+
+      <div class="plate-grid plate-grid-3">
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-burden-leverage.png"
+            data-plate-title="Infographic 1: Severity and Fiscal Leverage"
+            data-plate-caption="EQ-5D utility 0.469 (-0.29 disutility, >2x Stroke -0.14), workforce collapse 89% to 35% vs. MS 93% to 60%, and $36-$51B/yr pre-COVID ($149-$362B/yr post-COVID) US toll vs. $12M/yr FY2025 NIH RCDC (>3,000:1), plus EU, UK, AU, and DE scope tags."
+            data-plate-meta="Aspect 3:2 | Ground #CFD8D5 | PMID: 26147503, 29536371, 32568148, 39024303">
+            <img src="./assets/infographic-burden-leverage.png" alt="Editorial infographic comparing ME/CFS EQ-5D disutility -0.29, workforce collapse 89% to 35%, and $36-$51B/yr toll vs. $12M/yr NIH RCDC spending" width="1344" height="896">
+          </button>
+          <div class="plate-body">
+            <h3>Severity and fiscal leverage</h3>
+            <p>Pairs EQ-5D-3L disutility (<span class="tabular-nums">-0.29</span> vs. Stroke <span class="tabular-nums">-0.14</span>) and employment drop (<span class="tabular-nums">89% &rarr; 35%</span>) with the <span class="tabular-nums">&gt;3,000:1</span> US burden-to-NIH spending ratio and international scope tags.</p>
+            <p class="plate-meta"><code>PMID: 26147503</code> &middot; <code>PMID: 29536371</code> &middot; <code>PMID: 32568148</code> &middot; <code>PMID: 39024303</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-trial-rigor-gate.png"
+            data-plate-title="Infographic 2: Clinical Trial Attrition and Bias"
+            data-plate-caption="Conjunctive AND attrition waterfall (1,034 -> 412 -> 168 -> 105 -> 69; step drops -622, -244 unblinded, -63 unverified/unreported, -36; 93.33% attrition), corpus-wide 24.85% (257/1,034) unreported-after-completion and 30.8% (127/412) behavioural/rehab skew callout, 1.06% (11/1,034) severe patient inclusion, and ClinicalTrials.gov v2 comparator (9 unique Ph2/3 ME/CFS vs. 73 MS / 82 Lupus / 63 RA)."
+            data-plate-meta="Aspect 3:2 | Ground #CFD8D5 | ClinicalTrials.gov v2 &amp; PMID: 27127189">
+            <img src="./assets/infographic-trial-rigor-gate.png" alt="Editorial infographic showing 1,034 to 69 clinical trial attrition waterfall, corpus-wide 24.85% non-reporting and 1.06% severe patient erasure callouts, and 9 recruiting Ph2/3 ME/CFS trials vs MS, Lupus, and RA" width="1344" height="896">
+          </button>
+          <div class="plate-body">
+            <h3>Clinical trial attrition and bias</h3>
+            <p>Visualizes the <span class="tabular-nums">1,034 &rarr; 69</span> (<span class="tabular-nums">6.67%</span>) conjunctive <span class="mono-inline">AND</span> attrition gate, corpus-wide <span class="tabular-nums">24.85%</span> non-reporting, <span class="tabular-nums">1.06%</span> severe-patient inclusion, and <span class="tabular-nums">9</span> recruiting Ph2/3 ME/CFS trials.</p>
+            <p class="plate-meta"><code>ClinicalTrials.gov API v2</code> &middot; <code>PMID: 27127189</code></p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/infographic-biological-constraints.png"
+            data-plate-title="Infographic 3: Biological Evidence and Constraints Map"
+            data-plate-caption="10-domain Atlas evidence maturity (283 graded findings: 29 replicated led by vascular 7/24, 58 contested, 21 refuted) anchored to DecodeME GWAS (8 loci, 15,579 cases), Keller 2024 2-day CPET (N=155), Appelman 2024 muscle pathology, and Eckey 2025 (R^2 = 0.68)."
+            data-plate-meta="Aspect 3:2 | Ground #CFD8D5 | DOI: 10.1101/2025.08.06.25333109 &amp; PMID: 38965566, 38177128, 40627388">
+            <img src="./assets/infographic-biological-constraints.png" alt="Editorial infographic mapping 283 graded biological findings across 10 domains anchored by DecodeME GWAS, Keller 2024 CPET, Appelman 2024, and Eckey 2025" width="1344" height="896">
+          </button>
+          <div class="plate-body">
+            <h3>Biological evidence and constraints</h3>
+            <p>Maps <span class="tabular-nums">283</span> graded Atlas findings (<span class="tabular-nums">29</span> replicated, led by vascular <span class="tabular-nums">7/24</span>) alongside DecodeME (<span class="tabular-nums">8</span> loci), Keller 2024 2-day CPET, Appelman 2024, and Eckey 2025 (<span class="tabular-nums">R&sup2; = 0.68</span>).</p>
+            <p class="plate-meta"><code>DOI: 10.1101/2025.08.06.25333109</code> &middot; <code>PMID: 38965566</code> &middot; <code>38177128</code> &middot; <code>40627388</code></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Library-ready verified research ledger (<span class="tabular-nums">50</span> CC0 primary sources)</h3>
+        <p>Every study, live government API query, and clinical guideline supporting all 7 infographics is logged in structured CC0 bibliographic format (strictly zero copyrighted abstracts) in <a href="./RESEARCH-SOURCES.json">RESEARCH-SOURCES.json</a> for direct ingestion into <code>library.samilab.io</code>, alongside the expanded scientific narrative in <a href="../mecfs-macro-brief.md">mecfs-macro-brief.md</a>.</p>
+      </div>
+    </section>
+
+    <!-- Section 6: 4 High-Fidelity Pillar Mockups -->
+    <section id="mockups" class="portal-section" aria-labelledby="heading-mockups">
+      <div class="section-intro">
+        <h2 id="heading-mockups" class="section-title">High-fidelity pillar mockups across Observatory, Library, and Wiki</h2>
+        <p class="section-lead">Four canonical views demonstrating how one token contract adapts cleanly across persuasive Layer 0 broadsheets, 3-Depth study reviews, telemetry cockpits, and Wiki constraint records.</p>
+      </div>
+
+      <!-- Mockup 1: Observatory / with Light/Dark Interactive Plate Switcher -->
+      <article class="panel mockup-featured">
+        <div class="panel-head-row">
+          <div>
+            <h3 class="panel-title">Observatory <code>/</code> (Layer 0 Macro Persuasion): Light and Dark Mirror</h3>
+            <p class="text-secondary">Single-row masthead, 4 macro denominators (<span class="tabular-nums">3.3M</span>, <span class="tabular-nums">-0.29</span>, <span class="tabular-nums">&gt;3,000:1</span>, <span class="tabular-nums">5%</span>), twin-scale <span class="tabular-nums">7+5</span> broadsheet charts, and <span class="tabular-nums">3x2</span> Living Dossier doors.</p>
+          </div>
+          <div class="mockup-controls" role="group" aria-label="Observatory mockup theme variant">
+            <div class="segmented-control">
+              <button type="button" class="seg-btn is-active" data-observatory-theme="light" aria-pressed="true">Light Plate</button>
+              <button type="button" class="seg-btn" data-observatory-theme="dark" aria-pressed="false">Dark Plate</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="observatory-zoom-trigger" class="plate-zoom-trigger plate-zoom-wide"
+          data-plate-src="./assets/mockup-observatory-light.png"
+          data-plate-title="Mockup 1: Observatory / Layer 0 (Low-Glare Light)"
+          data-plate-caption="7+5 broadsheet front page on #C2CBC8 canvas pairing clinical severity (separate EQ-5D -0.29 and SF-36 PCS 26.8 axes) against the >3,000:1 fiscal leverage ratio and 6 Living Dossier portals."
+          data-plate-meta="Aspect 16:9 | Ground #C2CBC8 | WordPress Classic Theme Target">
+          <img id="observatory-img-light" data-obs-plate="light" src="./assets/mockup-observatory-light.png" alt="High-fidelity desktop mockup of samilab Observatory Layer 0 in Low-Glare Light mode" width="1408" height="792">
+          <img id="observatory-img-dark" data-obs-plate="dark" src="./assets/mockup-observatory-dark.png" alt="High-fidelity desktop mockup of samilab Observatory Layer 0 in Anti-Halation Dark mode mirroring the Light layout on #273136 slate" width="1408" height="792" hidden>
+        </button>
+      </article>
+
+      <!-- Mockups 2, 3, 4 -->
+      <div class="plate-grid plate-grid-3">
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/mockup-dossier-3depth.png"
+            data-plate-title="Mockup 2: 3-Depth Dossier and Study Review"
+            data-plate-caption="Keller et al. 2024 2-day CPET review (PMID: 38965566, N=155, Tier A): Layer 1 blunt Verdict Card, Layer 2 62ch analysis with inline Day-2 VO2 chart and acronym glosses, Layer 3 audit drawer, and private 6-button editor governance dock."
+            data-plate-meta="Aspect 3:2 | Ground #C2CBC8 | Keller 2024 (PMID: 38965566)">
+            <img src="./assets/mockup-dossier-3depth.png" alt="Mockup of 3-Depth Study Review for Keller et al. 2024 2-day CPET showing Verdict Card, 62ch analysis, inline chart, and 6-button editor dock" width="1344" height="896">
+          </button>
+          <div class="plate-body">
+            <h3>3-Depth Dossier / Study Review</h3>
+            <p>Keller 2024 (<code>PMID: 38965566</code>): Layer 1 Verdict Card, Layer 2 <span class="tabular-nums">62ch</span> analysis + Day-2 VO2 chart, Layer 3 audit drawer, and private 6-action editor dock.</p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/mockup-library-cockpit.png"
+            data-plate-title="Mockup 3: Scientific Library Telemetry Cockpit"
+            data-plate-caption="Persistent 256px left rail with 6-dimension conjunctive AND gate (320 / 7,653 studies, 69 / 1,034 trials), OWID Chart | Raw Data Table | Citations tabs, Preset A vs. B delta panel, 400 overlap_group-safe cohorts, and CC0 / CC BY 4.0 export."
+            data-plate-meta="Aspect 16:9 | Ground #C2CBC8 | library.samilab.io Read-Only PHP 8.3">
+            <img src="./assets/mockup-library-cockpit.png" alt="Mockup of Scientific Library Telemetry Cockpit with 256px filter rail, AND gate attrition waterfall, Preset A vs B delta, and overlap_group ledger" width="1408" height="792">
+          </button>
+          <div class="plate-body">
+            <h3>Scientific Library Cockpit</h3>
+            <p>Persistent <span class="tabular-nums">256px</span> filter rail, <span class="mono-inline">AND</span> Gate (<span class="tabular-nums">69 / 1,034</span> trials, <span class="tabular-nums">320 / 7,653</span> studies), <span class="tabular-nums">400</span> <code>overlap_group</code> cohorts, <span class="tabular-nums">228</span> datasets, and <span class="mono-inline">CC0 / CC BY 4.0</span> exports.</p>
+          </div>
+        </article>
+
+        <article class="plate-card">
+          <button type="button" class="plate-zoom-trigger"
+            data-plate-src="./assets/mockup-wiki-constraint.png"
+            data-plate-title="Mockup 4: Research Memory Wiki Constraint Entry"
+            data-plate-caption="Clean read-only MediaWiki page for Constraint C-02 (Delayed PEM 12-72 h and Closed Avenue: Deconditioning / GET under NICE NG206), featuring Status Banner, Talk: Consensus badge, tabular Evidence Ledger, and strict Reopening Criteria."
+            data-plate-meta="Aspect 3:2 | Ground #C2CBC8 | wiki.samilab.io CC BY 4.0">
+            <img src="./assets/mockup-wiki-constraint.png" alt="Mockup of Research Memory Wiki Constraint C-02 entry showing Hard Constraint banner, Evidence Ledger, and Reopening Criteria" width="1344" height="896">
+          </button>
+          <div class="plate-body">
+            <h3>Research Memory Wiki Entry</h3>
+            <p>Read-only Constraint C-02 entry (<code>PEM 12-72 h</code>, Closed Avenue: GET under <code>NICE NG206</code>), <code>Talk:</code> deliberation badge, Evidence Ledger, and Reopening Criteria.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 7: Phase A Checkpoint & Phase B Handoff -->
+    <section id="checkpoint" class="portal-section" aria-labelledby="heading-checkpoint">
+      <div class="section-intro">
+        <h2 id="heading-checkpoint" class="section-title">Phase A checkpoint and Phase B handoff</h2>
+        <p class="section-lead">Phase A consolidates the art-direction contract and visual plates without altering production code. Production stylesheets and pillar templates remain queued for Phase B after human sign-off.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h3 class="panel-title">Explicit Phase A boundary</h3>
+          <ul class="clean-list">
+            <li><strong>Deferred to Phase B:</strong> Materializing <code>design/tokens/samilab-tokens.css</code> as the shared CSS contract across <code>wp-themes/</code> (Observatory), MediaWiki skinning (<code>wiki.samilab.io</code>), and <code>library/</code> (<code>library.samilab.io</code>).</li>
+            <li><strong>Chart pipeline translation:</strong> Converting the 3 infographic concept plates into deterministic, dual-mode inline <code>&lt;svg&gt;</code> modules driven by Python/JSON data pipelines.</li>
+            <li><strong>Stage 1 compatibility preserved:</strong> Keeping <code>design/tokens/samilab-tokens.css</code> absent during Phase A preserves 100% pass status on <code>scripts/qa_design_stage1.py</code>.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Human /grill-me review checklist</h3>
+          <ol class="clean-list">
+            <li>Confirm Light (<span class="tabular-nums">77.8% L</span> canvas) and Dark (<span class="tabular-nums">18.2% L</span> canvas) luminance comfort across desktop and mobile without glare or halation.</li>
+            <li>Validate the <code>Newsreader</code> + <code>Atkinson Hyperlegible</code> + scoped <code>IBM Plex Mono</code> typographic hierarchy at both <code>A</code> (<span class="tabular-nums">16px</span>) and <code>A+</code> (<span class="tabular-nums">18.4px</span>).</li>
+            <li>Approve the hybrid logo split: HD raster lockup for brand boards/OpenGraph vs. CSS-token inline SVGs and dual-mode <code>16px</code>/<code>32px</code> micro-icons for web navigation.</li>
+            <li>Review accuracy, tone, and direct labeling across all 3 infographic concept plates before Phase B inline <code>&lt;svg&gt;</code> coding.</li>
+            <li>Confirm the 3 canonical role densities across Observatory <code>/</code>, Library Telemetry Cockpit, and Wiki Constraint records before locking <code>samilab-tokens.css</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>samilab Brand Book &middot; Stage 2 Phase A (<code>feat/design-stage-2</code>) &middot; MIT code / CC BY 4.0 editorial / CC0 factual metadata</p>
+      <p><a href="../index.html">Return to Stage 1 Comparator (A / B / C)</a></p>
+    </div>
+  </footer>
+
+  <!-- Accessible Lightbox Modal -->
+  <dialog id="plate-lightbox" class="plate-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-frame">
+      <div class="lightbox-header">
+        <div class="lightbox-heading-group">
+          <h2 id="lightbox-title" class="lightbox-title">Plate preview</h2>
+          <p id="lightbox-meta" class="lightbox-meta"></p>
+        </div>
+        <button type="button" id="lightbox-close" class="ctrl-btn lightbox-close">Close</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="./assets/brand-board-master.png" alt="">
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
