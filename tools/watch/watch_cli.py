@@ -89,6 +89,7 @@ TRACKING_QUERY_PARAMS = {
 }
 
 DEFAULT_CATEGORY_META = {
+    "watch-alerts": ("Watch Alerts", "High-signal, protected strategic watch alerts surfaced via the unread notification bell."),
     "ai-methods": ("AI & Methods", "Frontier AI models, agent workflows, skills, harnesses, and high-leverage upgrades for Sami."),
     "daily-logs": ("Daily Logs", "Daily strategic watch logs and operational digests."),
     "research-briefs": ("Research Briefs", "Dedicated briefs on notable studies, preprints, and clinical trials."),
@@ -96,6 +97,18 @@ DEFAULT_CATEGORY_META = {
     "study-reviews": ("Study Reviews", "Rigorous methodological evaluations of influential studies."),
     "synthesis": ("Synthesis & Hypotheses", "Cross-study syntheses and mechanistic hypotheses."),
 }
+
+REJECTION_CATEGORIES = (
+    "incremental",
+    "wrong_ecosystem",
+    "low_rigor",
+    "duplicate_angle",
+    "not_actionable_yet",
+    "low_source_trust",
+    "other",
+)
+
+CALIBRATION_STATUSES = ("none", "missed_signal", "confirmed_noise")
 
 
 def utc_now() -> dt.datetime:
@@ -684,34 +697,75 @@ def ensure_wp_term(
 # Subcommand Implementations
 # ---------------------------------------------------------------------------
 
+def _migrate_schema(conn: sqlite3.Connection) -> list[str]:
+    """Idempotent non-destructive migrations for existing local SQLite databases."""
+    applied: list[str] = []
+    has_items = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'items'"
+    ).fetchone()
+    if has_items:
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(items)").fetchall()}
+        if "rejection_category" not in cols:
+            conn.execute("ALTER TABLE items ADD COLUMN rejection_category TEXT")
+            applied.append("items.rejection_category")
+        if "calibration_status" not in cols:
+            conn.execute("ALTER TABLE items ADD COLUMN calibration_status TEXT NOT NULL DEFAULT 'none'")
+            applied.append("items.calibration_status")
+    return applied
+
+
 def cmd_init(args: argparse.Namespace) -> dict[str, Any]:
     conn = open_db(Path(args.db))
     cache_dir = Path(args.cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
 
+    migrations = _migrate_schema(conn)
     schema_sql = SCHEMA_PATH.read_text(encoding="utf-8")
     conn.executescript(schema_sql)
 
     seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     rules_inserted = 0
+    now_iso = utc_now_iso()
     for rule in seed.get("rules", []):
-        cur = conn.execute(
-            """
-            INSERT OR IGNORE INTO rules (slug, category, priority, rule_text, active, origin)
-            VALUES (?, ?, ?, ?, 1, ?)
-            """,
-            (
-                rule["slug"],
-                rule["category"],
-                int(rule.get("priority", 50)),
-                rule["rule_text"],
-                rule.get("origin", "seed"),
-            ),
-        )
-        rules_inserted += cur.rowcount
+        existing_rule = conn.execute(
+            "SELECT id, origin, rule_text, priority FROM rules WHERE slug = ?",
+            (rule["slug"],),
+        ).fetchone()
+        if existing_rule is None:
+            cur = conn.execute(
+                """
+                INSERT INTO rules (slug, category, priority, rule_text, active, origin)
+                VALUES (?, ?, ?, ?, 1, ?)
+                """,
+                (
+                    rule["slug"],
+                    rule["category"],
+                    int(rule.get("priority", 50)),
+                    rule["rule_text"],
+                    rule.get("origin", "seed"),
+                ),
+            )
+            rules_inserted += cur.rowcount
+        elif existing_rule["origin"] == "seed" and (
+            existing_rule["rule_text"] != rule["rule_text"]
+            or int(existing_rule["priority"]) != int(rule.get("priority", 50))
+        ):
+            conn.execute(
+                """
+                UPDATE rules
+                SET category = ?, priority = ?, rule_text = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    rule["category"],
+                    int(rule.get("priority", 50)),
+                    rule["rule_text"],
+                    now_iso,
+                    existing_rule["id"],
+                ),
+            )
 
     sources_inserted = 0
-    now_iso = utc_now_iso()
     for src in seed.get("sources", []):
         if is_url_blocked(src["url"], conn):
             continue
@@ -753,6 +807,7 @@ def cmd_init(args: argparse.Namespace) -> dict[str, Any]:
         "ok": True,
         "db_path": str(Path(args.db)),
         "cache_dir": str(cache_dir),
+        "migrations_applied": migrations,
         "rules_inserted": rules_inserted,
         "sources_inserted": sources_inserted,
         "stats": stats,
@@ -769,6 +824,8 @@ def _db_summary(conn: sqlite3.Connection) -> dict[str, Any]:
         "sources_ignored": count("SELECT COUNT(*) FROM sources WHERE status = 'ignored'"),
         "items_total": count("SELECT COUNT(*) FROM items"),
         "items_published": count("SELECT COUNT(*) FROM items WHERE status = 'published'"),
+        "items_skipped": count("SELECT COUNT(*) FROM items WHERE status = 'skipped'"),
+        "missed_signals": count("SELECT COUNT(*) FROM items WHERE calibration_status = 'missed_signal'"),
         "entities_total": count("SELECT COUNT(*) FROM entities"),
         "relations_total": count("SELECT COUNT(*) FROM entity_relations"),
         "rules_active": count("SELECT COUNT(*) FROM rules WHERE active = 1"),
@@ -1466,6 +1523,8 @@ def cmd_item_upsert(args: argparse.Namespace) -> dict[str, Any]:
                 wp_post_id = COALESCE(?, wp_post_id),
                 wp_post_type = COALESCE(?, wp_post_type),
                 skip_reason = COALESCE(?, skip_reason),
+                rejection_category = COALESCE(?, rejection_category),
+                calibration_status = COALESCE(?, calibration_status),
                 metadata_json = COALESCE(?, metadata_json),
                 updated_at = ?
             WHERE id = ?
@@ -1484,6 +1543,8 @@ def cmd_item_upsert(args: argparse.Namespace) -> dict[str, Any]:
                 args.wp_post_id,
                 args.wp_post_type,
                 args.skip_reason,
+                args.rejection_category,
+                args.calibration_status,
                 args.metadata_json,
                 now_iso,
                 existing["id"],
@@ -1500,9 +1561,10 @@ def cmd_item_upsert(args: argparse.Namespace) -> dict[str, Any]:
             INSERT INTO items (
                 source_id, url, url_hash, title, published_at, axis,
                 summary_factual, why_it_matters, impact_score, effort_score,
-                actionability, status, wp_post_id, wp_post_type, skip_reason, metadata_json
+                actionability, status, wp_post_id, wp_post_type, skip_reason,
+                rejection_category, calibration_status, metadata_json
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 args.source_id,
@@ -1520,6 +1582,8 @@ def cmd_item_upsert(args: argparse.Namespace) -> dict[str, Any]:
                 args.wp_post_id,
                 args.wp_post_type,
                 args.skip_reason,
+                args.rejection_category,
+                args.calibration_status or "none",
                 args.metadata_json,
             ),
         )
@@ -1709,12 +1773,17 @@ def cmd_publish_post(args: argparse.Namespace) -> dict[str, Any]:
         conn.close()
         raise SystemExit("Either --content or --content-file is required.")
 
-    cat_slugs = [c.strip() for c in (args.categories or "daily-logs").split(",") if c.strip()]
+    cat_slugs = [c.strip() for c in (args.categories or "watch-alerts").split(",") if c.strip()]
     cat_ids = [ensure_wp_term(conn, wp_bridge, args.wp_agent, "categories", c) for c in cat_slugs]
 
     tag_slugs = [t.strip() for t in (args.tags or "").split(",") if t.strip()]
     if args.model_tag and args.model_tag not in tag_slugs:
         tag_slugs.append(args.model_tag)
+    if not getattr(args, "no_protect", False) and any(
+        slugify(c) in ("watch-alerts", "daily-logs") for c in cat_slugs
+    ):
+        if "watch-protected" not in tag_slugs:
+            tag_slugs.append("watch-protected")
     tag_ids = [ensure_wp_term(conn, wp_bridge, args.wp_agent, "tags", t) for t in tag_slugs]
 
     payload: dict[str, Any] = {
@@ -1973,6 +2042,136 @@ def cmd_cache_prune(args: argparse.Namespace) -> dict[str, Any]:
     return {"ok": True, **res}
 
 
+def cmd_calibration_audit(args: argparse.Namespace) -> dict[str, Any]:
+    """Review rejected/skipped items and optionally flag missed signals for threshold calibration."""
+    conn = open_db(Path(args.db))
+    if args.item_id and (args.mark_missed or args.mark_noise):
+        new_cal = "missed_signal" if args.mark_missed else "confirmed_noise"
+        conn.execute(
+            """
+            UPDATE items
+            SET calibration_status = ?,
+                why_it_matters = COALESCE(?, why_it_matters),
+                updated_at = ?
+            WHERE id = ?
+            """,
+            (new_cal, args.notes, utc_now_iso(), args.item_id),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM items WHERE id = ?", (args.item_id,)).fetchone()
+        conn.close()
+        return {"ok": row is not None, "item": dict(row) if row else None}
+
+    sql = """
+        SELECT i.id, i.title, i.url, i.axis, i.status, i.impact_score,
+               i.skip_reason, i.rejection_category, i.calibration_status,
+               i.first_seen_at, s.name AS source_name
+        FROM items i
+        LEFT JOIN sources s ON s.id = i.source_id
+        WHERE (i.status = 'skipped' OR i.skip_reason IS NOT NULL OR i.calibration_status != 'none')
+    """
+    params: list[Any] = []
+    if args.category:
+        sql += " AND i.rejection_category = ?"
+        params.append(args.category)
+    if args.calibration_status:
+        sql += " AND i.calibration_status = ?"
+        params.append(args.calibration_status)
+    if args.days:
+        cutoff = (utc_now() - dt.timedelta(days=args.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        sql += " AND i.first_seen_at >= ?"
+        params.append(cutoff)
+    if args.query:
+        like = f"%{args.query}%"
+        sql += " AND (i.title LIKE ? OR COALESCE(i.skip_reason, '') LIKE ? OR COALESCE(i.summary_factual, '') LIKE ?)"
+        params.extend([like, like, like])
+    sql += " ORDER BY i.first_seen_at DESC LIMIT ?"
+    params.append(args.limit)
+
+    rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
+    breakdown = [
+        dict(r)
+        for r in conn.execute(
+            """
+            SELECT COALESCE(rejection_category, 'uncategorized') AS category,
+                   COUNT(*) AS count
+            FROM items
+            WHERE status = 'skipped' OR skip_reason IS NOT NULL
+            GROUP BY COALESCE(rejection_category, 'uncategorized')
+            ORDER BY count DESC
+            """
+        ).fetchall()
+    ]
+    conn.close()
+    return {
+        "ok": True,
+        "count": len(rows),
+        "rejection_breakdown": breakdown,
+        "items": rows,
+    }
+
+
+def cmd_source_audit(args: argparse.Namespace) -> dict[str, Any]:
+    """Compute per-source signal-to-noise ratio and error health to guide pruning/promotion."""
+    conn = open_db(Path(args.db))
+    rows = [
+        dict(r)
+        for r in conn.execute(
+            """
+            SELECT s.id, s.name, s.canonical_domain, s.source_type, s.axis,
+                   s.status, s.priority, s.trust_score, s.signal_score,
+                   s.consecutive_errors, s.last_error, s.last_checked_at,
+                   COUNT(i.id) AS items_seen,
+                   SUM(CASE WHEN i.status = 'published' THEN 1 ELSE 0 END) AS items_published,
+                   SUM(CASE WHEN i.status = 'skipped' THEN 1 ELSE 0 END) AS items_skipped
+            FROM sources s
+            LEFT JOIN items i ON i.source_id = s.id
+            WHERE (? IS NULL OR s.status = ?)
+            GROUP BY s.id
+            ORDER BY s.consecutive_errors DESC, items_published DESC, items_seen DESC
+            LIMIT ?
+            """,
+            (args.status, args.status, args.limit),
+        ).fetchall()
+    ]
+    for r in rows:
+        seen = int(r["items_seen"] or 0)
+        pub = int(r["items_published"] or 0)
+        r["signal_ratio"] = round(pub / seen, 3) if seen > 0 else 0.0
+    conn.close()
+    return {"ok": True, "count": len(rows), "sources": rows}
+
+
+def cmd_backup_db(args: argparse.Namespace) -> dict[str, Any]:
+    """Perform an online, WAL-safe SQLite hot backup using sqlite3.Connection.backup()."""
+    src_path = Path(args.db)
+    out_path = Path(args.out)
+    if not src_path.is_file():
+        raise SystemExit(f"Source database not found: {src_path}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists():
+        out_path.unlink()
+
+    src_conn = sqlite3.connect(str(src_path))
+    dst_conn = sqlite3.connect(str(out_path))
+    try:
+        src_conn.backup(dst_conn)
+        dst_conn.commit()
+    finally:
+        dst_conn.close()
+        src_conn.close()
+
+    size_bytes = out_path.stat().st_size
+    sha256_hash = hashlib.sha256(out_path.read_bytes()).hexdigest()
+    return {
+        "ok": True,
+        "source_db": str(src_path),
+        "backup_path": str(out_path),
+        "size_bytes": size_bytes,
+        "sha256": sha256_hash,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Argument Parser
 # ---------------------------------------------------------------------------
@@ -2066,6 +2265,8 @@ def build_parser() -> argparse.ArgumentParser:
     s_item.add_argument("--wp-post-id", type=int)
     s_item.add_argument("--wp-post-type", choices=("digest", "dedicated"))
     s_item.add_argument("--skip-reason")
+    s_item.add_argument("--rejection-category", choices=REJECTION_CATEGORIES)
+    s_item.add_argument("--calibration-status", choices=CALIBRATION_STATUSES)
     s_item.add_argument("--metadata-json")
     s_item.add_argument("--run-id", type=int)
 
@@ -2110,12 +2311,12 @@ def build_parser() -> argparse.ArgumentParser:
     s_q.add_argument("--feedback-id", type=int)
     s_q.add_argument("--result-item-id", type=int)
 
-    s_pub = sub.add_parser("publish-post", help="Publish a Daily Radar digest or dedicated brief to WordPress")
+    s_pub = sub.add_parser("publish-post", help="Publish a high-signal Watch Alert or dedicated brief to WordPress")
     s_pub.add_argument("--title", required=True)
     s_pub.add_argument("--content")
     s_pub.add_argument("--content-file")
     s_pub.add_argument("--excerpt")
-    s_pub.add_argument("--categories", default="daily-logs")
+    s_pub.add_argument("--categories", default="watch-alerts")
     s_pub.add_argument("--tags", default="")
     s_pub.add_argument("--model-tag", default="model-gemini-neon")
     s_pub.add_argument("--status", default="publish", choices=("publish", "draft", "pending"))
@@ -2123,12 +2324,31 @@ def build_parser() -> argparse.ArgumentParser:
     s_pub.add_argument("--run-id", type=int)
     s_pub.add_argument("--item-ids", help="Comma-separated item IDs to link as published")
     s_pub.add_argument("--update-post-id", type=int)
+    s_pub.add_argument("--no-protect", action="store_true", help="Do not auto-attach the watch-protected tag")
 
     s_rad = sub.add_parser("render-radar", help="Incrementally update the living /watch-radar/ WordPress page")
     s_rad.add_argument("--force", action="store_true")
     s_rad.add_argument("--dry-run", action="store_true")
 
     sub.add_parser("cache-prune", help="Prune expired Layer 2 disk cache files")
+
+    s_cal = sub.add_parser("calibration-audit", help="Inspect rejected items or flag missed signals to recalibrate thresholds")
+    s_cal.add_argument("--category", choices=REJECTION_CATEGORIES)
+    s_cal.add_argument("--calibration-status", choices=CALIBRATION_STATUSES)
+    s_cal.add_argument("--days", type=int)
+    s_cal.add_argument("--query")
+    s_cal.add_argument("--limit", type=int, default=30)
+    s_cal.add_argument("--item-id", type=int)
+    s_cal.add_argument("--mark-missed", action="store_true")
+    s_cal.add_argument("--mark-noise", action="store_true")
+    s_cal.add_argument("--notes")
+
+    s_saud = sub.add_parser("source-audit", help="Audit source signal-to-noise ratio and error health")
+    s_saud.add_argument("--status", choices=("active", "candidate", "paused", "ignored"))
+    s_saud.add_argument("--limit", type=int, default=50)
+
+    s_bak = sub.add_parser("backup-db", help="Create a WAL-safe online SQLite hot backup")
+    s_bak.add_argument("--out", required=True, help="Destination .db file path")
 
     return p
 
@@ -2153,6 +2373,9 @@ COMMANDS = {
     "publish-post": cmd_publish_post,
     "render-radar": cmd_render_radar,
     "cache-prune": cmd_cache_prune,
+    "calibration-audit": cmd_calibration_audit,
+    "source-audit": cmd_source_audit,
+    "backup-db": cmd_backup_db,
 }
 
 

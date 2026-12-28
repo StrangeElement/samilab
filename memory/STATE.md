@@ -30,7 +30,8 @@
   - **Chantier 0.2 (`wp-plugins/sami-governance/`) & Cron d'ingestion douce (NAS) :** prêts à s'appuyer sur `docs/ia-blog.md` (Observatory) et `library/schema/001_init.sql`.
 
 - **Chantier actif (chat dédié) : Veille stratégique quotidienne (`tools/watch/` + automation `Sami Daily Strategic Watch`)**
-  - Socle Python 3 + SQLite 3 (WAL + FTS5) + cache 3 couches opérationnel sur `wordpress.test`.
+  - **Recalibrage v2 (2026-12-28, `[antigravity / Gemini 4 Neon]`) :** veille haute-exigence silencieuse par défaut (`0` billet WP les jours sans signal `impact >= 4`, priorité Gemini/Antigravity & détection d'instructions Sami désuètes, recherche exploratoire des angles morts + audit de sources). Migration SQLite non destructive (`rejection_category`, `calibration_status`), sous-commandes CLI `calibration-audit`, `source-audit`, `backup-db`, micro-plugin WP autonome `wp-plugins/sami-watch-alerts/` activé sur `wordpress.test` (cloche non-lus indépendante du thème + protection `watch-alerts`/`daily-logs`/`watch-radar` + contrat dans `docs/ia-blog.md` §9).
+  - **Note pour le chat de planification stratégique (backup global NAS → WHC) :** script chiffré AES-256 `scripts/backup-watch-whc.sh` (`sami_watch.db` + dump `wordpress.test` → WHC `~/backups/samilab-nas/`, rétention 14 j) prêt et vérifié en `--dry-run` ; configuration finale (`BACKUP_PASSPHRASE` dans `.env.deploy` + `crontab` NAS) reportée au chat de planification stratégique (`memory/BOARD.jsonl#BRD-2026-002`).
 
 - **Chantier 0.1 (Serveur WHC Pro) : TERMINÉ**
   - DNS Cloudflare + SSL/TLS (Full Strict) sur `samilab.io`, `wiki.samilab.io`, `library.samilab.io` ; PHP 8.3 + MariaDB 10.11.19 LTS ; WordPress (`noindex`) ; MediaWiki configuré (CC BY 4.0).

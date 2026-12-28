@@ -80,6 +80,16 @@ CREATE TABLE IF NOT EXISTS items (
     wp_post_id          INTEGER,
     wp_post_type        TEXT CHECK (wp_post_type IS NULL OR wp_post_type IN ('digest', 'dedicated')),
     skip_reason         TEXT,
+    rejection_category  TEXT CHECK (
+                            rejection_category IS NULL OR rejection_category IN (
+                                'incremental', 'wrong_ecosystem', 'low_rigor',
+                                'duplicate_angle', 'not_actionable_yet',
+                                'low_source_trust', 'other'
+                            )
+                        ),
+    calibration_status  TEXT NOT NULL DEFAULT 'none' CHECK (
+                            calibration_status IN ('none', 'missed_signal', 'confirmed_noise')
+                        ),
     metadata_json       TEXT,
     updated_at          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
@@ -90,6 +100,8 @@ CREATE INDEX IF NOT EXISTS idx_items_axis_actionability
     ON items (axis, actionability, impact_score DESC);
 CREATE INDEX IF NOT EXISTS idx_items_source
     ON items (source_id);
+CREATE INDEX IF NOT EXISTS idx_items_calibration
+    ON items (status, rejection_category, calibration_status);
 
 -- Full-text search index over seen items to prevent topical repetition and find prior leads
 CREATE VIRTUAL TABLE IF NOT EXISTS items_fts USING fts5(

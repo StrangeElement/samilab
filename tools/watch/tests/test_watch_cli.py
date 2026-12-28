@@ -330,6 +330,52 @@ class WatchCliTests(unittest.TestCase):
         post_calls = [c for c in calls if c["method"] == "POST" and c["endpoint"] == "posts"]
         self.assertEqual(post_calls[-1]["payload"]["status"], "pending")
 
+    def test_calibration_audit_source_audit_and_hot_backup(self) -> None:
+        run_cli(self.base_args + ["init"])
+
+        rc_rej, out_rej = run_cli(
+            self.base_args + [
+                "item-upsert",
+                "--url", "https://example.org/incremental-update",
+                "--title", "Minor Benchmark Tweak",
+                "--axis", "ai_methods",
+                "--impact", "2",
+                "--status", "skipped",
+                "--rejection-category", "incremental",
+                "--skip-reason", "Marginal benchmark delta with no workflow impact on Sami.",
+            ]
+        )
+        self.assertEqual(rc_rej, 0)
+        item_id = out_rej["item"]["id"]
+        self.assertEqual(out_rej["item"]["rejection_category"], "incremental")
+
+        rc_cal, out_cal = run_cli(self.base_args + ["calibration-audit", "--category", "incremental"])
+        self.assertEqual(rc_cal, 0)
+        self.assertEqual(out_cal["count"], 1)
+
+        rc_mark, out_mark = run_cli(
+            self.base_args + [
+                "calibration-audit",
+                "--item-id", str(item_id),
+                "--mark-missed",
+                "--notes", "Turned out to unlock 2x faster context caching.",
+            ]
+        )
+        self.assertEqual(rc_mark, 0)
+        self.assertEqual(out_mark["item"]["calibration_status"], "missed_signal")
+
+        rc_sa, out_sa = run_cli(self.base_args + ["source-audit", "--status", "active"])
+        self.assertEqual(rc_sa, 0)
+        self.assertGreaterEqual(out_sa["count"], 10)
+        self.assertIn("signal_ratio", out_sa["sources"][0])
+
+        bak_path = self.tmp_path / "hot_backup.db"
+        rc_bak, out_bak = run_cli(self.base_args + ["backup-db", "--out", str(bak_path)])
+        self.assertEqual(rc_bak, 0)
+        self.assertTrue(bak_path.is_file())
+        self.assertGreater(out_bak["size_bytes"], 4096)
+        self.assertEqual(len(out_bak["sha256"]), 64)
+
     def test_web_source_mark_checked_canonicalization_and_radar_hides_s4me(self) -> None:
         run_cli(self.base_args + ["init"])
 

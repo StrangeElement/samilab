@@ -22,6 +22,20 @@
       "origin": "seed"
     },
     {
+      "slug": "high-bar-silent-default",
+      "category": "mandate",
+      "priority": 98,
+      "rule_text": "Maintain a very high signal-to-noise bar: publish to WordPress ONLY when at least one finding has major strategic impact (impact_score >= 4) on Sami's primary mission (ME/CFS breakthroughs) or Sami's AI execution stack. On days with nothing crossing the bar, stay 100% silent on the blog (0 WP posts, close run as quiet), while logging every evaluated candidate with an explicit skip_reason and rejection_category in SQLite for future threshold calibration.",
+      "origin": "seed"
+    },
+    {
+      "slug": "priority-gemini-antigravity-stack",
+      "category": "mandate",
+      "priority": 96,
+      "rule_text": "Give top priority to AI models, skills, prompting/context engineering, and workflow best practices directly relevant to Sami's active stack (currently Gemini models and Antigravity). Proactively flag any existing Sami project instruction, skill, or workflow that is becoming obsolete or suboptimal.",
+      "origin": "seed"
+    },
+    {
       "slug": "copyright-no-fulltext",
       "category": "editorial",
       "priority": 95,
@@ -29,10 +43,24 @@
       "origin": "seed"
     },
     {
+      "slug": "daily-exploratory-blindspots",
+      "category": "source_policy",
+      "priority": 92,
+      "rule_text": "Reserve part of every daily run for exploratory blind-spot research ('what did we miss?' across Gemini/AI best practices and ME/CFS) and source-quality auditing (source-audit): promote reliable newly discovered sources and pause or ignore noisy/low-yield ones.",
+      "origin": "seed"
+    },
+    {
       "slug": "editorial-actionable-first",
       "category": "editorial",
       "priority": 90,
-      "rule_text": "Structure every Daily Radar for fast low-energy scanning: place Top Actionable items first (distinguishing what matters now vs in the next 2-4 weeks), include a High-Leverage Upgrades section with Impact/Effort when concrete upgrades are found, and create a separate dedicated post only for major breakthroughs deserving their own discussion thread.",
+      "rule_text": "When publishing a Watch Alert, keep it concise and scannable for low-energy reading: lead with what changed, why it matters for Sami now or in the next 2-4 weeks, and concrete High-Leverage Upgrades (Impact / Effort) or obsolete instructions to update.",
+      "origin": "seed"
+    },
+    {
+      "slug": "protected-watch-alerts",
+      "category": "formatting",
+      "priority": 88,
+      "rule_text": "Publish every qualifying alert into the protected 'watch-alerts' category with tag 'watch-protected' (optionally alongside 'ai-methods' or 'research-briefs') so the theme-independent notification bell surfaces unread alerts safely during /design/ iterations.",
       "origin": "seed"
     },
     {
@@ -161,9 +189,31 @@
       "axis": "ai_methods",
       "priority": "core",
       "trust_score": 5,
-      "signal_score": 4,
+      "signal_score": 5,
       "check_interval_days": 2,
       "notes": "Frontier Gemini models and science AI breakthroughs; checked via web search (RSS endpoint returned non-XML)."
+    },
+    {
+      "name": "Gemini API Changelog & Release Notes",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "source_type": "web",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 5,
+      "check_interval_days": 2,
+      "notes": "Official Gemini model deprecations, new capabilities, context caching, and tool-use updates directly impacting Sami."
+    },
+    {
+      "name": "Google AI Blog (RSS)",
+      "url": "https://blog.google/technology/ai/rss/",
+      "source_type": "rss",
+      "axis": "ai_methods",
+      "priority": "core",
+      "trust_score": 5,
+      "signal_score": 4,
+      "check_interval_days": 2,
+      "notes": "Official Google AI announcements covering Gemini, agentic tools, and research milestones."
     },
     {
       "name": "OpenAI News",
