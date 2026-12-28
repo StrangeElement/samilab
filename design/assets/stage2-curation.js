@@ -11,6 +11,7 @@
   var LS_KEY = "sami-stage2-curation-fallback";
   var THEME_KEY = "sami-design-theme";
   var SCALE_KEY = "sami-design-scale";
+  var FAVICON_KEY = "sami-design-favicon-preview";
 
   var state = {
     storage: "nas-php-json",
@@ -41,6 +42,19 @@
     pill.textContent = text;
   }
 
+  function autoResize(el) {
+    if (!el || el.tagName !== "TEXTAREA") return;
+    el.style.height = "auto";
+    var h = Math.max(36, el.scrollHeight);
+    if (h > 260) {
+      el.style.height = "260px";
+      el.style.overflowY = "auto";
+    } else {
+      el.style.height = h + "px";
+      el.style.overflowY = "hidden";
+    }
+  }
+
   /* ------------------------------------------------------------------------
      Theme & Reading Scale Controls (Anti-Flash Sync)
      ------------------------------------------------------------------------ */
@@ -68,6 +82,7 @@
         root.setAttribute("data-theme", next);
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         paintButtons();
+        syncFaviconToTheme();
       });
     }
 
@@ -283,13 +298,15 @@
       }, "Note saved to NAS");
     }
     if (noteInput) {
+      noteInput.addEventListener("input", function () { autoResize(noteInput); });
       noteInput.addEventListener("blur", commitNote);
       noteInput.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter") {
+        if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) {
           ev.preventDefault();
           commitNote();
         }
       });
+      autoResize(noteInput);
     }
     if (noteSaveBtn) {
       noteSaveBtn.addEventListener("click", commitNote);
@@ -343,7 +360,7 @@
               '<a class="live-ext-link" href="' + escapeAttr(it.url) + '" target="_blank" rel="noopener noreferrer">Open Live Page &nearr;</a>' +
             '</div>' +
             '<div class="note-row">' +
-              '<input type="text" class="note-input" data-note-input placeholder="Add your note on what to borrow..." aria-label="Note for ' + escapeAttr(it.title) + '">' +
+              '<textarea class="note-input" rows="1" data-note-input placeholder="Add your note on what to borrow... (Ctrl+Enter to save)" aria-label="Note for ' + escapeAttr(it.title) + '"></textarea>' +
               '<button type="button" class="ctrl-btn" data-note-save>Save</button>' +
             '</div>' +
           '</div>' +
@@ -388,6 +405,7 @@
       var noteInput = card.querySelector("[data-note-input]");
       if (noteInput && document.activeElement !== noteInput) {
         noteInput.value = sel.note;
+        autoResize(noteInput);
       }
 
       var show = true;
@@ -462,10 +480,12 @@
           }, "Mockup note saved to NAS");
         }
         if (inp) {
+          inp.addEventListener("input", function () { autoResize(inp); });
           inp.addEventListener("blur", commitMockupNote);
           inp.addEventListener("keydown", function (ev) {
-            if (ev.key === "Enter") { ev.preventDefault(); commitMockupNote(); }
+            if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); commitMockupNote(); }
           });
+          autoResize(inp);
         }
         if (saveBtn) saveBtn.addEventListener("click", commitMockupNote);
       }
@@ -478,6 +498,7 @@
       var inp = block.querySelector("[data-mockup-note]");
       if (inp && document.activeElement !== inp) {
         inp.value = fb.note || "";
+        autoResize(inp);
       }
     });
   }
@@ -661,6 +682,227 @@
     return escapeHtml(s).replace(/'/g, "&#39;");
   }
 
+  /* ------------------------------------------------------------------------
+     Live Browser Tab Favicon & Header Emblem Tester
+     ------------------------------------------------------------------------ */
+  var activeFaviconCfg = null;
+
+  function setBrowserFaviconHref(href) {
+    if (!href) return;
+    document.querySelectorAll('link[rel~="icon"]').forEach(function (el) {
+      el.parentNode.removeChild(el);
+    });
+    var sep = href.indexOf("?") >= 0 ? "&" : "?";
+    var link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/png";
+    link.href = href + sep + "v=" + Date.now();
+    document.head.appendChild(link);
+  }
+
+  function applyFaviconConfig(cfg, announce) {
+    activeFaviconCfg = cfg;
+    var favHref = cfg.favDark || cfg.favLight;
+    setBrowserFaviconHref(favHref);
+
+    var lightEmblem = document.querySelector(".s2-brand-emblem-light");
+    var darkEmblem = document.querySelector(".s2-brand-emblem-dark");
+    if (lightEmblem && cfg.emblemLight) lightEmblem.src = cfg.emblemLight;
+    if (darkEmblem && cfg.emblemDark) darkEmblem.src = cfg.emblemDark;
+
+    document.querySelectorAll("[data-favicon-test-id]").forEach(function (btn) {
+      var on = btn.getAttribute("data-favicon-test-id") === cfg.id;
+      btn.classList.toggle("ctrl-btn-primary", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "Active in Top Bar" : "Preview in Top Bar";
+    });
+
+    try { localStorage.setItem(FAVICON_KEY, JSON.stringify(cfg)); } catch (e) {}
+    if (announce) showToast("Tab favicon & header set to: " + cfg.label);
+  }
+
+  function syncFaviconToTheme() {
+    if (activeFaviconCfg) {
+      applyFaviconConfig(activeFaviconCfg, false);
+    }
+  }
+
+  function initFaviconTester() {
+    document.querySelectorAll("[data-favicon-test-id]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFaviconConfig({
+          id: btn.getAttribute("data-favicon-test-id"),
+          label: btn.getAttribute("data-favicon-label") || "Logo",
+          favLight: btn.getAttribute("data-fav-light"),
+          favDark: btn.getAttribute("data-fav-dark"),
+          emblemLight: btn.getAttribute("data-emblem-light"),
+          emblemDark: btn.getAttribute("data-emblem-dark")
+        }, true);
+      });
+    });
+
+    try {
+      var saved = localStorage.getItem(FAVICON_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && parsed.id) {
+          applyFaviconConfig(parsed, false);
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive Logo Progression Swapper (Locked-Position Flipbook)
+     ------------------------------------------------------------------------ */
+  function initLogoSwapper() {
+    var root = document.getElementById("logo-swapper");
+    if (!root) return;
+
+    var steps = [
+      {
+        id: "orig-v1",
+        short: "01 · Original V1",
+        title: "01 / 07 — Original V1 (Equal Weight Baseline)",
+        desc: "Baseline silhouette: equal ink weight across the S, dense upper-right graph mesh, and lower DNA rungs.",
+        favL: "./assets/logos/samilab-favicon-hd-dark-64.png",
+        favD: "./assets/logos/samilab-favicon-hd-dark-64.png",
+        lgL: "./assets/logos/samilab-emblem-light-128.png",
+        lgD: "./assets/logos/samilab-emblem-dark-128.png"
+      },
+      {
+        id: "v1-contrast",
+        short: "02 · Var 1 Contrast",
+        title: "02 / 07 — Variation 1: Contrast & Weight Hierarchy",
+        desc: "Bold deep teal S leaps forward while thinner muted neural constellations & DNA rungs recede; Dark version achieves the 'starlight' constellation look.",
+        favL: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        favD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        lgL: "./assets/logos/samilab-v1-contrast-light-256.png",
+        lgD: "./assets/logos/samilab-v1-contrast-dark-256.png"
+      },
+      {
+        id: "v1-chromatic",
+        short: "03 · Var 2 Chromatic",
+        title: "03 / 07 — Variation 2: Two-Tone Chromatic Hero S",
+        desc: "Science Navy -> Deep Teal gradient on the exact V1 double-helix S spine with quieter slate neural constellations.",
+        favL: "./assets/logos/samilab-v1-chromatic-dark-32.png",
+        favD: "./assets/logos/samilab-v1-chromatic-dark-32.png",
+        lgL: "./assets/logos/samilab-v1-chromatic-light-256.png",
+        lgD: "./assets/logos/samilab-v1-chromatic-dark-256.png"
+      },
+      {
+        id: "v1-breathing",
+        short: "04 · Var 3 Breathing",
+        title: "04 / 07 — Variation 3: Sculpted Breathing S",
+        desc: "Tapered calligraphic S with a subtle hairline breathing gap separating the upper-right neural constellation.",
+        favL: "./assets/logos/samilab-v1-breathing-dark-32.png",
+        favD: "./assets/logos/samilab-v1-breathing-dark-32.png",
+        lgL: "./assets/logos/samilab-v1-breathing-light-256.png",
+        lgD: "./assets/logos/samilab-v1-breathing-dark-256.png"
+      },
+      {
+        id: "v1-light-jewel",
+        short: "05 · Light A Jewel",
+        title: "05 / 07 — Light A: Crisp Jewel Teal S (Dark Locked = Var 1)",
+        desc: "Lifts Light S from near-black into vibrant jewel Deep Teal (L=24%) with crisper slate-teal constellations on #C2CBC8.",
+        favL: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        favD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        tabD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        lgL: "./assets/logos/samilab-v1-light-jewel-256.png",
+        lgD: "./assets/logos/samilab-v1-contrast-dark-256.png"
+      },
+      {
+        id: "v1-light-vivid",
+        short: "06 · Light B Vivid",
+        title: "06 / 07 — Light B: Vivid Blue -> Teal S (Dark Locked = Var 1)",
+        desc: "Mirrors Dark Var 1's Sapphire-Blue -> Emerald-Teal gradient onto Light mode for brighter chromatic life on #C2CBC8.",
+        favL: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        favD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        tabD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        lgL: "./assets/logos/samilab-v1-light-vivid-256.png",
+        lgD: "./assets/logos/samilab-v1-contrast-dark-256.png"
+      },
+      {
+        id: "v1-light-stars",
+        short: "07 · Light C Starlight",
+        title: "07 / 07 — Light C: Jewel S + Frosted Starlight (Dark Locked = Var 1)",
+        desc: "Recreates the 'starlight constellation' magic on Light eucalyptus: deep jewel S + glowing frosted mist stars (#EDF4F2).",
+        favL: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        favD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        tabD: "./assets/logos/samilab-v1-contrast-dark-32.png",
+        lgL: "./assets/logos/samilab-v1-light-stars-256.png",
+        lgD: "./assets/logos/samilab-v1-contrast-dark-256.png"
+      }
+    ];
+
+    var idx = 1;
+    var syncChk = document.getElementById("swapper-sync-tab");
+    var counter = document.getElementById("swapper-counter");
+    var titleEl = document.getElementById("swapper-title");
+    var descEl = document.getElementById("swapper-desc");
+    var pillsWrap = document.getElementById("swapper-pills");
+
+    function renderStep(nextIdx, fromUser) {
+      idx = (nextIdx + steps.length) % steps.length;
+      var st = steps[idx];
+      if (counter) counter.textContent = (idx + 1) + " / " + steps.length;
+      if (titleEl) titleEl.textContent = st.title;
+      if (descEl) descEl.textContent = st.desc;
+
+      ["swap-l-16", "swap-l-36", "swap-l-96", "swap-l-140"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.src = id === "swap-l-16" ? st.favL : st.lgL;
+      });
+      ["swap-d-16", "swap-d-36", "swap-d-96", "swap-d-140"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.src = id === "swap-d-16" ? (st.tabD || st.favD) : st.lgD;
+      });
+
+      if (pillsWrap) {
+        pillsWrap.querySelectorAll(".swapper-pill").forEach(function (b, bi) {
+          var on = bi === idx;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      if (fromUser && syncChk && syncChk.checked) {
+        applyFaviconConfig({
+          id: st.id,
+          label: st.short,
+          favLight: st.favL,
+          favDark: st.favD,
+          emblemLight: st.lgL,
+          emblemDark: st.lgD
+        }, true);
+      }
+    }
+
+    if (pillsWrap) {
+      pillsWrap.innerHTML = "";
+      steps.forEach(function (st, bi) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "swapper-pill";
+        b.textContent = st.short;
+        b.addEventListener("click", function () { renderStep(bi, true); });
+        pillsWrap.appendChild(b);
+      });
+    }
+
+    var prevBtn = document.getElementById("swapper-prev");
+    var nextBtn = document.getElementById("swapper-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { renderStep(idx - 1, true); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { renderStep(idx + 1, true); });
+
+    root.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); renderStep(idx - 1, true); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); renderStep(idx + 1, true); }
+    });
+
+    renderStep(1, false);
+  }
+
   function renderAll() {
     renderInspirationCards();
     renderHubSummaries();
@@ -668,6 +910,8 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initDisplayControls();
+    initFaviconTester();
+    initLogoSwapper();
     initToolbar();
     initObservatorySwitcher();
     initLightbox();

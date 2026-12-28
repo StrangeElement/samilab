@@ -68,10 +68,10 @@ Add to repository `.gitignore`:
 
 - **`GET`:** Loads `<portal>/data/<name>-state.json` (returning clean defaults if absent) and responds `200` with `{"ok": true, "storage": "nas-php-json", "state": ...}`.
 - **`POST` (`application/json`, `<= 65536` bytes):** Dispatches strictly on whitelisted `action`:
-  1. `set_vote`: `id` (`^[a-z0-9][a-z0-9_-]{1,79}$`), `status` (`adopt | borrow | reject | unreviewed`), `tags` (max 16 unique strings, `<= 48` chars each), `note` (`<= 600` chars). Deletes key when `status === 'unreviewed' && tags === [] && note === ''`.
-  2. `add_item`: `board` (`style | content | both` or domain-specific enum), `title` (`<= 120`), `url` (`<= 400`, strictly `http`/`https` + non-empty host), `page_label` (`<= 80`), `note` (`<= 600`), `tags`. Auto-creates `selections[id]` as `adopt`.
+  1. `set_vote`: `id` (`^[a-z0-9][a-z0-9_-]{1,79}$`), `status` (`adopt | borrow | reject | unreviewed`), `tags` (max 16 unique strings, `<= 48` chars each), `note` (`<= 2000` chars, normalizing `\r\n`/`\r` to `\n`). Deletes key when `status === 'unreviewed' && tags === [] && note === ''`.
+  2. `add_item`: `board` (`style | content | both` or domain-specific enum), `title` (`<= 120`), `url` (`<= 400`, strictly `http`/`https` + non-empty host), `page_label` (`<= 80`), `note` (`<= 2000`), `tags`. Auto-creates `selections[id]` as `adopt`.
   3. `delete_custom`: removes matching `custom_items` entry and its `selections[id]`.
-  4. `set_mockup_feedback`: `id`, `status` (`approve | iterate | rethink | unreviewed`), `note` (`<= 600`). Deletes key when `unreviewed` and empty note.
+  4. `set_mockup_feedback`: `id`, `status` (`approve | iterate | rethink | unreviewed`), `note` (`<= 2000`). Deletes key when `unreviewed` and empty note.
 - **Atomic Write:** Encode with `JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE`, write to `$stateFile . '.tmp.' . getmypid() . '.' . bin2hex(random_bytes(4))` with `LOCK_EX`, `chmod($tmp, 0664)`, then `rename($tmp, $stateFile)`.
 
 ---
@@ -98,7 +98,7 @@ Add to repository `.gitignore`:
       <button type="button" class="tag-chip" data-tag-chip="Airy Whitespace">Airy Whitespace</button>
     </div>
     <div class="note-row">
-      <input type="text" class="note-input" data-note-input placeholder="Your quick take..." aria-label="Note for item">
+      <textarea class="note-input" rows="1" data-note-input placeholder="Your quick take... (Ctrl+Enter to save)" aria-label="Note for item"></textarea>
       <button type="button" class="ctrl-btn" data-note-save>Save</button>
     </div>
   </div>
@@ -116,7 +116,7 @@ Add to repository `.gitignore`:
       <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
     </div>
     <div class="note-row">
-      <input type="text" class="note-input" data-mockup-note placeholder="Direct note..." aria-label="Note for mockup">
+      <textarea class="note-input" rows="1" data-mockup-note placeholder="Direct note... (Ctrl+Enter to save)" aria-label="Note for mockup"></textarea>
       <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
     </div>
   </div>

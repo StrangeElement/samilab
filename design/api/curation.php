@@ -140,7 +140,8 @@ function clean_str(mixed $val, int $maxLen): string
     if (!is_string($val)) {
         return '';
     }
-    $s = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', $val) ?? '');
+    $normalized = str_replace(["\r\n", "\r"], "\n", $val);
+    $s = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', $normalized) ?? '');
     if (mb_strlen($s, 'UTF-8') > $maxLen) {
         $s = mb_substr($s, 0, $maxLen, 'UTF-8');
     }
@@ -214,7 +215,7 @@ if ($action === 'set_vote') {
         respond(400, ['ok' => false, 'error' => 'Invalid vote status']);
     }
     $tags = clean_tags($payload['tags'] ?? []);
-    $note = clean_str($payload['note'] ?? '', 600);
+    $note = clean_str($payload['note'] ?? '', 2000);
 
     if ($status === 'unreviewed' && count($tags) === 0 && $note === '') {
         unset($state['selections'][$id]);
@@ -234,7 +235,7 @@ if ($action === 'set_vote') {
     $title = clean_str($payload['title'] ?? '', 120);
     $url = clean_str($payload['url'] ?? '', 400);
     $pageLabel = clean_str($payload['page_label'] ?? '', 80);
-    $note = clean_str($payload['note'] ?? '', 600);
+    $note = clean_str($payload['note'] ?? '', 2000);
     $tags = clean_tags($payload['tags'] ?? []);
 
     if ($title === '' || $url === '') {
@@ -282,7 +283,7 @@ if ($action === 'set_vote') {
     if (!in_array($status, ['approve', 'iterate', 'rethink', 'unreviewed'], true)) {
         respond(400, ['ok' => false, 'error' => 'Invalid mockup status']);
     }
-    $note = clean_str($payload['note'] ?? '', 600);
+    $note = clean_str($payload['note'] ?? '', 2000);
     if ($status === 'unreviewed' && $note === '') {
         unset($state['mockup_feedback'][$id]);
     } else {

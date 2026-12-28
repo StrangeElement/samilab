@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>samilab Design Stage 2 — Living Workspace, Main Mockups &amp; Inspirations</title>
   <meta name="description" content="Stage 2 living design workspace for samilab (Observatory, Library, Wiki): main page mockups, multidimensional cold-reader atlas, and interactive NAS-backed inspiration curation boards.">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logos/samilab-v1-contrast-light-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="./assets/logos/samilab-v1-contrast-light-64.png">
-  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-v1-contrast-dark-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="./assets/logos/samilab-v1-contrast-dark-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logos/samilab-v1-contrast-dark-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/logos/samilab-v1-contrast-dark-64.png">
   <script>
     (function () {
       var r = document.documentElement;
@@ -131,7 +129,7 @@
                 <button type="button" class="tag-chip" data-tag-chip="Quiet > Rows">Quiet &gt; Rows</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-note-input placeholder="Your take on Stitch Dir 1..." aria-label="Note for Stitch Direction 1">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Your take on Stitch Dir 1..." aria-label="Note for Stitch Direction 1"></textarea>
                 <button type="button" class="ctrl-btn" data-note-save>Save</button>
               </div>
             </div>
@@ -188,7 +186,7 @@
                 <button type="button" class="tag-chip" data-tag-chip="Cold-Reader Hook">Cold-Reader Hook</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-note-input placeholder="Your take on Stitch Dir 2..." aria-label="Note for Stitch Direction 2">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Your take on Stitch Dir 2..." aria-label="Note for Stitch Direction 2"></textarea>
                 <button type="button" class="ctrl-btn" data-note-save>Save</button>
               </div>
             </div>
@@ -245,203 +243,254 @@
                 <button type="button" class="tag-chip" data-tag-chip="Quiet > Rows">Quiet &gt; Rows</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-note-input placeholder="Your take on Stitch Dir 3..." aria-label="Note for Stitch Direction 3">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Your take on Stitch Dir 3..." aria-label="Note for Stitch Direction 3"></textarea>
                 <button type="button" class="ctrl-btn" data-note-save>Save</button>
               </div>
             </div>
           </div>
         </article>
       </div>
+
     </section>
 
-    <!-- Section 0B: V1 Emblem Refinements — Prominent Central S + Subtle DNA & Neural Nuance -->
+    <!-- Section 0B: Locked Emblem v1-contrast — Visual Picker for Light Mode Context -->
     <section class="s2-section" aria-labelledby="heading-logo-scale">
       <div class="s2-section-head">
         <div>
-          <h2 id="heading-logo-scale" class="s2-section-title">V1 Logo Refinements — Prominent Central S &amp; Subtle DNA / Neural Nuance</h2>
-          <p class="s2-section-sub">Exact V1 structure kept intact across all 3 refinements, elevating the central <strong>S</strong> by contrast/color while softening DNA rungs and neural constellations into subtle second-glance depth. Toggle <code>Theme: Light / Dark</code> above to test both polarities live.</p>
+          <h2 id="heading-logo-scale" class="s2-section-title">Pick the Light-Mode Version of Your Locked Logo (<code>v1-contrast</code>)</h2>
+          <p class="s2-section-sub"><strong>Locked:</strong> Dark <code>v1-contrast</code> is approved for Dark mode and permanently locked as the browser tab favicon. Below are the 4 Light-mode colorings of that exact same logo shown directly inside a real Light header (<code>#CFD8D5</code>) and Light hero lockup (<code>#C2CBC8</code>) — click <strong>Adopt This Light Version</strong> on your favorite.</p>
         </div>
-        <span class="pill pill-teal">Live Now: Variation 1 (Favicon + 36px Header)</span>
+        <span class="pill pill-teal">Dark + Favicon Locked &middot; Pick 1 Light Option</span>
       </div>
 
-      <div class="logo-scale-grid">
-        <!-- Reference: Original V1 (Equal Weight) -->
-        <article class="insp-card" data-item-id="logo-v1-original" data-overlap="0">
+      <!-- 2x2 Visual Context Picker (Real Navbar + Large Lockup) -->
+      <div class="light-picker-grid">
+        <!-- Choice 1: Var 1 Contrast Original Light -->
+        <article class="insp-card" data-item-id="logo-pick-light-orig" data-overlap="0">
           <div class="insp-body">
             <div class="insp-top-meta">
-              <div class="insp-pills"><span class="pill">Baseline Reference</span></div>
-              <span class="mono text-muted">Original V1</span>
+              <div class="insp-pills"><span class="pill pill-teal">Option 1 · Deep Ink</span></div>
+              <button type="button" class="ctrl-btn"
+                data-favicon-test-id="v1-contrast"
+                data-favicon-label="Option 1 (Original v1-contrast Light)"
+                data-fav-light="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-fav-dark="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-emblem-light="./assets/logos/samilab-v1-contrast-light-256.png"
+                data-emblem-dark="./assets/logos/samilab-v1-contrast-dark-256.png"
+                aria-pressed="false">Preview in Top Bar</button>
             </div>
-            <h3 class="insp-title">Original V1 (Equal Weight)</h3>
-            <div class="logo-scale-stage">
-              <div class="sim-tab">
-                <img class="logo-light-only" src="./assets/logos/samilab-emblem-light-128.png" alt="Original V1 at 16px" width="16" height="16">
-                <img class="logo-dark-only" src="./assets/logos/samilab-emblem-dark-128.png" alt="Original V1 at 16px dark" width="16" height="16">
-                <span>samilab Design Stage 2</span>
-              </div>
-              <div class="logo-sizes-row">
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-emblem-light-128.png" alt="32px preview" width="32" height="32">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-emblem-dark-128.png" alt="32px dark preview" width="32" height="32">
-                  <span>32px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-emblem-light-128.png" alt="44px preview" width="44" height="44">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-emblem-dark-128.png" alt="44px dark preview" width="44" height="44">
-                  <span>44px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-emblem-light-128.png" alt="96px preview" width="96" height="96">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-emblem-dark-128.png" alt="96px dark preview" width="96" height="96">
-                  <span>96px</span>
-                </div>
+            <h3 class="insp-title">Option 1 — Original <code>v1-contrast</code> Light</h3>
+            <div class="mini-nav-preview">
+              <span class="mini-nav-brand">
+                <img src="./assets/logos/samilab-v1-contrast-light-256.png" alt="Option 1 navbar 36px" width="36" height="36">
+                <span>sami<span class="accent">lab</span></span>
+              </span>
+              <span class="mini-nav-links"><span>Observatory</span><span>Wiki</span><span>Library</span></span>
+            </div>
+            <div class="mini-hero-lockup">
+              <img src="./assets/logos/samilab-v1-contrast-light-256.png" alt="Option 1 large 92px" width="92" height="92">
+              <div>
+                <div class="mini-hero-wordmark">sami<span class="accent">lab</span></div>
+                <div class="mini-hero-sub">ME/CFS Research Observatory</div>
               </div>
             </div>
-            <p class="insp-why">Loved structure, but equal color weight across the S, dense upper-right mesh, and DNA rungs causes the silhouette to blur at 16px tab size.</p>
-          </div>
-        </article>
-
-        <!-- Variation 1: Contrast & Weight Hierarchy (Live Active) -->
-        <article class="insp-card" data-item-id="logo-v1-var1-contrast" data-overlap="0">
-          <div class="insp-body">
-            <div class="insp-top-meta">
-              <div class="insp-pills"><span class="pill pill-teal">Live Favicon &amp; Header</span></div>
-              <span class="mono text-muted">v1-contrast</span>
-            </div>
-            <h3 class="insp-title">Variation 1 — Contrast &amp; Weight Hierarchy</h3>
-            <div class="logo-scale-stage">
-              <div class="sim-tab">
-                <img class="logo-light-only" src="./assets/logos/samilab-v1-contrast-light-32.png" alt="Variation 1 at 16px" width="16" height="16">
-                <img class="logo-dark-only" src="./assets/logos/samilab-v1-contrast-dark-32.png" alt="Variation 1 at 16px dark" width="16" height="16">
-                <span>samilab Design Stage 2</span>
-              </div>
-              <div class="logo-sizes-row">
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-contrast-light-64.png" alt="32px preview" width="32" height="32">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-contrast-dark-64.png" alt="32px dark preview" width="32" height="32">
-                  <span>32px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-contrast-light-256.png" alt="44px preview" width="44" height="44">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-contrast-dark-256.png" alt="44px dark preview" width="44" height="44">
-                  <span>44px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-contrast-light-256.png" alt="96px preview" width="96" height="96">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-contrast-dark-256.png" alt="96px dark preview" width="96" height="96">
-                  <span>96px</span>
-                </div>
-              </div>
-            </div>
-            <p class="insp-why">Strongest figure-ground separation: bold deep Lab Teal continuous <strong>S</strong> leaps forward cleanly at 16px while thinner muted neural meshes and DNA rungs stay whisper-subtle.</p>
             <div class="curation-controls">
               <div class="vote-row">
-                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
-                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt This Light Version</button>
                 <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-note-input placeholder="Note on Variation 1..." aria-label="Note for V1 Variation 1">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Optional note on Option 1..." aria-label="Note for Light Option 1"></textarea>
                 <button type="button" class="ctrl-btn" data-note-save>Save</button>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Variation 2: Two-Tone Chromatic Separation -->
-        <article class="insp-card" data-item-id="logo-v1-var2-chromatic" data-overlap="0">
+        <!-- Choice 2: Light A Jewel Teal -->
+        <article class="insp-card" data-item-id="logo-v1-light-a-jewel" data-overlap="0">
           <div class="insp-body">
             <div class="insp-top-meta">
-              <div class="insp-pills"><span class="pill pill-blue">Navy &rarr; Teal Hero S</span></div>
-              <span class="mono text-muted">v1-chromatic</span>
+              <div class="insp-pills"><span class="pill pill-teal">Option 2 · Jewel Teal</span></div>
+              <button type="button" class="ctrl-btn"
+                data-favicon-test-id="v1-light-jewel"
+                data-favicon-label="Option 2 (Light A Jewel Teal)"
+                data-fav-light="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-fav-dark="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-emblem-light="./assets/logos/samilab-v1-light-jewel-256.png"
+                data-emblem-dark="./assets/logos/samilab-v1-contrast-dark-256.png"
+                aria-pressed="false">Preview in Top Bar</button>
             </div>
-            <h3 class="insp-title">Variation 2 — Two-Tone Chromatic Hero S</h3>
-            <div class="logo-scale-stage">
-              <div class="sim-tab">
-                <img class="logo-light-only" src="./assets/logos/samilab-v1-chromatic-light-32.png" alt="Variation 2 at 16px" width="16" height="16">
-                <img class="logo-dark-only" src="./assets/logos/samilab-v1-chromatic-dark-32.png" alt="Variation 2 at 16px dark" width="16" height="16">
-                <span>samilab Design Stage 2</span>
-              </div>
-              <div class="logo-sizes-row">
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-chromatic-light-64.png" alt="32px preview" width="32" height="32">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-chromatic-dark-64.png" alt="32px dark preview" width="32" height="32">
-                  <span>32px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-chromatic-light-256.png" alt="44px preview" width="44" height="44">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-chromatic-dark-256.png" alt="44px dark preview" width="44" height="44">
-                  <span>44px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-chromatic-light-256.png" alt="96px preview" width="96" height="96">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-chromatic-dark-256.png" alt="96px dark preview" width="96" height="96">
-                  <span>96px</span>
-                </div>
+            <h3 class="insp-title">Option 2 — Light A (Crisp Jewel Teal S)</h3>
+            <div class="mini-nav-preview">
+              <span class="mini-nav-brand">
+                <img src="./assets/logos/samilab-v1-light-jewel-256.png" alt="Option 2 navbar 36px" width="36" height="36">
+                <span>sami<span class="accent">lab</span></span>
+              </span>
+              <span class="mini-nav-links"><span>Observatory</span><span>Wiki</span><span>Library</span></span>
+            </div>
+            <div class="mini-hero-lockup">
+              <img src="./assets/logos/samilab-v1-light-jewel-256.png" alt="Option 2 large 92px" width="92" height="92">
+              <div>
+                <div class="mini-hero-wordmark">sami<span class="accent">lab</span></div>
+                <div class="mini-hero-sub">ME/CFS Research Observatory</div>
               </div>
             </div>
-            <p class="insp-why">Rich Science Navy &rarr; Deep Teal gradient sweeps along the exact V1 double-helix <strong>S</strong> core while the neural clusters and rounded DNA rungs recede into calm mineral slate.</p>
             <div class="curation-controls">
               <div class="vote-row">
-                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
-                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt This Light Version</button>
                 <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-note-input placeholder="Note on Variation 2..." aria-label="Note for V1 Variation 2">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Optional note on Option 2..." aria-label="Note for Light Option 2"></textarea>
                 <button type="button" class="ctrl-btn" data-note-save>Save</button>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Variation 3: Sculpted Breathing S -->
-        <article class="insp-card" data-item-id="logo-v1-var3-breathing" data-overlap="0">
+        <!-- Choice 3: Light B Vivid Blue -> Teal -->
+        <article class="insp-card" data-item-id="logo-v1-light-b-vivid" data-overlap="0">
           <div class="insp-body">
             <div class="insp-top-meta">
-              <div class="insp-pills"><span class="pill pill-teal">Airy Hairline Gap</span></div>
-              <span class="mono text-muted">v1-breathing</span>
+              <div class="insp-pills"><span class="pill pill-blue">Option 3 · Blue &rarr; Teal</span></div>
+              <button type="button" class="ctrl-btn"
+                data-favicon-test-id="v1-light-vivid"
+                data-favicon-label="Option 3 (Light B Vivid Blue-Teal)"
+                data-fav-light="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-fav-dark="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-emblem-light="./assets/logos/samilab-v1-light-vivid-256.png"
+                data-emblem-dark="./assets/logos/samilab-v1-contrast-dark-256.png"
+                aria-pressed="false">Preview in Top Bar</button>
             </div>
-            <h3 class="insp-title">Variation 3 — Sculpted Breathing S</h3>
-            <div class="logo-scale-stage">
-              <div class="sim-tab">
-                <img class="logo-light-only" src="./assets/logos/samilab-v1-breathing-light-32.png" alt="Variation 3 at 16px" width="16" height="16">
-                <img class="logo-dark-only" src="./assets/logos/samilab-v1-breathing-dark-32.png" alt="Variation 3 at 16px dark" width="16" height="16">
-                <span>samilab Design Stage 2</span>
-              </div>
-              <div class="logo-sizes-row">
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-breathing-light-64.png" alt="32px preview" width="32" height="32">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-breathing-dark-64.png" alt="32px dark preview" width="32" height="32">
-                  <span>32px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-breathing-light-256.png" alt="44px preview" width="44" height="44">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-breathing-dark-256.png" alt="44px dark preview" width="44" height="44">
-                  <span>44px</span>
-                </div>
-                <div class="logo-sz-cell">
-                  <img class="logo-light-only" src="./assets/logos/samilab-v1-breathing-light-256.png" alt="96px preview" width="96" height="96">
-                  <img class="logo-dark-only" src="./assets/logos/samilab-v1-breathing-dark-256.png" alt="96px dark preview" width="96" height="96">
-                  <span>96px</span>
-                </div>
+            <h3 class="insp-title">Option 3 — Light B (Vivid Blue &rarr; Teal S)</h3>
+            <div class="mini-nav-preview">
+              <span class="mini-nav-brand">
+                <img src="./assets/logos/samilab-v1-light-vivid-256.png" alt="Option 3 navbar 36px" width="36" height="36">
+                <span>sami<span class="accent">lab</span></span>
+              </span>
+              <span class="mini-nav-links"><span>Observatory</span><span>Wiki</span><span>Library</span></span>
+            </div>
+            <div class="mini-hero-lockup">
+              <img src="./assets/logos/samilab-v1-light-vivid-256.png" alt="Option 3 large 92px" width="92" height="92">
+              <div>
+                <div class="mini-hero-wordmark">sami<span class="accent">lab</span></div>
+                <div class="mini-hero-sub">ME/CFS Research Observatory</div>
               </div>
             </div>
-            <p class="insp-why">Adds a crisp hairline breathing gap separating the tapered sculpted teal/navy <strong>S</strong> from the softer floating upper-right neural constellation so the top curve stays cleanly open.</p>
             <div class="curation-controls">
               <div class="vote-row">
-                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt</button>
-                <button type="button" class="vote-btn" data-vote-action="borrow">Borrow</button>
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt This Light Version</button>
                 <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-note-input placeholder="Note on Variation 3..." aria-label="Note for V1 Variation 3">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Optional note on Option 3..." aria-label="Note for Light Option 3"></textarea>
+                <button type="button" class="ctrl-btn" data-note-save>Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Choice 4: Light C Jewel S + Frosted Starlight -->
+        <article class="insp-card" data-item-id="logo-v1-light-c-stars" data-overlap="0">
+          <div class="insp-body">
+            <div class="insp-top-meta">
+              <div class="insp-pills"><span class="pill pill-teal">Option 4 · Frosted Starlight</span></div>
+              <button type="button" class="ctrl-btn"
+                data-favicon-test-id="v1-light-stars"
+                data-favicon-label="Option 4 (Light C Frosted Starlight)"
+                data-fav-light="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-fav-dark="./assets/logos/samilab-v1-contrast-dark-32.png"
+                data-emblem-light="./assets/logos/samilab-v1-light-stars-256.png"
+                data-emblem-dark="./assets/logos/samilab-v1-contrast-dark-256.png"
+                aria-pressed="false">Preview in Top Bar</button>
+            </div>
+            <h3 class="insp-title">Option 4 — Light C (Jewel S + Frosted Starlight)</h3>
+            <div class="mini-nav-preview">
+              <span class="mini-nav-brand">
+                <img src="./assets/logos/samilab-v1-light-stars-256.png" alt="Option 4 navbar 36px" width="36" height="36">
+                <span>sami<span class="accent">lab</span></span>
+              </span>
+              <span class="mini-nav-links"><span>Observatory</span><span>Wiki</span><span>Library</span></span>
+            </div>
+            <div class="mini-hero-lockup">
+              <img src="./assets/logos/samilab-v1-light-stars-256.png" alt="Option 4 large 92px" width="92" height="92">
+              <div>
+                <div class="mini-hero-wordmark">sami<span class="accent">lab</span></div>
+                <div class="mini-hero-sub">ME/CFS Research Observatory</div>
+              </div>
+            </div>
+            <div class="curation-controls">
+              <div class="vote-row">
+                <button type="button" class="vote-btn" data-vote-action="adopt">Adopt This Light Version</button>
+                <button type="button" class="vote-btn" data-vote-action="reject">Reject</button>
+              </div>
+              <div class="note-row">
+                <textarea class="note-input" rows="1" data-note-input placeholder="Optional note on Option 4..." aria-label="Note for Light Option 4"></textarea>
                 <button type="button" class="ctrl-btn" data-note-save>Save</button>
               </div>
             </div>
           </div>
         </article>
       </div>
+
+      <!-- Progression Swapper (Available right underneath for rapid in-place flipping) -->
+      <details class="add-drawer" open>
+        <summary>7-Step Logo Progression Swapper (Flip in-place &larr; / &rarr;) <span class="mono text-muted">Original V1 &rarr; Light C</span></summary>
+        <div style="margin-top:16px;">
+          <div id="logo-swapper" class="logo-swapper" tabindex="0" aria-label="Logo progression swapper — use Previous, Next, or Left/Right arrow keys">
+            <div class="swapper-top">
+              <div class="swapper-nav">
+                <button type="button" id="swapper-prev" class="ctrl-btn">&larr; Prev</button>
+                <span id="swapper-counter" class="swapper-counter tabular-nums">2 / 7</span>
+                <button type="button" id="swapper-next" class="ctrl-btn ctrl-btn-primary">Next &rarr;</button>
+              </div>
+              <label class="swapper-sync-label">
+                <input type="checkbox" id="swapper-sync-tab" checked>
+                <span>Also update live top-bar emblem on swap</span>
+              </label>
+            </div>
+
+            <div id="swapper-pills" class="swapper-pills" role="group" aria-label="Jump to logo progression step"></div>
+
+            <div class="swapper-split">
+              <div class="swapper-panel swapper-panel-light">
+                <span class="swapper-panel-label">Light Mode &middot; #C2CBC8 Canvas (78% L)</span>
+                <div class="swapper-tab-light">
+                  <img id="swap-l-16" src="./assets/logos/samilab-v1-contrast-dark-32.png" alt="16px Locked Dark favicon" width="16" height="16">
+                  <span>samilab (Locked Dark Favicon)</span>
+                </div>
+                <div class="swapper-stage-row">
+                  <div class="swapper-sz"><img id="swap-l-36" src="./assets/logos/samilab-v1-contrast-light-256.png" alt="36px Light header icon" width="36" height="36"><span>36px</span></div>
+                  <div class="swapper-sz"><img id="swap-l-96" src="./assets/logos/samilab-v1-contrast-light-256.png" alt="96px Light emblem" width="96" height="96"><span>96px</span></div>
+                  <div class="swapper-sz"><img id="swap-l-140" src="./assets/logos/samilab-v1-contrast-light-256.png" alt="140px Light emblem" width="140" height="140"><span>140px</span></div>
+                </div>
+              </div>
+
+              <div class="swapper-panel swapper-panel-dark">
+                <span class="swapper-panel-label">Dark Mode &middot; #273136 Canvas (18% L — Locked Winner)</span>
+                <div class="swapper-tab-dark">
+                  <img id="swap-d-16" src="./assets/logos/samilab-v1-contrast-dark-32.png" alt="16px Dark tab icon" width="16" height="16">
+                  <span>samilab Design Stage 2</span>
+                </div>
+                <div class="swapper-stage-row">
+                  <div class="swapper-sz"><img id="swap-d-36" src="./assets/logos/samilab-v1-contrast-dark-256.png" alt="36px Dark header icon" width="36" height="36"><span>36px</span></div>
+                  <div class="swapper-sz"><img id="swap-d-96" src="./assets/logos/samilab-v1-contrast-dark-256.png" alt="96px Dark emblem" width="96" height="96"><span>96px</span></div>
+                  <div class="swapper-sz"><img id="swap-d-140" src="./assets/logos/samilab-v1-contrast-dark-256.png" alt="140px Dark emblem" width="140" height="140"><span>140px</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swapper-meta-bar">
+              <div>
+                <strong id="swapper-title">02 / 07 — Variation 1: Contrast &amp; Weight Hierarchy</strong>
+                <p id="swapper-desc" class="text-secondary" style="margin:4px 0 0; font-size:0.9rem;">Bold deep teal S leaps forward while thinner muted neural constellations &amp; DNA rungs recede.</p>
+              </div>
+              <span class="mono text-muted">Tip: click stage &amp; use &larr; / &rarr; keys</span>
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Section 1: Main Page Mockups (All 4 Pillars) -->
@@ -490,7 +539,7 @@
             <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink Layout</button>
           </div>
           <div class="note-row">
-            <input type="text" class="note-input" data-mockup-note placeholder="Direct note for next Observatory / pass..." aria-label="Feedback note for Observatory landing mockup">
+            <textarea class="note-input" rows="1" data-mockup-note placeholder="Direct note for next Observatory / pass..." aria-label="Feedback note for Observatory landing mockup"></textarea>
             <button type="button" class="ctrl-btn" data-mockup-save>Save Note</button>
           </div>
         </div>
@@ -528,7 +577,7 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Note for Dossier mockup..." aria-label="Feedback note for Dossier mockup">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Note for Dossier mockup..." aria-label="Feedback note for Dossier mockup"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
@@ -565,7 +614,7 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Note for Library mockup..." aria-label="Feedback note for Library mockup">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Note for Library mockup..." aria-label="Feedback note for Library mockup"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
@@ -602,7 +651,7 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Note for Wiki mockup..." aria-label="Feedback note for Wiki mockup">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Note for Wiki mockup..." aria-label="Feedback note for Wiki mockup"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
@@ -639,13 +688,14 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Note for Identity foundation..." aria-label="Feedback note for Brand Identity board">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Note for Identity foundation..." aria-label="Feedback note for Brand Identity board"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
           </div>
         </article>
       </div>
+
     </section>
 
     <!-- Section 2: Cold-Reader Multidimensional Atlas -->
@@ -682,7 +732,7 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for 60-second briefing plate">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for 60-second briefing plate"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
@@ -712,7 +762,7 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for three scenarios plate">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for three scenarios plate"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
@@ -742,7 +792,7 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for negative return loop plate">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for negative return loop plate"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
@@ -772,13 +822,14 @@
                 <button type="button" class="vote-btn" data-mockup-action="rethink" data-vote-action="reject">Rethink</button>
               </div>
               <div class="note-row">
-                <input type="text" class="note-input" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for funding quadrant plate">
+                <textarea class="note-input" rows="1" data-mockup-note placeholder="Visual or messaging note..." aria-label="Note for funding quadrant plate"></textarea>
                 <button type="button" class="ctrl-btn" data-mockup-save>Save</button>
               </div>
             </div>
           </div>
         </article>
       </div>
+
     </section>
 
     <!-- Section 3: Active Stage 2 Evolution Tracks -->
