@@ -314,3 +314,18 @@ When designing and prototyping **samilab Observatory** (`design/BRIEF.md` v3 & `
    - **Lifted Anti-Halation Dark Mode:** Page canvas `--bg` strictly inside **`16.0%–22.0%` HSL Lightness**, recessed `--surface-alt` strictly **`>= 16.0%` HSL Lightness** (zero near-black `< 16%` panels), elevated `--surface` in `20.5%–25.0%` HSL Lightness, and softly toned primary ink (`--text` strictly `82.0%–88.0%` HSL Lightness).
    - **Verified WCAG Contrast:** Body prose `--text` **`>= 7.0:1` (AAA)** across all three surfaces (`--bg`, `--surface`, `--surface-alt`); secondary/muted/links/accents/badges/buttons **`>= 4.5:1` (AA)**; non-text borders (`--border-strong`), focus rings (`--focus-ring`), and primary chart series **`>= 3.0:1`**.
    - **Zero external CDNs, trackers, or Gravatars:** 100% self-hosted OFL `.woff2` fonts, `tabular-nums`, `A`/`A+` comfort scaling, and `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+## 9. Protected Strategic Watch Contract (Design-Safe Boundary)
+
+To ensure ongoing `/design/` and WordPress theme iterations never break or accidentally delete Strategic Watch outputs:
+
+- **Protected Categories & Slugs (never rename or bulk-delete):**
+  - Category `watch-alerts` (*Watch Alerts*) — high-signal protected alerts published only when a finding crosses the relevance bar (silent by default on quiet days).
+  - Category `daily-logs` (*Daily Logs*) — historical watch logs.
+  - Tag `watch-protected` and post meta `_sami_watch_protected = 1` — enforced by `wp-plugins/sami-watch-alerts/` (`pre_trash_post` / `pre_delete_post` guard).
+  - Page slug `/watch-radar/` — living source registry and learned rules dashboard maintained incrementally by `tools/watch/watch_cli.py render-radar`.
+- **Theme-Independent Notification Bell (`wp-plugins/sami-watch-alerts/`):**
+  - Renders an editor/admin-only unread badge (`#swa-root`, `wp_footer`, REST `/wp-json/sami-watch/v1/alerts` & `/mark-read`, Pale + Dark Mode, zero `#FFFFFF`) completely decoupled from the active theme.
+  - New themes created in `/design/` must preserve `wp_footer()`, `wp_head()`, `/wp/v2/comments` (for `watch_cli.py sync-comments`), and avoid `z-index` collisions with `#swa-root` (`z-index: 9999`).

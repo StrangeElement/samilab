@@ -56,9 +56,12 @@ python3 -m unittest discover -s tools/watch/tests -v
 | `item-upsert` / `item-search` / `item-list` | Store discoveries, score Impact/Effort, and run FTS5 full-text search across all seen items. |
 | `entity-link` | Upsert researchers, trials, models, tools, or datasets and link typed graph relations. |
 | `rule-upsert` / `queue-upsert` | Maintain living editorial rules and prioritized deep-dive queue items. |
-| `publish-post` | Publish a `Daily Radar` digest or dedicated major brief to WordPress with automatic category/tag resolution. |
+| `publish-post` | Publish a protected `watch-alerts` post (auto-tagging `watch-protected`) or dedicated brief to WordPress. |
 | `render-radar` | Incrementally create or update the living `/watch-radar/` dashboard page on WordPress. |
-| `finish-run` | Close the run with final counts/status and prune expired Layer 2 cache files. |
+| `calibration-audit` | Inspect rejected items (`skip_reason`, `rejection_category`) or flag missed signals to recalibrate the relevance bar. |
+| `source-audit` | Compute per-source signal-to-noise ratio and error health to promote reliable sources or pause noisy ones. |
+| `backup-db` | Perform a WAL-safe online SQLite hot backup (`sqlite3.Connection.backup()`) used by `scripts/backup-watch-whc.sh`. |
+| `finish-run` | Close the run (`completed` or silent `quiet`) and prune expired Layer 2 cache files. |
 
 ## Porting to `samilab.io` (Production)
 
