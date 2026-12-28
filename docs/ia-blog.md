@@ -2,7 +2,7 @@
 
 > **Status:** Updated IA Contract — **Observatory Refoundation** (Stage 1 bis — 2026-12-18, `feat/design-stage-1`, superseding the initial chronological Blog framing while preserving 100% backend/REST/Watch compatibility)  
 > **Pillar Triplet:** **`Observatory` (`samilab.io`) · `Wiki` (`wiki.samilab.io`) · `Library` (`library.samilab.io`)**  
-> **Canonical Sources:** `AGENTS.md`, `memory/VISION.md`, `memory/ROADMAP.md`, `design/mecfs-macro-brief.md`, `design/BRIEF.md` (v3), `.agents/skills/sami-art-direction/SKILL.md`, `tools/watch/watch_cli.py`  
+> **Canonical Sources:** `AGENTS.md`, `memory/VISION.md`, `memory/ROADMAP.md`, `design/mecfs-macro-brief.md`, `docs/editorial-pillars.md` (living flagship dossier blueprint), `design/BRIEF.md` (v3), `.agents/skills/sami-art-direction/SKILL.md`, `tools/watch/watch_cli.py`  
 > **Scope Note:** Specification document only. No WordPress theme or plugin PHP files are created or modified during Stage 1 bis.
 
 ---
