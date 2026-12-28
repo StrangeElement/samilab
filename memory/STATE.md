@@ -1,8 +1,12 @@
 # ÉTAT ACTIF DU PROJET SAMI (STATE.md)
-*Dernière mise à jour : 2026-12-26*
+*Dernière mise à jour : 2026-12-27*
 
 ## 1. Focus immédiat (Phase 0 — Mode parallèle & exploratoire, ~10 min/jour)
-- **Pilote #2 — Étape 2 (`feat/design-stage-2` — Hub vivant `http://design.test/` + 2 tableaux dynamiques d'inspirations Style & Contenu/IA + Brand Book `0f9ff62` commité/poussé) : PRÊT POUR CURATION DIRECTE SUR PAGE**
+- **Pilote #2 — Étape 2 (`feat/design-stage-2` — Hub vivant `http://design.test/`, Galerie Stitch locale 1440px, 3 raffinements Logo V1 « S proéminent », Skill portable `sami-inline-feedback` & Tableaux d'inspirations) : COMMITÉ & POUSSÉ, PRÊT POUR CURATION**
+  - **Nouveau sur `http://design.test/` (commité et poussé sur `origin/feat/design-stage-2`) :**
+    - **Galerie Stitch locale (`design/assets/stitch/` — 3 directions Cold-Reader 1440px) :** rendues localement avec nos polices OFL `.woff2` (`Newsreader`, `Atkinson Hyperlegible`, `IBM Plex Mono`, zéro timeout CDN) en versions *Above the Fold* et *Full Page* défilables en lightbox, avec votes/tags/notes NAS (`projects/10409833953557066709`).
+    - **Raffinements Logo V1 (`samilab-v1-{contrast,chromatic,breathing}-{light,dark}-{32,64,256}.png`) :** même structure exacte que V1 mais `S` central nettement mis en évidence et ADN/neurones nuancés plus subtils (inversion de polarité propre Clair/Sombre, fond transparent). Variation 1 (`v1-contrast`) active en favicon + icône maison `36px` ; comparatif 2×2 en direct (`16px` onglet, `32px`, `44px`, `96px`) avec vote NAS sur `http://design.test/`.
+    - **Standard réutilisable `.agents/skills/sami-inline-feedback/` + portabilité `AGENTS.md` §2 :** skill standardisé pour la rétroaction intégrée sur page (PHP 8.3 atomique `LOCK_EX` + protocole non destructif), pointeur portable ajouté dans `AGENTS.md` §2 pour tout modèle/client (Antigravity, Kilo, GPT, Claude), légende `Adopt / Borrow / Reject` sur les 2 tableaux et alignement enums `curation.php`.
   - **Phase A commité et poussé (`0f9ff62` sur `origin/feat/design-stage-2`) :** Brand Book (`http://design.test/brand-book/`), palette Minéral-Eucalyptus, polices OFL locales et logo HD raster approuvés par Richard ; 15 planches vérifiées et catalogue 50 sources CC0 (`RESEARCH-SOURCES.json`).
   - **Phase A (`0f9ff62`) + nouveau Hub vivant & Tableaux d'inspirations + rétrospective `AGENTS.md` validés, commités et poussés sur `origin/feat/design-stage-2` :**
     - **Racine `http://design.test/` (`design/index.html`) :** convertie en Hub vivant de maquettes principales (Observatory Clair/Sombre, Dossier 3 profondeurs, Librairie Cockpit, Wiki Contraintes, Planche Identité, Atlas 4 plaques Cold-Reader) avec emblème **logo HD raster à fond transparent** (`samilab-emblem-{light,dark}-128.png` + favicons adaptatifs `samilab-favicon-hd{,-dark}-64.png`, retrait du SVG artisanal rejeté) et contrôles de retour enregistrés en direct sur le NAS.

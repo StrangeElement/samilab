@@ -276,7 +276,10 @@ if ($action === 'set_vote') {
         respond(400, ['ok' => false, 'error' => 'Invalid mockup id']);
     }
     $status = clean_str($payload['status'] ?? 'unreviewed', 24);
-    if (!in_array($status, ['approve', 'iterate', 'unreviewed'], true)) {
+    if ($status === 'approved') {
+        $status = 'approve';
+    }
+    if (!in_array($status, ['approve', 'iterate', 'rethink', 'unreviewed'], true)) {
         respond(400, ['ok' => false, 'error' => 'Invalid mockup status']);
     }
     $note = clean_str($payload['note'] ?? '', 600);

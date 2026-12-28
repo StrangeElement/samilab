@@ -619,6 +619,11 @@
       var btn = ev.target.closest("[data-lb-src]");
       if (!btn) return;
       lastFocus = btn;
+      var stage = dlg.querySelector(".lb-stage");
+      if (stage) {
+        stage.classList.toggle("is-tall", btn.getAttribute("data-lb-tall") === "1");
+        stage.scrollTop = 0;
+      }
       lbImg.src = btn.getAttribute("data-lb-src") || "";
       lbImg.alt = btn.getAttribute("data-lb-title") || "Preview";
       lbTitle.textContent = btn.getAttribute("data-lb-title") || "Preview";
