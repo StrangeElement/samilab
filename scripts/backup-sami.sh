@@ -41,10 +41,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 DEPLOY_ENV="${SAMI_DEPLOY_ENV:-$PROJECT_ROOT/.env.deploy}"
 LOCAL_ENV="${SAMI_LOCAL_ENV:-$PROJECT_ROOT/.env.local}"
+BACKUP_STATUS_FILE="${BACKUP_STATUS_FILE:-$PROJECT_ROOT/data/backup-status.json}"
 
 MODE="backup"
 FORCE_BACKUP=0
 DRY_RUN=0
+TRACK_STATUS=0
+BACKUP_STATUS_WRITTEN=0
+SUNDAY_CHECK_RAN=0
 TMP_DIR=""
 LOCK_FD=""
 
@@ -63,7 +67,61 @@ log_err() {
     printf '[%s] [ERROR] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >&2
 }
 
+write_backup_status() {
+    local status="$1"
+    local outcome="$2"
+    local sha_full="${3:-}"
+    local exit_code="${4:-0}"
+    local message="${5:-}"
+
+    if [ -z "${BACKUP_STATUS_FILE:-}" ]; then
+        return 0
+    fi
+
+    local status_dir
+    status_dir="$(dirname "$BACKUP_STATUS_FILE")"
+    if [ ! -d "$status_dir" ] || [ ! -w "$status_dir" ]; then
+        log_warn "Cannot write backup status file to '$status_dir'; continuing."
+        return 0
+    fi
+
+    local tmp_status
+    tmp_status="$(mktemp "${status_dir}/.backup-status.XXXXXX")" || return 0
+    if python3 - "$tmp_status" "$status" "$outcome" "$MODE" "$exit_code" "${sha_full:0:16}" "$SUNDAY_CHECK_RAN" "$message" <<'PY'
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+out_path, status, outcome, mode, exit_code, sha_prefix, sunday_ran, message = sys.argv[1:9]
+payload = {
+    "timestamp_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "status": status,
+    "outcome": outcome,
+    "mode": mode,
+    "exit_code": int(exit_code),
+    "sha256_prefix": sha_prefix,
+    "sunday_check": sunday_ran == "1",
+    "message": message,
+}
+Path(out_path).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+PY
+    then
+        chmod 644 "$tmp_status" 2>/dev/null || true
+        mv -f "$tmp_status" "$BACKUP_STATUS_FILE"
+        BACKUP_STATUS_WRITTEN=1
+    else
+        rm -f "$tmp_status"
+        log_warn "Failed to serialize backup status JSON; continuing."
+    fi
+}
+
 cleanup() {
+    local exit_rc=$?
+    if [ "$exit_rc" -ne 0 ] && [ "$TRACK_STATUS" -eq 1 ] && [ "$BACKUP_STATUS_WRITTEN" -eq 0 ]; then
+        write_backup_status "error" "failed" "${LAST_STAGE_HASH:-}" "$exit_rc" \
+            "Backup or integrity check failed (exit_code=$exit_rc; inspect richard cron.log)" || true
+    fi
     if [ -n "${TMP_DIR:-}" ] && [ -d "$TMP_DIR" ]; then
         rm -rf "$TMP_DIR"
     fi
@@ -843,6 +901,7 @@ run_dry_run() {
     LOCAL_RESTIC_REPO="$TMP_DIR/repo-local"
     WHC_RESTIC_REPO="$TMP_DIR/repo-remote"
     BACKUP_STATE_DIR="$TMP_DIR/state"
+    BACKUP_STATUS_FILE="$TMP_DIR/backup-status.json"
     RESTIC_CACHE_DIR="$TMP_DIR/restic-cache"
     RESTIC_HOST_LABEL="samilab-nas-dryrun"
     RESTIC_TAG="samilab"
@@ -925,6 +984,19 @@ run_dry_run() {
 
     log_info "=== DRY-RUN 6/6: Repository integrity check (--read-data-subset=5%) ==="
     run_integrity_checks
+    write_backup_status "ok" "$LAST_RUN_OUTCOME" "$LAST_STAGE_HASH" 0 "Dry-run completed"
+    python3 - "$BACKUP_STATUS_FILE" <<'PY'
+import json, os, stat, sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+data = json.loads(p.read_text(encoding="utf-8"))
+assert data["status"] == "ok", data
+assert data["outcome"] == "skipped", data
+assert len(data["sha256_prefix"]) == 16, data
+mode = stat.S_IMODE(os.stat(p).st_mode)
+assert mode == 0o644, oct(mode)
+PY
 
     log_info "DRY-RUN OK: all 6 end-to-end checks passed with $(restic version | awk '{print $1, $2}')."
 }
@@ -936,6 +1008,10 @@ main() {
     if [ "$MODE" = "dry-run" ]; then
         run_dry_run
         return 0
+    fi
+
+    if [ "$MODE" = "backup" ] || [ "$MODE" = "check" ]; then
+        TRACK_STATUS=1
     fi
 
     load_runtime_config
@@ -956,6 +1032,12 @@ main() {
             if [ "$(date +%u)" -eq 7 ]; then
                 log_info "Sunday scheduled integrity check triggered."
                 run_integrity_checks
+                SUNDAY_CHECK_RAN=1
+            fi
+            if [ "$LAST_RUN_OUTCOME" = "skipped" ]; then
+                write_backup_status "ok" "skipped" "$LAST_STAGE_HASH" 0 "No changes — skipped"
+            else
+                write_backup_status "ok" "backed_up" "$LAST_STAGE_HASH" 0 "Dual 3-2-1 snapshot synced"
             fi
             ;;
     esac
