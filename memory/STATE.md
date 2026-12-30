@@ -1,5 +1,5 @@
 # ÉTAT ACTIF DU PROJET SAMI (STATE.md)
-*Dernière mise à jour : 2026-12-23*
+*Dernière mise à jour : 2026-12-30*
 
 ## 1. Focus immédiat (Phase 0 — Mode parallèle & exploratoire, ~10 min/jour)
 - **Pilote #2 — Étape 1 v2 (`/design/`) : TERMINÉE, VÉRIFIÉE & FUSIONNÉE DANS `main` (2026-12-23) — PRÊTE POUR NOUVEAU CHAT `design-stage-2`**
@@ -26,12 +26,12 @@
 
 - **Prochain jalon immédiat (nouveau chat propre `design-stage-2`) :**
   - **Pilote #2 — Étape 2 (`design-stage-2` à partir de `main`) :** consolider Options A, B et C en **un seul design unifié** appuyé par `demolab` (`gemini-frontend-design` / `research-visuals`), mener la passe purement DA (*Brand Book*, logo haute définition, infographies multi-dimensionnelles via Nano Banana), verrouiller `design/tokens/samilab-tokens.css` et produire les prototypes statiques **Observatory**, **Librairie** et **Wiki**.
-  - **Chantier Librairie (PostgreSQL + `pgvector` NAS → WHC Pro staging/prod MariaDB 10.11 Scope A) & Cron backup chiffré :** consignés dans `memory/BOARD.jsonl` (`BRD-2026-001`, `BRD-2026-002`).
+  - **Chantier Librairie (PostgreSQL + `pgvector` NAS → WHC Pro staging/prod MariaDB 10.11 Scope A) :** consigné dans `memory/BOARD.jsonl` (`BRD-2026-001`) ; le backup chiffré 3-2-1 unifié (`BRD-2026-002`) est implémenté sur `main` via `scripts/backup-sami.sh` (`restic 0.18.1`).
   - **Chantier 0.2 (`wp-plugins/sami-governance/`) & Cron d'ingestion douce (NAS) :** prêts à s'appuyer sur `docs/ia-blog.md` (Observatory) et `library/schema/001_init.sql`.
 
 - **Chantier actif (chat dédié) : Veille stratégique quotidienne (`tools/watch/` + automation `Sami Daily Strategic Watch`)**
   - **Recalibrage v2 (2026-12-28, `[antigravity / Gemini 4 Neon]`) :** veille haute-exigence silencieuse par défaut (`0` billet WP les jours sans signal `impact >= 4`, priorité Gemini/Antigravity & détection d'instructions Sami désuètes, recherche exploratoire des angles morts + audit de sources). Migration SQLite non destructive (`rejection_category`, `calibration_status`), sous-commandes CLI `calibration-audit`, `source-audit`, `backup-db`, micro-plugin WP autonome `wp-plugins/sami-watch-alerts/` activé sur `wordpress.test` (cloche non-lus indépendante du thème + protection `watch-alerts`/`daily-logs`/`watch-radar` + contrat dans `docs/ia-blog.md` §9).
-  - **Note pour le chat de planification stratégique (backup global NAS → WHC) :** script chiffré AES-256 `scripts/backup-watch-whc.sh` (`sami_watch.db` + dump `wordpress.test` → WHC `~/backups/samilab-nas/`, rétention 14 j) prêt et vérifié en `--dry-run` ; configuration finale (`BACKUP_PASSPHRASE` dans `.env.deploy` + `crontab` NAS) reportée au chat de planification stratégique (`memory/BOARD.jsonl#BRD-2026-002`).
+  - **Sauvegarde chiffrée 3-2-1 unifiée (`scripts/backup-sami.sh`, `restic 0.18.1`) :** remplace `scripts/backup-watch-whc.sh` directement sur `main`. **Activée et opérationnelle en production sous `richard`** (`crontab` quotidien `03:15`, log `/home/richard/.local/state/samilab-backup/cron.log`, ACL lecture seule sur `.env.local`, `/srv/disks/backup/samilab-restic` → copie dédupliquée SFTP WHC `~/backups/samilab-restic`, `7d/4w/12m`, `PRAGMA quick_check` + snapshot WAL à chaud + `design/curation-state.json` + `configs/`, commutateurs `BACKUP_INCLUDE_LOCAL_DBS=0` & `BACKUP_INCLUDE_WP_UPLOADS=0` prêts pour MariaDB/PG et médias prod, `cache-prune` et `restic check 5%` le dimanche) (`memory/BOARD.jsonl#BRD-2026-002`).
 
 - **Chantier 0.1 (Serveur WHC Pro) : TERMINÉ**
   - DNS Cloudflare + SSL/TLS (Full Strict) sur `samilab.io`, `wiki.samilab.io`, `library.samilab.io` ; PHP 8.3 + MariaDB 10.11.19 LTS ; WordPress (`noindex`) ; MediaWiki configuré (CC BY 4.0).

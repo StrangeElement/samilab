@@ -2152,7 +2152,14 @@ def cmd_backup_db(args: argparse.Namespace) -> dict[str, Any]:
     if out_path.exists():
         out_path.unlink()
 
-    src_conn = sqlite3.connect(str(src_path))
+    wal_path = Path(f"{src_path}-wal")
+    if os.access(src_path, os.W_OK):
+        src_conn = sqlite3.connect(str(src_path), timeout=15.0)
+    elif not wal_path.exists():
+        # Idle read-only DB (e.g. cross-user backup): immutable avoids orphan -shm/-wal files.
+        src_conn = sqlite3.connect(f"file:{src_path.resolve()}?mode=ro&immutable=1", uri=True, timeout=15.0)
+    else:
+        src_conn = sqlite3.connect(f"file:{src_path.resolve()}?mode=ro", uri=True, timeout=15.0)
     dst_conn = sqlite3.connect(str(out_path))
     try:
         src_conn.backup(dst_conn)
