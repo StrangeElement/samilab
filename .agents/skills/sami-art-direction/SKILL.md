@@ -79,6 +79,12 @@ Every foreground token must be tested against `--bg`, `--surface`, AND `--surfac
 - **Non-Text UI (`--border-strong`, `--focus-ring`) & Primary SVG Data Series (`--chart-1..3`, `--chart-muted`):** **`>= 3.0:1`** against chart/card surfaces.
 - **Anti-Flash Persistence:** Every page runs a synchronous inline `<head>` script resolving `theme` and `scale` (`A` / `A+`) before stylesheets render — zero white flash on load or reload.
 
+### 3.3 Dark Reader & Browser-Extension Resilience (Never Force Users to Disable Dark Reader)
+Many photophobic / ME/CFS visitors keep browser extensions such as **Dark Reader** permanently enabled. Sites like `distill.pub` break under Dark Reader mainly because of opaque white-background raster diagrams, `mix-blend-mode: multiply` hacks, hardcoded SVG hex colors, or dark-ink transparent PNGs that vanish when the extension darkens the canvas. All production `samilab` surfaces (`Observatory`, `Wiki`, `Library`) MUST follow 3 deterministic rules:
+1. **Graceful Handshake (`data-darkreader-scheme` -> Native Dark + `<meta name="darkreader-lock">`):** Observe `html[data-darkreader-scheme="dark"]` (unless the user explicitly chose Light mode on `samilab`); when detected — or whenever the page renders its native Dark theme (`data-theme="dark"`) — activate our calibrated anti-halation Dark palette (`#273136` / `#D4E0DE` + Dark logo) and dynamically inject `<meta name="darkreader-lock">` so Dark Reader stands down instead of double-inverting colors or turning photos/diagrams into negatives. Never emit `<meta name="darkreader-lock">` unconditionally while forcing a Dark-Reader user onto Light mode.
+2. **Token-Driven Inline Graphics Only:** Keep all production charts, diagrams, and UI icons as inline `<svg>` / `<canvas>` driven strictly by CSS custom properties (`var(--text)`, `var(--surface)`, `var(--chart-*)`) or `currentColor` — zero opaque white-background raster charts and zero `mix-blend-mode: multiply`.
+3. **Dual-Asset Swap for Raster Marks & Photos:** Pair any dark-ink transparent PNG (e.g., Light logo emblem) with its luminous Dark counterpart swapped via `[data-theme="dark"]`, and never rely on CSS `filter: invert()` to fake dark-mode photography or scientific plates.
+
 ---
 
 ## 4. Data Visualization & Editorial SVG Craft (*OWID × NYT × The Pudding*)
