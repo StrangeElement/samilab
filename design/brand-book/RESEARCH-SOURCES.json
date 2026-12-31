@@ -1,0 +1,1579 @@
+{
+  "schema_version": "1.0.0",
+  "license": "CC0-1.0 (factual bibliographic metadata and verified numeric metrics only; zero copyrighted publisher abstracts)",
+  "generated_date": "2026-12-25",
+  "intended_consumer": "library.samilab.io (PostgreSQL NAS Scope B / MariaDB WHC Scope A ingestion) & Observatory data-driven visualizations",
+  "source_count": 50,
+  "sources": [
+    {
+      "source_id": "vahratian-2023-nchs488",
+      "pmid": "38085820",
+      "pmcid": null,
+      "doi": "10.15620/cdc:134504",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38085820/",
+      "title": "Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in Adults: United States, 2021-2022",
+      "authors": [
+        "Vahratian A",
+        "Lin JMS",
+        "Bertolli J",
+        "Unger ER"
+      ],
+      "year": 2023,
+      "journal_or_org": "NCHS Data Brief No. 488 (CDC)",
+      "access_type": "public_government_report",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "epidemiology_prevalence",
+      "supports_claim": "1.3% of US adults (~3.3M) report doctor-diagnosed ME/CFS in 2021-2022 NHIS.",
+      "verified_metrics": {
+        "us_adult_prevalence_pct": 1.3,
+        "us_adults_millions": 3.3,
+        "us_cost_cited_bn": "18-51"
+      },
+      "caveats": "Self-reported doctor diagnosis in household survey; misses undiagnosed patients.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "iom-nam-2015",
+      "pmid": "25695122",
+      "pmcid": null,
+      "doi": "10.17226/19012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25695122/",
+      "title": "Beyond Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Redefining an Illness",
+      "authors": [
+        "Institute of Medicine (National Academy of Medicine)"
+      ],
+      "year": 2015,
+      "journal_or_org": "National Academies Press",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "diagnosis_epidemiology",
+      "supports_claim": "Pre-COVID 0.836-2.5M US patients; 84-91% undiagnosed; redefined illness around PEM.",
+      "verified_metrics": {
+        "us_pre_covid_millions": "0.836-2.5",
+        "undiagnosed_pct": "84-91",
+        "us_cost_2015_bn": "17-24"
+      },
+      "caveats": "Pre-COVID US baseline; subsequently updated for inflation and post-COVID incidence.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "lim-2020-prevalence",
+      "pmid": "32093722",
+      "pmcid": "PMC7038594",
+      "doi": "10.1186/s12967-020-02269-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32093722/",
+      "title": "Systematic review and meta-analysis of the prevalence of chronic fatigue syndrome/myalgic encephalomyelitis (CFS/ME)",
+      "authors": [
+        "Lim EJ",
+        "Ahn YC",
+        "Jang ES",
+        "Lee SW",
+        "Lee SH",
+        "Son CG"
+      ],
+      "year": 2020,
+      "journal_or_org": "Journal of Translational Medicine",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "epidemiology_prevalence",
+      "supports_claim": "Global pre-COVID prevalence 0.89% (CDC-1994) / 0.68% overall (N=1,085,976); 12.7x gap between interview (1.14%) and physician diagnosis (0.09%).",
+      "verified_metrics": {
+        "cdc1994_pct": 0.89,
+        "overall_pct": 0.68,
+        "n_total": 1085976,
+        "interview_vs_dx_ratio": 12.7
+      },
+      "caveats": "Pre-COVID meta-analysis; heterogeneity across criteria (0.17% Holmes to 0.89% CDC-1994).",
+      "verified_via": "PubMed E-utilities & PMC OA",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "vernon-2025-recover",
+      "pmid": "39804551",
+      "pmcid": null,
+      "doi": "10.1007/s11606-024-09290-9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39804551/",
+      "title": "Incidence and Prevalence of Post-COVID-19 Myalgic Encephalomyelitis: A Report from the Observational RECOVER-Adult Study",
+      "authors": [
+        "Vernon SD",
+        "Zheng T",
+        "Do H",
+        "et al."
+      ],
+      "year": 2025,
+      "journal_or_org": "Journal of General Internal Medicine",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "post_infectious_incidence",
+      "supports_claim": "4.5% post-SARS-CoV-2 vs 0.6% uninfected meet IOM ME/CFS criteria (HR=4.93, N=13,224); 88.7% overlap with Long COVID.",
+      "verified_metrics": {
+        "infected_pct": 4.5,
+        "uninfected_pct": 0.6,
+        "hazard_ratio": 4.93,
+        "n_total": 13224,
+        "lc_overlap_pct": 88.7
+      },
+      "caveats": "Observational US RECOVER-Adult cohort.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "rusu-2015-canada",
+      "pmid": "25811400",
+      "pmcid": "PMC4939456",
+      "doi": "10.24095/hpcdp.35.1.02",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25811400/",
+      "title": "Chronic fatigue syndrome and fibromyalgia in Canada: prevalence and associations with six health status indicators",
+      "authors": [
+        "Rusu C",
+        "Gee ME",
+        "Lagace C",
+        "Parlor M"
+      ],
+      "year": 2015,
+      "journal_or_org": "Health Promotion and Chronic Disease Prevention in Canada",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "epidemiology_prevalence",
+      "supports_claim": "1.4% (95% CI 1.3-1.6%) Canadian household residents aged 12+ diagnosed with CFS in 2010 CCHS (n=59,101).",
+      "verified_metrics": {
+        "canada_2010_pct": 1.4,
+        "n_cchs": 59101
+      },
+      "caveats": "Pre-COVID Statistics Canada CCHS household survey.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "park-gilmour-2017-canada",
+      "pmid": "28295128",
+      "pmcid": null,
+      "doi": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28295128/",
+      "title": "Medically unexplained physical symptoms (MUPS) among adults in Canada: Comorbidity, health care use and employment",
+      "authors": [
+        "Park J",
+        "Gilmour H"
+      ],
+      "year": 2017,
+      "journal_or_org": "Health Reports (Statistics Canada)",
+      "access_type": "public_government_report",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "epidemiology_prevalence",
+      "supports_claim": "1.6% of Canadian adults aged 25+ reported diagnosed CFS in 2014 CCHS.",
+      "verified_metrics": {
+        "canada_2014_25plus_pct": 1.6
+      },
+      "caveats": "Pre-COVID Canadian survey; distinct from CIHR 2019 secondary projection (>580,000).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "falk-hvidberg-2015-eq5d",
+      "pmid": "26147503",
+      "pmcid": "PMC4492975",
+      "doi": "10.1371/journal.pone.0132421",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26147503/",
+      "title": "The Health-Related Quality of Life for Patients with Myalgic Encephalomyelitis / Chronic Fatigue Syndrome (ME/CFS)",
+      "authors": [
+        "Falk Hvidberg M",
+        "Brinth LS",
+        "Olesen AV",
+        "Petersen KD",
+        "Ehlers L"
+      ],
+      "year": 2015,
+      "journal_or_org": "PLoS ONE",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "severity_hrqol",
+      "supports_claim": "Lowest EQ-5D-3L utility of 20 chronic conditions (0.469 mean vs 0.852 pop); -0.29 comorbidity-adjusted OLS disutility (>2x Stroke -0.14).",
+      "verified_metrics": {
+        "eq5d_mean": 0.469,
+        "eq5d_ols_disutility": -0.29,
+        "stroke_disutility": -0.14,
+        "n_mecfs_ols": 108,
+        "n_ref": 23504
+      },
+      "caveats": "Danish patient association sample vs national health survey; adjusted for age, sex, education, and 18 comorbidities.",
+      "verified_via": "PubMed E-utilities & PMC OA",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "nacul-2011-sf36",
+      "pmid": "21619607",
+      "pmcid": "PMC3127997",
+      "doi": "10.1186/1471-2458-11-402",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21619607/",
+      "title": "The functional status and well being of people with myalgic encephalomyelitis/chronic fatigue syndrome and their carers",
+      "authors": [
+        "Nacul LC",
+        "Lacerda EM",
+        "Campion P",
+        "Pheby D",
+        "Drachler ML",
+        "Leite JC"
+      ],
+      "year": 2011,
+      "journal_or_org": "BMC Public Health",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "severity_hrqol",
+      "supports_claim": "SF-36v2 PCS 26.8 (SD 8.4) vs Depression 45.4, Cancer 40.9, Heart disease 38.9, Lung disease 38.3; CCC cases PCS 24.1.",
+      "verified_metrics": {
+        "mecfs_pcs": 26.8,
+        "mecfs_mcs": 34.1,
+        "depression_pcs": 45.4,
+        "ccc_pcs": 24.1,
+        "n_mecfs": 170
+      },
+      "caveats": "UK primary care and community recruitment; norm=50.0.",
+      "verified_via": "PubMed E-utilities & PMC OA",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "kingdon-2018-ms-employment",
+      "pmid": "29536371",
+      "pmcid": "PMC6265183",
+      "doi": "10.1007/s41669-018-0071-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29536371/",
+      "title": "Functional Status and Well-Being in People with Myalgic Encephalomyelitis/Chronic Fatigue Syndrome Compared with People with Multiple Sclerosis and Healthy Controls",
+      "authors": [
+        "Kingdon CC",
+        "Bowman EW",
+        "Curran H",
+        "Nacul L",
+        "Lacerda EM"
+      ],
+      "year": 2018,
+      "journal_or_org": "PharmacoEconomics - Open",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "severity_employment",
+      "supports_claim": "Matched UK Biobank arms (n=52 each): ME/CFS more disabled than MS (p<0.001); employment collapses 89%->35% (13% full-time) vs MS 93%->60% (37% full-time).",
+      "verified_metrics": {
+        "mecfs_emp_pre_pct": 89,
+        "mecfs_emp_post_pct": 35,
+        "mecfs_ft_pct": 13,
+        "ms_emp_pre_pct": 93,
+        "ms_emp_post_pct": 60,
+        "uk_cost_gbp_bn": 3.3
+      },
+      "caveats": "Age- and sex-matched UK ME/CFS Biobank cohort (n=52 per arm).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "pendergrast-2016-housebound",
+      "pmid": "27127189",
+      "pmcid": "PMC5464757",
+      "doi": "10.1177/1742395316644770",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27127189/",
+      "title": "Housebound versus nonhousebound patients with myalgic encephalomyelitis and chronic fatigue syndrome",
+      "authors": [
+        "Pendergrast T",
+        "Brown A",
+        "Sunnquist M",
+        "Jantke R",
+        "Newton JL",
+        "Strand EB",
+        "Jason LA"
+      ],
+      "year": 2016,
+      "journal_or_org": "Chronic Illness",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "severity_housebound",
+      "supports_claim": "Approximately 25% of ME/CFS patients are housebound or bedbound.",
+      "verified_metrics": {
+        "housebound_or_bedbound_pct": 25
+      },
+      "caveats": "Cross-sectional multi-site sample; bedbound patients often underrepresented in clinic cohorts.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "cairns-hotopf-2005-prognosis",
+      "pmid": "15699087",
+      "pmcid": null,
+      "doi": "10.1093/occmed/kqi013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15699087/",
+      "title": "A systematic review describing the prognosis of chronic fatigue syndrome",
+      "authors": [
+        "Cairns R",
+        "Hotopf M"
+      ],
+      "year": 2005,
+      "journal_or_org": "Occupational Medicine",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "prognosis",
+      "supports_claim": "Systematic review of 14 operational CFS cohorts: 5% median full recovery (range 0-31%), 39.5% median improvement.",
+      "verified_metrics": {
+        "median_full_recovery_pct": 5.0,
+        "recovery_range_pct": "0-31",
+        "median_improvement_pct": 39.5,
+        "n_studies": 14
+      },
+      "caveats": "Includes heterogeneous pre-2005 operational case definitions.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "chu-2019-natural-history",
+      "pmid": "30805319",
+      "pmcid": "PMC6370741",
+      "doi": "10.3389/fped.2019.00012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30805319/",
+      "title": "Onset Patterns and Course of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome",
+      "authors": [
+        "Chu L",
+        "Valencia IJ",
+        "Garvert DW",
+        "Montoya JG"
+      ],
+      "year": 2019,
+      "journal_or_org": "Frontiers in Pediatrics",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "prognosis",
+      "supports_claim": "US cohort (N=150): 48% unable to perform any productive activity at worst, 47% unable to work, only 4% steadily improving.",
+      "verified_metrics": {
+        "unable_to_work_pct": 47,
+        "steady_improvement_pct": 4,
+        "n_cohort": 150
+      },
+      "caveats": "Single-center US tertiary cohort.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "vyas-2022-family-qol",
+      "pmid": "35501074",
+      "pmcid": "PMC9062824",
+      "doi": "10.1136/bmjopen-2021-058128",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35501074/",
+      "title": "Impact of myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS) on the quality of life of people with ME/CFS and their partners and family members: an online cross-sectional survey",
+      "authors": [
+        "Vyas J",
+        "Muirhead N",
+        "Singh R",
+        "Ephgrave R",
+        "Finlay AY"
+      ],
+      "year": 2022,
+      "journal_or_org": "BMJ Open",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "caregiver_spillover",
+      "supports_claim": "Largest multinational family impact study (1,418 patient-family pairs across 30 countries): patient EQ-VAS 33.8/100; family FROM-16 mean 17.9/32 (major spillover, p<0.0001).",
+      "verified_metrics": {
+        "n_pairs": 1418,
+        "countries": 30,
+        "patient_eq_vas": 33.8,
+        "family_from16_mean": 17.9,
+        "family_from16_max": 32
+      },
+      "caveats": "Open multinational cross-sectional survey subject to self-selection.",
+      "verified_via": "PubMed E-utilities & Europe PMC OA",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "brittain-2021-family-qol",
+      "pmid": "33430175",
+      "pmcid": "PMC7825551",
+      "doi": "10.3390/medicina57010043",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33430175/",
+      "title": "Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS): Major Impact on Lives of Both Patients and Family Members",
+      "authors": [
+        "Brittain E",
+        "Muirhead N",
+        "Finlay AY",
+        "Vyas J"
+      ],
+      "year": 2021,
+      "journal_or_org": "Medicina",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "library"
+      ],
+      "evidence_domain": "caregiver_spillover",
+      "supports_claim": "WHOQOL-BREF physical median 19/100 (n=24) paired with family FROM-16 median 20.5/32 (n=42 relatives).",
+      "verified_metrics": {
+        "whoqol_physical_median": 19,
+        "family_from16_median": 20.5,
+        "n_patients": 24,
+        "n_family": 42
+      },
+      "caveats": "Small UK postal sample preceding Vyas et al. 2022.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "vink-2026-severe-me",
+      "pmid": "41598742",
+      "pmcid": null,
+      "doi": "10.3390/jcm15020805",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41598742/",
+      "title": "An Overview of Severe Myalgic Encephalomyelitis",
+      "authors": [
+        "Vink M",
+        "Vink-Niese A"
+      ],
+      "year": 2026,
+      "journal_or_org": "Journal of Clinical Medicine",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "severity_housebound",
+      "supports_claim": "2026 clinical synthesis of severe/very severe ME/CFS (24/7 bedbound, dark/quiet rooms, tube feeding in very severe cases, zero effective pharmacological treatments).",
+      "verified_metrics": {
+        "year": 2026
+      },
+      "caveats": "Narrative clinical review.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "geraghty-2019-get-harm",
+      "pmid": "28847166",
+      "pmcid": null,
+      "doi": "10.1177/1359105317726152",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28847166/",
+      "title": "Myalgic encephalomyelitis/chronic fatigue syndrome patients' reports of symptom changes following cognitive behavioural therapy, graded exercise therapy and pacing treatments: Analysis of a primary survey compared with secondary surveys",
+      "authors": [
+        "Geraghty K",
+        "Hann M",
+        "Kurtev S"
+      ],
+      "year": 2019,
+      "journal_or_org": "Journal of Health Psychology",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "iatrogenic_harm_negative_return",
+      "supports_claim": "Across primary survey (n=1,428) + secondary surveys (n=16,665; total 18,093), Graded Exercise Therapy produces 54%-74% negative/worsening responses vs Pacing 44%-82% benefit.",
+      "verified_metrics": {
+        "n_primary": 1428,
+        "n_secondary": 16665,
+        "get_harm_pct_range": "54-74",
+        "cbt_benefit_pct_range": "8-35",
+        "pacing_benefit_pct_range": "44-82"
+      },
+      "caveats": "Patient-reported cross-sectional survey syntheses; corroborates biological exertion-harm evidence and NICE NG206.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "tschopp-2023-switzerland-delay",
+      "pmid": "36852237",
+      "pmcid": null,
+      "doi": "10.1016/j.jtumed.2022.12.019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36852237/",
+      "title": "Health system support among patients with ME/CFS in Switzerland",
+      "authors": [
+        "Tschopp R",
+        "Konig RS",
+        "Rejmer P",
+        "Paris DH"
+      ],
+      "year": 2023,
+      "journal_or_org": "Journal of Taibah University Medical Sciences",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "diagnostic_delay_dismissal",
+      "supports_claim": "Mean 6.7-year diagnostic delay, 11.1 appointments, 2.6 misdiagnoses, 90.5% told psychosomatic at least once, 13.5% traveled abroad for diagnosis (n=169).",
+      "verified_metrics": {
+        "n_patients": 169,
+        "mean_delay_years": 6.7,
+        "mean_appointments": 11.1,
+        "mean_misdiagnoses": 2.6,
+        "psychosomatic_dismissal_pct": 90.5,
+        "traveled_abroad_pct": 13.5
+      },
+      "caveats": "Swiss patient cohort (2021 survey).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "ghali-2022-delay-prognosis",
+      "pmid": "36292229",
+      "pmcid": "PMC9600584",
+      "doi": "10.3390/diagnostics12102540",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36292229/",
+      "title": "Factors Influencing the Prognosis of Patients with Myalgic Encephalomyelitis/Chronic Fatigue Syndrome",
+      "authors": [
+        "Ghali A",
+        "Lacout C",
+        "Fortrat JO",
+        "Depres K",
+        "Ghali M",
+        "Lavigne C"
+      ],
+      "year": 2022,
+      "journal_or_org": "Diagnostics",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "diagnostic_delay_prognosis",
+      "supports_claim": "Hospital cohort (N=168, France): recovery 8.3%, improvement 4.8%; longer diagnostic delay significantly lowers recovery/improvement odds (OR=0.98, 95% CI 0.964-0.996, p=0.036).",
+      "verified_metrics": {
+        "n_cohort": 168,
+        "recovery_pct": 8.3,
+        "improvement_pct": 4.8,
+        "delay_or": 0.98,
+        "delay_p": 0.036
+      },
+      "caveats": "Retrospective single-center French internal medicine cohort.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "bontempo-2025-invalidation",
+      "pmid": "40310228",
+      "pmcid": null,
+      "doi": "10.1037/bul0000473",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40310228/",
+      "title": "Ignored, dismissed, and minimized: Understanding the harmful consequences of invalidation in health care-A systematic meta-synthesis of qualitative research",
+      "authors": [
+        "Bontempo AC",
+        "Bontempo JM",
+        "Duberstein PR"
+      ],
+      "year": 2025,
+      "journal_or_org": "Psychological Bulletin",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "medical_invalidation",
+      "supports_claim": "Systematic meta-synthesis of 151 qualitative reports (N=11,307 across ME/CFS, Long COVID, POTS, SLE, etc.) showing medical dismissal causes trauma, healthcare avoidance, and diagnostic delay.",
+      "verified_metrics": {
+        "n_reports": 151,
+        "n_individuals": 11307
+      },
+      "caveats": "Multi-condition qualitative meta-synthesis including ME/CFS and Long COVID.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "froehlich-2021-germany-care",
+      "pmid": "34201825",
+      "pmcid": "PMC8306083",
+      "doi": "10.3390/medicina57070646",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34201825/",
+      "title": "Medical Care Situation of People with Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in Germany",
+      "authors": [
+        "Froehlich L",
+        "Hattesohl DBR",
+        "Jason LA",
+        "Scheibenbogen C",
+        "Behrends U",
+        "Thoma M"
+      ],
+      "year": 2021,
+      "journal_or_org": "Medicina",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "healthcare_access_gap",
+      "supports_claim": "German CCC cohort (n=499, PEM >=14 h): severe geographic/financial care barriers and low satisfaction with most frequently visited physician (>300,000 affected in Germany).",
+      "verified_metrics": {
+        "n_ccc": 499,
+        "germany_affected_min": 300000
+      },
+      "caveats": "Online CCC patient cohort in Germany.",
+      "verified_via": "PubMed E-utilities & Europe PMC OA",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "strand-2019-euromene-care",
+      "pmid": "31805176",
+      "pmcid": "PMC6938362",
+      "doi": "10.1371/journal.pone.0225995",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31805176/",
+      "title": "Myalgic encephalomyelitis/chronic fatigue Syndrome (ME/CFS): Investigating care practices pointed out to disparities in diagnosis and treatment across European Union",
+      "authors": [
+        "Strand EB",
+        "Nacul L",
+        "Mengshoel AM",
+        "Helland IB",
+        "Grabowski P",
+        "et al."
+      ],
+      "year": 2019,
+      "journal_or_org": "PLoS ONE",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "library"
+      ],
+      "evidence_domain": "healthcare_disparities",
+      "supports_claim": "EUROMENE 17-country survey: only 5 countries had national diagnosis/clinical guidelines; CBT/GET and antidepressants widely recommended despite lack of evidence.",
+      "verified_metrics": {
+        "eu_countries_surveyed": 17,
+        "countries_with_guidelines": 5
+      },
+      "caveats": "Pre-NICE NG206 (2019) European baseline.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "bae-lin-2019-ambulatory",
+      "pmid": "31139604",
+      "pmcid": "PMC6527768",
+      "doi": "10.3389/fped.2019.00185",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31139604/",
+      "title": "Healthcare Utilization in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS): Analysis of US Ambulatory Healthcare Data, 2000-2009",
+      "authors": [
+        "Bae J",
+        "Lin JS"
+      ],
+      "year": 2019,
+      "journal_or_org": "Frontiers in Pediatrics",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "healthcare_utilization_waste",
+      "supports_claim": "2.9M US ME/CFS ambulatory visits (2000-2009, 9.06B visits analyzed): physicians spent longer per visit (23.62 vs 19.38 min) with zero disease-modifying drugs and prescribed exercise counseling in 8.21% of visits.",
+      "verified_metrics": {
+        "us_ambulatory_visits_m": 2.9,
+        "visit_min_mecfs": 23.62,
+        "visit_min_other": 19.38,
+        "exercise_counseling_pct": 8.21
+      },
+      "caveats": "ICD-9-CM 780.71 coded visits only; omits undiagnosed ME/CFS visits.",
+      "verified_via": "PubMed E-utilities & Europe PMC OA",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "vink-2018-cochrane-reanalysis",
+      "pmid": "30305916",
+      "pmcid": "PMC6176540",
+      "doi": "10.1177/2055102918805187",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30305916/",
+      "title": "Graded exercise therapy for myalgic encephalomyelitis/chronic fatigue syndrome is not effective and unsafe. Re-analysis of a Cochrane review",
+      "authors": [
+        "Vink M",
+        "Vink-Niese A"
+      ],
+      "year": 2018,
+      "journal_or_org": "Health Psychology Open",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "iatrogenic_harm_negative_return",
+      "supports_claim": "Re-analysis of 2017 Cochrane exercise review finds objective outcomes show GET ineffective and safety/harms inadequately reported.",
+      "verified_metrics": {
+        "cochrane_review_year": 2017
+      },
+      "caveats": "Critical reanalysis paper.",
+      "verified_via": "PubMed E-utilities & Europe PMC OA",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "vink-2022-nice-subjective",
+      "pmid": "33506707",
+      "pmcid": null,
+      "doi": "10.1177/1359105321990810",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33506707/",
+      "title": "The draft updated NICE guidance for ME/CFS highlights the unreliability of subjective outcome measures in non-blinded trials",
+      "authors": [
+        "Vink M",
+        "Vink-Niese A"
+      ],
+      "year": 2022,
+      "journal_or_org": "Journal of Health Psychology",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "trial_methodology",
+      "supports_claim": "Documents NICE reversal banning GET and downgrading non-blinded subjective outcome trials.",
+      "verified_metrics": {},
+      "caveats": "Policy commentary referencing NICE NG206 evidence reviews.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "kindlon-2017-get-harm",
+      "pmid": "28805516",
+      "pmcid": null,
+      "doi": "10.1177/1359105317697323",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28805516/",
+      "title": "Do graded activity therapies cause harm in chronic fatigue syndrome?",
+      "authors": [
+        "Kindlon T"
+      ],
+      "year": 2017,
+      "journal_or_org": "Journal of Health Psychology",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "iatrogenic_harm_negative_return",
+      "supports_claim": "Demonstrates poor objective fitness adherence in PACE and consistent real-world deterioration reports with GET.",
+      "verified_metrics": {},
+      "caveats": "Commentary synthesizing PACE safety and exercise-physiology literature.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "twisk-maes-2009-cbt-get",
+      "pmid": "19855350",
+      "pmcid": null,
+      "doi": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19855350/",
+      "title": "A review on cognitive behavorial therapy (CBT) and graded exercise therapy (GET) in myalgic encephalomyelitis (ME) / chronic fatigue syndrome (CFS): CBT/GET is not only ineffective and not evidence-based, but also potentially harmful for many patients with ME/CFS",
+      "authors": [
+        "Twisk FN",
+        "Maes M"
+      ],
+      "year": 2009,
+      "journal_or_org": "Neuro Endocrinology Letters",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "iatrogenic_harm_negative_return",
+      "supports_claim": "Early biological synthesis warning that CBT/GET based on the biopsychosocial deconditioning model is ineffective and potentially harmful due to PEM.",
+      "verified_metrics": {},
+      "caveats": "2009 review; subsequently corroborated by Wilshire 2018, NICE NG206, Keller 2024, Appelman 2024.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "wilshire-2018-pace-reanalysis",
+      "pmid": "29562932",
+      "pmcid": "PMC5863477",
+      "doi": "10.1186/s40359-018-0218-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29562932/",
+      "title": "Rethinking the treatment of chronic fatigue syndrome-a reanalysis and evaluation of findings from a recent major trial of graded exercise and CBT",
+      "authors": [
+        "Wilshire CE",
+        "Kindlon T",
+        "Courtney R",
+        "Matthees A",
+        "Tuller D",
+        "Geraghty K",
+        "Levin B"
+      ],
+      "year": 2018,
+      "journal_or_org": "BMC Psychology",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "trial_methodology",
+      "supports_claim": "FOI protocol-faithful reanalysis of £5M PACE trial (White 2011) found no statistically significant superiority of CBT/GET over specialist medical care after multiple-comparison correction and no durable objective functional gains.",
+      "verified_metrics": {
+        "pace_public_cost_gbp_m": 5.0
+      },
+      "caveats": "Reanalysis of released PACE trial dataset.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "nice-ng206-2021",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "url": "https://www.nice.org.uk/guidance/ng206",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management (NICE Guideline NG206)",
+      "authors": [
+        "National Institute for Health and Care Excellence (UK)"
+      ],
+      "year": 2021,
+      "journal_or_org": "NICE (UK)",
+      "access_type": "public_government_report",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "clinical_guideline",
+      "supports_claim": "Recommendation 1.11.14 explicitly prohibits Graded Exercise Therapy (GET) and any program based on deconditioning or fixed incremental physical activity increases.",
+      "verified_metrics": {
+        "recommendation": "1.11.14"
+      },
+      "caveats": "UK national clinical guideline.",
+      "verified_via": "Official NICE URL",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "bonuck-2026-yld-funding",
+      "pmid": "41917225",
+      "pmcid": null,
+      "doi": "10.1038/s43856-026-01516-7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41917225/",
+      "title": "Long COVID disability burden in US adults",
+      "authors": [
+        "Bonuck K",
+        "Gao Q",
+        "Congdon S",
+        "Kim RS"
+      ],
+      "year": 2026,
+      "journal_or_org": "Communications Medicine (Nature Portfolio)",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "funding_equity_yld",
+      "supports_claim": "Across 69 NIH RCDC conditions vs YLDs (FY2022-2024), ME/CFS ranks #1 most underfunded (<1% of YLD-proportionate funding; $13M vs $245M median); Long COVID 14% ($106M vs $739.8M); male-predominant conditions get 5.2x more funding/YLD than female-predominant (p=0.007).",
+      "verified_metrics": {
+        "conditions_analyzed": 69,
+        "mecfs_rank_underfunded": 1,
+        "mecfs_yld_commensurate_pct": "<1%",
+        "lc_yld_commensurate_pct": 14,
+        "lc_actual_m": 106,
+        "lc_commensurate_m": 739.8,
+        "male_vs_female_ratio": 5.2,
+        "rcdc_median_m": 245
+      },
+      "caveats": "ME/CFS YLD derived from 1.3% CDC NHIS prevalence and 0.46 disability weight because IHME/GBD still omits ME/CFS.",
+      "verified_via": "PubMed E-utilities & PMC OA Full Text",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "mirin-2020-daly-funding",
+      "pmid": "32568148",
+      "pmcid": null,
+      "doi": "10.3233/WOR-203173",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32568148/",
+      "title": "Research update: The relation between ME/CFS disease burden and research funding in the USA",
+      "authors": [
+        "Mirin AA",
+        "Dimmock ME",
+        "Jason LA"
+      ],
+      "year": 2020,
+      "journal_or_org": "Work",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "funding_equity_daly",
+      "supports_claim": "Pre-COVID DALY burden is double HIV/AIDS and over half breast cancer; NIH funded ME/CFS at ~7% of burden-commensurate level (~14x underfunded).",
+      "verified_metrics": {
+        "fair_funding_pct": 7.0,
+        "underfunding_multiplier": 14.0
+      },
+      "caveats": "Pre-COVID US DALY regression (2015 burden / 2017 NIH funding); post-COVID gap is wider.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "jason-mirin-2021-us-cost",
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1080/21641846.2021.1878716",
+      "url": "https://doi.org/10.1080/21641846.2021.1878716",
+      "title": "Updating the National Academy of Medicine ME/CFS prevalence and economic impact figures to account for population growth and inflation",
+      "authors": [
+        "Jason LA",
+        "Mirin AA"
+      ],
+      "year": 2021,
+      "journal_or_org": "Fatigue: Biomedicine, Health & Behavior",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden",
+      "supports_claim": "Updates pre-COVID US direct and indirect annual economic toll of ME/CFS to $36-$51 billion/year.",
+      "verified_metrics": {
+        "us_precovid_cost_bn_lo": 36,
+        "us_precovid_cost_bn_hi": 51
+      },
+      "caveats": "Pre-COVID US inflation/population update of IOM 2015 ($17-$24B/yr).",
+      "verified_via": "DOI & CDC NCHS #488 cross-verification",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "mirin-2022-postcovid-cost",
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1080/21641846.2022.2062169",
+      "url": "https://doi.org/10.1080/21641846.2022.2062169",
+      "title": "Updated ME/CFS prevalence estimates reflecting post-COVID increases and associated economic costs and funding implications",
+      "authors": [
+        "Mirin AA",
+        "Dimmock ME",
+        "Jason LA"
+      ],
+      "year": 2022,
+      "journal_or_org": "Fatigue: Biomedicine, Health & Behavior",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden",
+      "supports_claim": "Post-COVID US ME/CFS annual economic cost projected at $149-$362 billion/year.",
+      "verified_metrics": {
+        "us_postcovid_cost_bn_lo": 149,
+        "us_postcovid_cost_bn_hi": 362
+      },
+      "caveats": "Post-COVID projection combining pre-COVID ME/CFS and incident post-SARS-CoV-2 ME/CFS.",
+      "verified_via": "DOI cross-verification",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "cutler-2022-lc-costs",
+      "pmid": "36219031",
+      "pmcid": null,
+      "doi": "10.1001/jamahealthforum.2022.1809",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36219031/",
+      "title": "The Costs of Long COVID",
+      "authors": [
+        "Cutler DM"
+      ],
+      "year": 2022,
+      "journal_or_org": "JAMA Health Forum",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden",
+      "supports_claim": "Estimates $3.7 trillion total US economic cost of Long COVID (5-year horizon across QALY losses, lost earnings, and medical spending, benchmarked to ME/CFS).",
+      "verified_metrics": {
+        "us_lc_5yr_trillion": 3.7
+      },
+      "caveats": "Broad Long COVID population (overlapping heavily with post-COVID ME/CFS).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "lin-2011-georgia-direct-indirect",
+      "pmid": "21251294",
+      "pmcid": "PMC3033827",
+      "doi": "10.1186/1478-7547-9-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21251294/",
+      "title": "The economic impact of chronic fatigue syndrome in Georgia: direct and indirect costs",
+      "authors": [
+        "Lin JS",
+        "Resch SC",
+        "Brimmer DJ",
+        "Johnson A",
+        "Kennedy S",
+        "Burstein N",
+        "Simon CJ"
+      ],
+      "year": 2011,
+      "journal_or_org": "Cost Effectiveness and Resource Allocation",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden_direct_waste",
+      "supports_claim": "CDC case-control study (n=500): $5,683/yr mean direct medical cost ($3,286 excess above controls, p<0.01, ~25% OOP) + $8,554/yr lost household earnings (p<0.01); $452M healthcare + $1.2B lost productivity in Georgia alone.",
+      "verified_metrics": {
+        "direct_medical_usd": 5683,
+        "excess_direct_usd": 3286,
+        "lost_earnings_usd": 8554,
+        "oop_share_pct": 25
+      },
+      "caveats": "2004-2005 USD Georgia state sample; unadjusted for subsequent medical inflation.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "jason-2008-chicago-direct-costs",
+      "pmid": "18397528",
+      "pmcid": "PMC2324078",
+      "doi": "10.1186/1476-5918-7-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18397528/",
+      "title": "The economic impact of ME/CFS: individual and societal costs",
+      "authors": [
+        "Jason LA",
+        "Benton MC",
+        "Valentine L",
+        "Johnson A",
+        "Torres-Harding S"
+      ],
+      "year": 2008,
+      "journal_or_org": "Dynamic Medicine",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden_direct_waste",
+      "supports_claim": "Direct annual medical cost $2,342/pt ($2B US community) to $8,675/pt ($7B US tertiary), totaling $18.7B-$24.0B/yr with Reynolds 2004 indirect losses.",
+      "verified_metrics": {
+        "direct_community_usd": 2342,
+        "direct_tertiary_usd": 8675,
+        "us_direct_bn": "2-7",
+        "us_total_2008_bn": "18.7-24.0"
+      },
+      "caveats": "Pre-2008 USD baseline (underlies IOM 2015 and Jason & Mirin 2021 updates).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "reynolds-2004-productivity",
+      "pmid": "15210053",
+      "pmcid": "PMC449736",
+      "doi": "10.1186/1478-7547-2-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15210053/",
+      "title": "The economic impact of chronic fatigue syndrome",
+      "authors": [
+        "Reynolds KJ",
+        "Vernon SD",
+        "Bouchery E",
+        "Reeves WC"
+      ],
+      "year": 2004,
+      "journal_or_org": "Cost Effectiveness and Resource Allocation",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "library"
+      ],
+      "evidence_domain": "economic_burden",
+      "supports_claim": "37% decline in household productivity and 54% drop in labor force productivity (~$20,000/person/yr in 2002 USD; $9.1B US productivity loss).",
+      "verified_metrics": {
+        "household_prod_drop_pct": 37,
+        "labor_prod_drop_pct": 54,
+        "us_prod_loss_2004_bn": 9.1
+      },
+      "caveats": "Wichita surveillance cohort (2002 USD, pre-COVID).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "close-2020-australia-cost",
+      "pmid": "32974259",
+      "pmcid": "PMC7472917",
+      "doi": "10.3389/fpubh.2020.00420",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32974259/",
+      "title": "The Economic Impacts of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in an Australian Cohort",
+      "authors": [
+        "Close S",
+        "Marshall-Gradisnik S",
+        "Byrnes J",
+        "Smith P",
+        "Nghiem S",
+        "Staines D"
+      ],
+      "year": 2020,
+      "journal_or_org": "Frontiers in Public Health",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden_direct_waste",
+      "supports_claim": "AUD $14.5B/yr ($75,697/pt): 70% lost income ($52,675 incl. $3,918 carer), 24% direct OOP ($18,540/pt, ~10x COPD), 6% government healthcare ($858M/yr, $4,482/pt); 12.1 GP + 10.6 specialist visits/yr (~2x avg GP visits).",
+      "verified_metrics": {
+        "aud_total_bn": 14.5,
+        "aud_per_patient": 75697,
+        "lost_income_pct": 70,
+        "direct_oop_pct": 24,
+        "direct_gov_pct": 6,
+        "aud_gov_m": 858,
+        "gp_visits_yr": 12.1,
+        "specialist_visits_yr": 10.6
+      },
+      "caveats": "NCNED Australian research registry sample (n=85 meeting criteria, 1-month recall extrapolated).",
+      "verified_via": "PubMed E-utilities & PMC OA Full Text",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "zhao-2023-australia-severity-multiplier",
+      "pmid": "38011828",
+      "pmcid": null,
+      "doi": "10.1071/AH23106",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38011828/",
+      "title": "The economic burden of myalgic encephalomyelitis/chronic fatigue syndrome in Australia",
+      "authors": [
+        "Zhao T",
+        "Cox IA",
+        "Ahmad H",
+        "Campbell JA",
+        "Hensher M",
+        "Palmer AJ",
+        "de Graaff B"
+      ],
+      "year": 2023,
+      "journal_or_org": "Australian Health Review",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "economic_severity_multiplier",
+      "supports_claim": "Linked Medicare/PBS cost diary (n=175): AUD $63,400/pt/yr ($46,731 indirect = 74%); severe disability indirect costs are 2.27x higher than no/mild disability.",
+      "verified_metrics": {
+        "n_patients": 175,
+        "aud_per_patient": 63400,
+        "aud_indirect": 46731,
+        "severe_vs_mild_multiplier": 2.27,
+        "aud_national_range_bn": "1.38-10.09"
+      },
+      "caveats": "Convenience Australian sample linked to administrative PBS/MBS records (2021 AUD).",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "pheby-2020-euromene-cost",
+      "pmid": "32272608",
+      "pmcid": "PMC7349118",
+      "doi": "10.3390/healthcare8020088",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32272608/",
+      "title": "The Development of a Consistent Europe-Wide Approach to Investigating the Economic Impact of Myalgic Encephalomyelitis (ME/CFS): A Report from the European Network on ME/CFS (EUROMENE)",
+      "authors": [
+        "Pheby DFH",
+        "Araja D",
+        "Berkis U",
+        "Brenna E",
+        "Cullinan J",
+        "de Korwin JD",
+        "et al."
+      ],
+      "year": 2020,
+      "journal_or_org": "Healthcare (EUROMENE)",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "economic_burden",
+      "supports_claim": "Extrapolated European economic burden ~EUR 40 billion/year from UK baselines.",
+      "verified_metrics": {
+        "eu_cost_eur_bn": 40
+      },
+      "caveats": "UK-extrapolated EU order-of-magnitude estimate; highlights urgent need for harmonized EU registry accounting.",
+      "verified_via": "PubMed E-utilities & Europe PMC OA",
+      "verified_date": "2026-12-22"
+    },
+    {
+      "source_id": "gandjour-2024-optimal-rd",
+      "pmid": "39024303",
+      "pmcid": "PMC11257356",
+      "doi": "10.1371/journal.pone.0307086",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39024303/",
+      "title": "Determining the societal value of a prospective drug for ME/CFS in Germany",
+      "authors": [
+        "Gandjour A"
+      ],
+      "year": 2024,
+      "journal_or_org": "PLoS ONE",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "biomedical_rd_roi",
+      "supports_claim": "One prospective ME/CFS drug in Germany alone yields ~29,000 QALYs and EUR 2.6B societal value (EUR 2.5B QALY + EUR 142M productivity + EUR 13M direct), justifying EUR 676M optimal German public R&D (3.85:1 return, 56x US NIH annual spend) even while omitting carer losses.",
+      "verified_metrics": {
+        "qaly_gain": 29000,
+        "societal_value_eur_bn": 2.6,
+        "optimal_rd_eur_m": 676,
+        "value_to_rd_ratio": 3.85
+      },
+      "caveats": "Single-country German opportunity-cost & friction-cost model; explicitly notes omitting caregiver losses and presenteeism makes estimate conservative.",
+      "verified_via": "PubMed E-utilities & PMC OA Full Text",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "decodeme-2025-gwas",
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1101/2025.08.06.25333109",
+      "url": "https://doi.org/10.1101/2025.08.06.25333109",
+      "title": "Initial findings from the DecodeME genome-wide association study of myalgic encephalomyelitis/chronic fatigue syndrome",
+      "authors": [
+        "DecodeME Collaboration",
+        "Ponting CP",
+        "et al."
+      ],
+      "year": 2025,
+      "journal_or_org": "medRxiv preprint",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "biology_genetics",
+      "supports_claim": "8 genome-wide significant neural & infection-response genetic loci (15,579 cases vs 259,909 controls); zero shared causal genetic overlap with depression or anxiety.",
+      "verified_metrics": {
+        "loci": 8,
+        "n_cases": 15579,
+        "n_controls": 259909,
+        "psychiatric_overlap": 0
+      },
+      "caveats": "Preprint awaiting formal peer review; European ancestry primary GWAS.",
+      "verified_via": "DOI cross-verification",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "keller-2024-cpet",
+      "pmid": "38965566",
+      "pmcid": "PMC11229500",
+      "doi": "10.1186/s12967-024-05410-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38965566/",
+      "title": "Cardiopulmonary and metabolic responses during a 2-day CPET in myalgic encephalomyelitis/chronic fatigue syndrome",
+      "authors": [
+        "Keller B",
+        "Receno CN",
+        "Franconi CJ",
+        "Harenberg S",
+        "Stevens J",
+        "Mao X",
+        "et al."
+      ],
+      "year": 2024,
+      "journal_or_org": "Journal of Translational Medicine",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "biology_cardiopulmonary_pem",
+      "supports_claim": "Objective Day-2 VO2 and ventilatory threshold workload collapse on 2-day CPET unmatched by sedentary controls (N=155, CCC).",
+      "verified_metrics": {
+        "n_total": 155
+      },
+      "caveats": "Ambulatory cohort able to complete maximal exercise; severe bedbound patients excluded for safety.",
+      "verified_via": "PubMed E-utilities & PMC OA",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "appelman-2024-muscle-pem",
+      "pmid": "38177128",
+      "pmcid": "PMC10766651",
+      "doi": "10.1038/s41467-023-44432-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38177128/",
+      "title": "Muscle abnormalities worsen after post-exertional malaise in long COVID",
+      "authors": [
+        "Appelman B",
+        "Charlton BT",
+        "Goulding RP",
+        "Kerkhoff TJ",
+        "Breedveld EA",
+        "Noort W",
+        "et al."
+      ],
+      "year": 2024,
+      "journal_or_org": "Nature Communications",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "biology_muscle_pem",
+      "supports_claim": "Skeletal muscle biopsies prove exertion induces severe tissue damage, metabolic shift, mitochondrial impairment, and amyloid-containing deposits during PEM (N=46).",
+      "verified_metrics": {
+        "n_total": 46
+      },
+      "caveats": "Post-COVID PEM cohort (25 patients, 21 controls); biological mechanism directly informs GET harm in PEM.",
+      "verified_via": "PubMed E-utilities & PMC OA",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "eckey-2025-pnas-convergence",
+      "pmid": "40627388",
+      "pmcid": null,
+      "doi": "10.1073/pnas.2426874122",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40627388/",
+      "title": "Patient-reported treatment outcomes in ME/CFS and long COVID",
+      "authors": [
+        "Eckey M",
+        "Li P",
+        "Morrison B",
+        "Davis HE",
+        "et al."
+      ],
+      "year": 2025,
+      "journal_or_org": "PNAS",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "treatment_convergence",
+      "supports_claim": "Across 3,925 patients and 150+ treatments, ME/CFS and Long COVID treatment responses correlate tightly (R^2 = 0.68).",
+      "verified_metrics": {
+        "n_patients": 3925,
+        "r_squared": 0.68
+      },
+      "caveats": "Patient-reported observational treatment-outcome registry.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "fluge-2019-rituxme",
+      "pmid": "30934066",
+      "pmcid": null,
+      "doi": "10.7326/M18-1451",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30934066/",
+      "title": "B-Lymphocyte Depletion in Patients With Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: A Randomized, Double-Blind, Placebo-Controlled Trial",
+      "authors": [
+        "Fluge O",
+        "Reeves T",
+        "Rekeland IG",
+        "Lien K",
+        "Sapkota D",
+        "et al."
+      ],
+      "year": 2019,
+      "journal_or_org": "Annals of Internal Medicine",
+      "access_type": "subscription_metadata_only",
+      "pillar_tags": [
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "clinical_trials_strict",
+      "supports_claim": "Rigorous double-blind Phase 3 RCT (NCT02229942, N=151, CCC) returned clean null result, constraining single-target B-cell depletion hypotheses.",
+      "verified_metrics": {
+        "n_total": 151,
+        "nct": "NCT02229942"
+      },
+      "caveats": "Clean null trial in CCC-defined ME/CFS.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "shan-2026-lc-trial-landscape",
+      "pmid": "43214507",
+      "pmcid": null,
+      "doi": "10.1016/j.eclinm.2026.104358",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214507/",
+      "title": "Mapping long COVID therapeutic development: integrating analyses of disease burden, the trial landscape, and clinical heterogeneity",
+      "authors": [
+        "Shan D",
+        "Brode WM",
+        "de Canson C",
+        "Soares L"
+      ],
+      "year": 2026,
+      "journal_or_org": "EClinicalMedicine (The Lancet)",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "trial_landscape_misallocation",
+      "supports_claim": "2026 Lancet EClinicalMedicine policy analysis confirms exercise & rehabilitation remained the #1 published primary intervention class in Long COVID RCTs despite peak morbidity and clinical heterogeneity.",
+      "verified_metrics": {
+        "top_published_lc_class": "exercise_and_rehabilitation",
+        "trial_peak_year": 2023
+      },
+      "caveats": "Covers published English-language Long COVID RCTs + ClinicalTrials.gov registry.",
+      "verified_via": "PubMed E-utilities",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "nih-report-rcdc-api-2026",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "url": "https://report.nih.gov/funding/categorical-spending",
+      "title": "NIH RePORT RCDC Categorical Spending Actuals (FY2022-FY2025)",
+      "authors": [
+        "National Institutes of Health (US)"
+      ],
+      "year": 2026,
+      "journal_or_org": "NIH RePORT API",
+      "access_type": "public_government_api",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "funding_official_api",
+      "supports_claim": "FY2025 actuals: ME/CFS $12M ($3.64/US patient) vs MS $112M (9.3x), Lupus $148M (12.3x), Parkinson's $255M (21.3x), Stroke $422M (35.2x), Breast Cancer $757M (63.1x).",
+      "verified_metrics": {
+        "mecfs_fy25_m": 12,
+        "ms_fy25_m": 112,
+        "lupus_fy25_m": 148,
+        "parkinsons_fy25_m": 255,
+        "stroke_fy25_m": 422,
+        "breast_cancer_fy25_m": 757
+      },
+      "caveats": "HIV/AIDS ($3,294M) carries Footnote 8 overhead; Long COVID ($98M) carries Footnote 11 excluding ARPA RECOVER.",
+      "verified_via": "Live NIH RePORT API",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "clinicaltrials-v2-api-2026",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "url": "https://clinicaltrials.gov/",
+      "title": "ClinicalTrials.gov API v2 Interventional Pipeline Comparator Queries",
+      "authors": [
+        "US National Library of Medicine"
+      ],
+      "year": 2026,
+      "journal_or_org": "ClinicalTrials.gov API v2",
+      "access_type": "public_government_api",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "clinical_trials_pipeline",
+      "supports_claim": "ME/CFS: 289 total interventional trials (9 unique recruiting Ph2/3; 15.0% results posted) vs MS 2,819 (73 Ph2/3, 29.4%), RA 2,611 (63 Ph2/3, 37.8%), Lupus 1,136 (82 Ph2/3, 33.6%).",
+      "verified_metrics": {
+        "mecfs_total": 289,
+        "mecfs_ph23": 9,
+        "ms_total": 2819,
+        "ms_ph23": 73,
+        "ra_total": 2611,
+        "ra_ph23": 63,
+        "lupus_total": 1136,
+        "lupus_ph23": 82
+      },
+      "caveats": "Live registry snapshot on 2026-12-18; deduplicated PHASE2 OR PHASE3 union.",
+      "verified_via": "Live ClinicalTrials.gov API v2",
+      "verified_date": "2026-12-18"
+    },
+    {
+      "source_id": "ms-dmt-benchmark-2025",
+      "pmid": "41080911",
+      "pmcid": null,
+      "doi": "10.1016/j.lanepe.2025.101476",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41080911/",
+      "title": "The effect of disease-modifying therapies on brain volume loss and disability accumulation in multiple sclerosis: a systematic review and network meta-analysis",
+      "authors": [
+        "Cagol A",
+        "Schaedelin S",
+        "Pretzsch R",
+        "Kappos L",
+        "Sormani MP",
+        "Granziera C"
+      ],
+      "year": 2025,
+      "journal_or_org": "The Lancet Regional Health - Europe",
+      "access_type": "open_access",
+      "pillar_tags": [
+        "observatory",
+        "library"
+      ],
+      "evidence_domain": "therapeutic_progress_benchmark",
+      "supports_claim": "Benchmark comparator proving sustained biomedical investment delivers >20 FDA-approved disease-modifying therapies in MS (with 60% employment retention) vs 0 approved drugs in ME/CFS.",
+      "verified_metrics": {
+        "ms_fda_approved_dmts": ">20",
+        "mecfs_fda_approved_drugs": 0
+      },
+      "caveats": "Comparator disease showing real-world payoff of sustained NIH/pharma investment.",
+      "verified_via": "PubMed E-utilities & National MS Society benchmark",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "source_id": "solvingmecfs-curated-corpus-2026",
+      "pmid": null,
+      "pmcid": null,
+      "doi": null,
+      "url": "https://solvingmecfs.org/",
+      "title": "Curated ME/CFS & Long COVID Open Research Corpus (Trials, Atlas, Cohorts, Research Grants — Factual Metadata Only)",
+      "authors": [
+        "SolvingME/CFS Open Data Project"
+      ],
+      "year": 2026,
+      "journal_or_org": "Local Factual Metadata Snapshot (data/solvingmecfs.org/)",
+      "access_type": "open_metadata_only",
+      "pillar_tags": [
+        "observatory",
+        "wiki",
+        "library"
+      ],
+      "evidence_domain": "corpus_attrition_atlas",
+      "supports_claim": "1,034->69 (6.67%) strict trials; 24.85% unreported; 30.8% (127/412) behavioural/rehab skew; 1.06% (11/1,034) severe inclusion; 283 graded Atlas findings (29 replicated); 400 cohorts with 27 overlap_group entries.",
+      "verified_metrics": {
+        "trials_total": 1034,
+        "trials_strict": 69,
+        "unreported_pct": 24.85,
+        "behavioural_pct": 30.8,
+        "severe_inclusion_pct": 1.06,
+        "atlas_findings": 283,
+        "cohorts": 400
+      },
+      "caveats": "Factual structured metadata only; strictly excludes copyrighted publisher abstracts.",
+      "verified_via": "Reproducible local Python analysis (scripts/analyze_solvingmecfs.py)",
+      "verified_date": "2026-12-18"
+    }
+  ]
+}

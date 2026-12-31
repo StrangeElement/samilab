@@ -1,0 +1,6 @@
+PubMed / NCBI E-utilities & PMC BioC API License Notice
+Recorded: 2026-12-25T02:30:00Z
+Users must review NCBI terms of use and disclaimers at:
+- https://pubmed.ncbi.nlm.nih.gov/disclaimer/
+- https://www.ncbi.nlm.nih.gov/home/about/policies/
+Always verify the individual copyright/open-access license of each retrieved paper before reusing full text or abstracts. Only CC0 factual bibliographic metadata and verified numeric findings are stored in this public Open Source repository.
