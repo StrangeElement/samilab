@@ -2,8 +2,8 @@
 *Dernière mise à jour : 2026-12-30*
 
 ## 1. Focus immédiat (Phase 0 — Mode parallèle & exploratoire, ~10 min/jour)
-- **Pilote #2 — Étape 2 (`feat/design-stage-2` — Hub vivant `http://design.test/`, Galerie Stitch locale 1440px, 3 raffinements Logo V1 « S proéminent », Skill portable `sami-inline-feedback` & Tableaux d'inspirations) : COMMITÉ & POUSSÉ, PRÊT POUR CURATION**
-  - **Nouveau sur `http://design.test/` (commité et poussé sur `origin/feat/design-stage-2`) :**
+- **Pilote #2 — Étape 2 (fusionné sur `main` — Hub vivant `http://design.test/`, Galerie Stitch locale 1440px, Logo `v1-contrast` verrouillé, Skill portable `sami-inline-feedback` & Tableaux d'inspirations) : ACTIF SUR `main`, PRÊT POUR CURATION**
+  - **Fusionné proprement dans `main` (2026-12-30) :** Stage 2 se poursuit désormais directement sur `main` (règle `AGENTS.md` §4 assouplie : `main` par défaut pour les chantiers longs/structurants comme `design/` et la Librairie ; branches courtes `feat/...` réservées aux petits chantiers isolés ; push checkpoint avant toute dérive sur `main`).
     - **Galerie Stitch locale (`design/assets/stitch/` — 3 directions Cold-Reader 1440px) :** rendues localement avec nos polices OFL `.woff2` (`Newsreader`, `Atkinson Hyperlegible`, `IBM Plex Mono`, zéro timeout CDN) en versions *Above the Fold* et *Full Page* défilables en lightbox, avec votes/tags/notes NAS (`projects/10409833953557066709`).
     - **Logo officiel VERROUILLÉ (`D-14` — `Variation 1 : v1-contrast`) :** structure V1 exacte avec `S` central proéminent et ADN/neurones subtils sur fond transparent — **Clair sur page** = `samilab-v1-contrast-light` (`Option 1` sur fond `78 %` Minéral-Eucalyptus `#C2CBC8`/`#CFD8D5` confirmé intact), **Sombre sur page** = `samilab-v1-contrast-dark` (effet constellation d'étoiles), **Favicon universel (tous thèmes OS)** = verrouillé sur `samilab-v1-contrast-dark-{32,64}.png`. Swapper 7 étapes + sélecteur visuel ajoutés sur `http://design.test/`.
     - **Standard réutilisable `.agents/skills/sami-inline-feedback/` + portabilité `AGENTS.md` §2 :** skill standardisé pour la rétroaction intégrée sur page (passé en `<textarea>` multi-lignes auto-extensibles, `2 000` car. avec `\n` préservés, PHP 8.3 atomique `LOCK_EX` + protocole non destructif), pointeur portable ajouté dans `AGENTS.md` §2 pour tout modèle/client (Antigravity, Kilo, GPT, Claude), légende `Adopt / Borrow / Reject` et alignement enums `curation.php`.
@@ -38,7 +38,7 @@
   - Durcissement sécurité & correctifs `tools/watch/` appliqués et committés sur `main`.
 
 - **Prochain jalon immédiat (après curation sur `http://design.test/`) :**
-  - **Pilote #2 — Étape 2 Phase B (`feat/design-stage-2`) :** converger sur la direction artistique Stitch/inspirations, verrouiller `design/tokens/samilab-tokens.css`, convertir les infographies en modules `<svg>`/Canvas déterministes alimentés par Python/JSON et produire les prototypes **Observatory**, **Librairie** et **Wiki**.
+  - **Pilote #2 — Étape 2 Phase B (sur `main`) :** converger sur la direction artistique Stitch/inspirations, verrouiller `design/tokens/samilab-tokens.css`, convertir les infographies en modules `<svg>`/Canvas déterministes alimentés par Python/JSON et produire les prototypes **Observatory**, **Librairie** et **Wiki**.
   - **Chantier Librairie (PostgreSQL + `pgvector` NAS → WHC Pro staging/prod MariaDB 10.11 Scope A) :** consigné dans `memory/BOARD.jsonl` (`BRD-2026-001`) ; le backup chiffré 3-2-1 unifié (`BRD-2026-002`) est implémenté et actif en production via `scripts/backup-sami.sh` (`restic 0.18.1`) + surveillance `scripts/health-check.py`.
   - **Chantier 0.2 (`wp-plugins/sami-governance/`) & Cron d'ingestion douce (NAS) :** prêts à s'appuyer sur `docs/ia-blog.md` (Observatory) et `library/schema/001_init.sql`.
 
@@ -59,7 +59,7 @@
   - Thème temporaire sur `wordpress.test`. Ne constitue pas une référence pour le chantier `/design/`.
 
 ## 2. Checkpoints en attente d'approbation humaine
-- **Pilote #2 — Étape 2 (`feat/design-stage-2`, curation sur `http://design.test/` + exploration artistique Stitch) :** Richard vote/annote sur `http://design.test/inspirations-style.html`, `http://design.test/inspirations-content.html` et `http://design.test/` (`design/data/curation-state.json`) et évalue le premier essai artistique dans Stitch (`projects/10409833953557066709`) avant de converger vers les prototypes finaux / Phase B.
+- **Pilote #2 — Étape 2 (`main`, curation sur `http://design.test/` + exploration artistique Stitch) :** Richard poursuit ses votes/notes sur `http://design.test/` (`design/data/curation-state.json`) avant de converger vers les prototypes finaux / Phase B.
 - **Fusion `feat/ia-sprint-1` -> `main` (chat de stratégie) :** les 8 arbitrages `/grill-me` sont verrouillés et commités sur `feat/ia-sprint-1`, prêt pour fusion sur `main`.
 
 ## 3. Points ouverts (non urgents — au moment opportun)
