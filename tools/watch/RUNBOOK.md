@@ -23,11 +23,15 @@ This runbook governs the autonomous daily strategic watch for **Sami** (`/var/ww
 
 ## Step-by-Step Daily Execution Procedure
 
-### Step 1 — Initialize, Open Run & Check Calibration/Source Health
+### Step 1 — System Health Check, Initialize & Open Run
 ```bash
+python3 /var/www/samilab/scripts/health-check.py
 python3 /var/www/samilab/tools/watch/watch_cli.py init
 python3 /var/www/samilab/tools/watch/watch_cli.py start-run --model-tag model-gemini-neon
 ```
+- **System Health Gate (zero-noise):**
+  - If `health-check.py` prints `HEALTH OK` (exit `0`), stay completely silent about system health (do not mention it in chat or WordPress).
+  - If `health-check.py` prints `HEALTH ALERT` (exit non-zero), keep the exact failing lines and surface them in the final pinned chat response (Step 6) — do **not** publish a WordPress post solely for a local infra alert.
 - Capture `run_id`, `run_date`, `rotation_axis`, `active_rules`, `open_queue`, and `due_web_sources`.
 - Treat every active rule in `active_rules` as binding (highest `priority` wins).
 
@@ -103,6 +107,7 @@ python3 /var/www/samilab/tools/watch/watch_cli.py finish-run \
   --run-id <run_id> --status <completed|quiet> --notes "<1-line summary>"
 python3 /var/www/samilab/tools/watch/watch_cli.py render-radar
 ```
-- **Final chat output:**
-  - If **Silent (`quiet`)**: output **exactly one short line**: `SILENT (YYYY-MM-DD): 0 items crossed the high bar (X sources checked, Y items logged with rejection reasons).`
-  - If **Alert published (`completed`)**: output a crisp 3-line summary with the alert title, WordPress URL, and key action point.
+- **Final chat output (pinned watch chat):**
+  - If **Silent (`quiet`)** AND `HEALTH OK`: output **exactly one short line**: `SILENT (YYYY-MM-DD): 0 items crossed the high bar (X sources checked, Y items logged with rejection reasons).`
+  - If **Alert published (`completed`)** AND `HEALTH OK`: output a crisp 3-line summary with the alert title, WordPress URL, and key action point.
+  - If **`HEALTH ALERT`** occurred in Step 1 (whether `quiet` or `completed`): prepend a prominent **`⚠️ SYSTEM HEALTH ALERT`** block containing the exact failing lines from `health-check.py` so the pinned chat visually flags Richard's attention.

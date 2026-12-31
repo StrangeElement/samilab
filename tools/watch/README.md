@@ -60,7 +60,7 @@ python3 -m unittest discover -s tools/watch/tests -v
 | `render-radar` | Incrementally create or update the living `/watch-radar/` dashboard page on WordPress. |
 | `calibration-audit` | Inspect rejected items (`skip_reason`, `rejection_category`) or flag missed signals to recalibrate the relevance bar. |
 | `source-audit` | Compute per-source signal-to-noise ratio and error health to promote reliable sources or pause noisy ones. |
-| `backup-db` | Perform a WAL-safe online SQLite hot backup (`sqlite3.Connection.backup()`) used by `scripts/backup-watch-whc.sh`. |
+| `backup-db` | Perform a WAL-safe online SQLite hot backup (`sqlite3.Connection.backup()`) used by `scripts/backup-sami.sh`. |
 | `finish-run` | Close the run (`completed` or silent `quiet`) and prune expired Layer 2 cache files. |
 
 ## Porting to `samilab.io` (Production)
